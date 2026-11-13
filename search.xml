@@ -6454,23 +6454,16 @@
   <entry>
     <title>本周工作小结（2026-11-07 ~ 2026-11-13）</title>
     <url>/2026/11/13/2026-11-13-weekly-work-summary/</url>
-    <content><![CDATA[<h1 id="本周工作小结（2026-11-07-2026-11-13）"><a href="#本周工作小结（2026-11-07-2026-11-13）" class="headerlink" title="本周工作小结（2026-11-07 ~ 2026-11-13）"></a>本周工作小结（2026-11-07 ~ 2026-11-13）</h1><p>本周 jt-mes 项目共提交 <strong>72 个 commit</strong>，主要围绕四条线推进：EOS 单据设计器、生产核算新模块、固体盘点、SSO 单点登录。</p>
+    <content><![CDATA[<h1 id="本周工作小结（2026-11-07-2026-11-13）"><a href="#本周工作小结（2026-11-07-2026-11-13）" class="headerlink" title="本周工作小结（2026-11-07 ~ 2026-11-13）"></a>本周工作小结（2026-11-07 ~ 2026-11-13）</h1><p>本周 jt-mes 项目共提交 <strong>72 个 commit</strong>，主要围绕三条线推进：EOS 单据设计器、固体盘点、SSO 单点登录。</p>
 <h2 id="1-EOS-单据设计器"><a href="#1-EOS-单据设计器" class="headerlink" title="1. EOS 单据设计器"></a>1. EOS 单据设计器</h2><p>单据设计工具持续增强，本周合入 <code>feature/eos-document-design</code> 分支：</p>
 <ul>
 <li>表头设计器支持框选多选、整体移动与对齐&#x2F;分布</li>
 <li>AI 排版支持参考同类老单据，默认排版按现场实测校准</li>
 <li>预览、DjType 推断、label 样式与 DDL 优化</li>
 <li>右键菜单与工具栏图标统一为 FA4.7 可用图标</li>
+<li>nwf 设计器支持节点跨页面&#x2F;跨流程复制粘贴、传递线折点可视化编辑与直角订正</li>
 </ul>
-<h2 id="2-生产核算模块（mes-production-accounting）"><a href="#2-生产核算模块（mes-production-accounting）" class="headerlink" title="2. 生产核算模块（mes-production-accounting）"></a>2. 生产核算模块（mes-production-accounting）</h2><p>新增 PAR 对标模块，替代已弃用的 mes-mass-balance，分四个阶段推进：</p>
-<ul>
-<li>阶段一：模型&#x2F;节点&#x2F;路由&#x2F;期间&#x2F;记录 CRUD、SdrSolver 校正算法、pa 页面与菜单</li>
-<li>阶段二：精度解析、GLR 粗差检验、缺失推断、限值违规，前端页面迁入本模块</li>
-<li>阶段三：多量纲同步平衡、储罐池、CALC 公式取数、罐计算按量纲</li>
-<li>阶段四：模型改动审计留痕、historian 回写、审计导出、核算报表</li>
-</ul>
-<p>配套：EOS 工作流定义与流程类别菜单 SQL 脚本；nwf 设计器支持节点跨页面&#x2F;跨流程复制粘贴、传递线折点可视化编辑与直角订正。</p>
-<h2 id="3-固体盘点"><a href="#3-固体盘点" class="headerlink" title="3. 固体盘点"></a>3. 固体盘点</h2><ul>
+<h2 id="2-固体盘点"><a href="#2-固体盘点" class="headerlink" title="2. 固体盘点"></a>2. 固体盘点</h2><ul>
 <li>人工确认值改为列表内联录入并批量保存，当前页未提交行均可编辑，无需勾选</li>
 <li>生成盘点数据时默认同步生成人工确认值，统一保留三位小数</li>
 <li>修复保存失败（<code>confirmEdited</code> 改用 <code>@JsonProperty(WRITE_ONLY)</code>）、清空保存为 0 等问题</li>
@@ -6478,11 +6471,11 @@
 <li>填报单位改从 <code>sys_user.categories</code> 取末级部门（PartyH 已废弃）</li>
 <li>补充端到端测试文档与截图</li>
 </ul>
-<h2 id="4-SSO-单点登录"><a href="#4-SSO-单点登录" class="headerlink" title="4. SSO 单点登录"></a>4. SSO 单点登录</h2><ul>
+<h2 id="3-SSO-单点登录"><a href="#3-SSO-单点登录" class="headerlink" title="3. SSO 单点登录"></a>3. SSO 单点登录</h2><ul>
 <li>接入 CAS 单点登录，完善 Docker&#x2F;Nginx 部署配置</li>
 <li>EOS token 绑定支持 CheckToken 校验与过期换发，前端在 urlToken 场景强制走后端交换</li>
 </ul>
-<h2 id="5-其他"><a href="#5-其他" class="headerlink" title="5. 其他"></a>5. 其他</h2><ul>
+<h2 id="4-其他"><a href="#4-其他" class="headerlink" title="4. 其他"></a>4. 其他</h2><ul>
 <li><strong>计量监控（msr）</strong>：静态资源迁回 mes-measure-monitor 模块；报警统计 SQL 抽取 SqlDialect，支持 MySQL&#x2F;SQL Server 方言自动适配；补 SQL Server 集成测试与全量菜单 SQL</li>
 <li><strong>在线操作手册</strong>：sys 11 篇、mes-quartz 6 篇、mes-operation 6 篇，业务页面统一加「使用说明」帮助按钮</li>
 <li><strong>平台</strong>：quartz 平台页聚合各应用调度任务；窄屏下折叠全局菜单搜索为图标</li>
@@ -6490,7 +6483,6 @@
 <li><strong>修复</strong>：xls 导出重建 inlineStr 单元格（修复 WPS&#x2F;新版 Excel 模板占位符替换失效）、AI 会话 userId 非空校验、sys-schedule 切换 bean&#x2F;方法同步刷新任务参数区等</li>
 </ul>
 <h2 id="下周计划"><a href="#下周计划" class="headerlink" title="下周计划"></a>下周计划</h2><ul>
-<li>生产核算模块联调与现场数据验证</li>
 <li>EOS 单据设计器继续迭代</li>
 </ul>
 ]]></content>
