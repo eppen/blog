@@ -6454,23 +6454,15 @@
   <entry>
     <title>本周工作小结（2026-11-07 ~ 2026-11-13）</title>
     <url>/2026/11/13/2026-11-13-weekly-work-summary/</url>
-    <content><![CDATA[<h1 id="本周工作小结（2026-11-07-2026-11-13）"><a href="#本周工作小结（2026-11-07-2026-11-13）" class="headerlink" title="本周工作小结（2026-11-07 ~ 2026-11-13）"></a>本周工作小结（2026-11-07 ~ 2026-11-13）</h1><p>本周 jt-mes 项目共提交 <strong>72 个 commit</strong>，主要围绕五条线推进：jqGrid 去商业化、EOS 单据设计器、生产核算新模块、固体盘点、SSO 单点登录。</p>
-<h2 id="1-jqGrid-商业版替换为-free-基线-fork"><a href="#1-jqGrid-商业版替换为-free-基线-fork" class="headerlink" title="1. jqGrid 商业版替换为 free 基线 fork"></a>1. jqGrid 商业版替换为 free 基线 fork</h2><p>本周投入最大的一块。目标是把 Guriddo jqGrid 5.1.1 商业版替换为 free 基线兼容 fork，消除商业授权依赖：</p>
-<ul>
-<li>建立 free-jqGrid 基线并对齐 5.1.1 行为，补齐业务场景、真机验证工具与 Bootstrap 皮肤对齐</li>
-<li>补齐 <code>$.jgrid.gridUnload</code> 等 API 面，加落盘校验</li>
-<li>分三批落盘：mes-core（第二批）、mes-flowable-web（第三批），业务页面 jqGrid 引用统一加缓存失效版本号</li>
-<li>真机回归：覆盖全部 6 个 webapp + nginx 反代层的运行时库巡检、排序&#x2F;分页真机回归工具、0 数据 pager 差分断言</li>
-<li>回滚保障：21 个 commit 全量回滚实测无差异，回滚清单分组管理</li>
-</ul>
-<h2 id="2-EOS-单据设计器"><a href="#2-EOS-单据设计器" class="headerlink" title="2. EOS 单据设计器"></a>2. EOS 单据设计器</h2><p>单据设计工具持续增强，本周合入 <code>feature/eos-document-design</code> 分支：</p>
+    <content><![CDATA[<h1 id="本周工作小结（2026-11-07-2026-11-13）"><a href="#本周工作小结（2026-11-07-2026-11-13）" class="headerlink" title="本周工作小结（2026-11-07 ~ 2026-11-13）"></a>本周工作小结（2026-11-07 ~ 2026-11-13）</h1><p>本周 jt-mes 项目共提交 <strong>72 个 commit</strong>，主要围绕四条线推进：EOS 单据设计器、生产核算新模块、固体盘点、SSO 单点登录。</p>
+<h2 id="1-EOS-单据设计器"><a href="#1-EOS-单据设计器" class="headerlink" title="1. EOS 单据设计器"></a>1. EOS 单据设计器</h2><p>单据设计工具持续增强，本周合入 <code>feature/eos-document-design</code> 分支：</p>
 <ul>
 <li>表头设计器支持框选多选、整体移动与对齐&#x2F;分布</li>
 <li>AI 排版支持参考同类老单据，默认排版按现场实测校准</li>
 <li>预览、DjType 推断、label 样式与 DDL 优化</li>
 <li>右键菜单与工具栏图标统一为 FA4.7 可用图标</li>
 </ul>
-<h2 id="3-生产核算模块（mes-production-accounting）"><a href="#3-生产核算模块（mes-production-accounting）" class="headerlink" title="3. 生产核算模块（mes-production-accounting）"></a>3. 生产核算模块（mes-production-accounting）</h2><p>新增 PAR 对标模块，替代已弃用的 mes-mass-balance，分四个阶段推进：</p>
+<h2 id="2-生产核算模块（mes-production-accounting）"><a href="#2-生产核算模块（mes-production-accounting）" class="headerlink" title="2. 生产核算模块（mes-production-accounting）"></a>2. 生产核算模块（mes-production-accounting）</h2><p>新增 PAR 对标模块，替代已弃用的 mes-mass-balance，分四个阶段推进：</p>
 <ul>
 <li>阶段一：模型&#x2F;节点&#x2F;路由&#x2F;期间&#x2F;记录 CRUD、SdrSolver 校正算法、pa 页面与菜单</li>
 <li>阶段二：精度解析、GLR 粗差检验、缺失推断、限值违规，前端页面迁入本模块</li>
@@ -6478,7 +6470,7 @@
 <li>阶段四：模型改动审计留痕、historian 回写、审计导出、核算报表</li>
 </ul>
 <p>配套：EOS 工作流定义与流程类别菜单 SQL 脚本；nwf 设计器支持节点跨页面&#x2F;跨流程复制粘贴、传递线折点可视化编辑与直角订正。</p>
-<h2 id="4-固体盘点"><a href="#4-固体盘点" class="headerlink" title="4. 固体盘点"></a>4. 固体盘点</h2><ul>
+<h2 id="3-固体盘点"><a href="#3-固体盘点" class="headerlink" title="3. 固体盘点"></a>3. 固体盘点</h2><ul>
 <li>人工确认值改为列表内联录入并批量保存，当前页未提交行均可编辑，无需勾选</li>
 <li>生成盘点数据时默认同步生成人工确认值，统一保留三位小数</li>
 <li>修复保存失败（<code>confirmEdited</code> 改用 <code>@JsonProperty(WRITE_ONLY)</code>）、清空保存为 0 等问题</li>
@@ -6486,11 +6478,11 @@
 <li>填报单位改从 <code>sys_user.categories</code> 取末级部门（PartyH 已废弃）</li>
 <li>补充端到端测试文档与截图</li>
 </ul>
-<h2 id="5-SSO-单点登录"><a href="#5-SSO-单点登录" class="headerlink" title="5. SSO 单点登录"></a>5. SSO 单点登录</h2><ul>
+<h2 id="4-SSO-单点登录"><a href="#4-SSO-单点登录" class="headerlink" title="4. SSO 单点登录"></a>4. SSO 单点登录</h2><ul>
 <li>接入 CAS 单点登录，完善 Docker&#x2F;Nginx 部署配置</li>
 <li>EOS token 绑定支持 CheckToken 校验与过期换发，前端在 urlToken 场景强制走后端交换</li>
 </ul>
-<h2 id="6-其他"><a href="#6-其他" class="headerlink" title="6. 其他"></a>6. 其他</h2><ul>
+<h2 id="5-其他"><a href="#5-其他" class="headerlink" title="5. 其他"></a>5. 其他</h2><ul>
 <li><strong>计量监控（msr）</strong>：静态资源迁回 mes-measure-monitor 模块；报警统计 SQL 抽取 SqlDialect，支持 MySQL&#x2F;SQL Server 方言自动适配；补 SQL Server 集成测试与全量菜单 SQL</li>
 <li><strong>在线操作手册</strong>：sys 11 篇、mes-quartz 6 篇、mes-operation 6 篇，业务页面统一加「使用说明」帮助按钮</li>
 <li><strong>平台</strong>：quartz 平台页聚合各应用调度任务；窄屏下折叠全局菜单搜索为图标</li>
@@ -6498,7 +6490,6 @@
 <li><strong>修复</strong>：xls 导出重建 inlineStr 单元格（修复 WPS&#x2F;新版 Excel 模板占位符替换失效）、AI 会话 userId 非空校验、sys-schedule 切换 bean&#x2F;方法同步刷新任务参数区等</li>
 </ul>
 <h2 id="下周计划"><a href="#下周计划" class="headerlink" title="下周计划"></a>下周计划</h2><ul>
-<li>jqGrid fork 剩余 webapp 落盘与回归收尾</li>
 <li>生产核算模块联调与现场数据验证</li>
 <li>EOS 单据设计器继续迭代</li>
 </ul>
@@ -6507,7 +6498,156 @@
         <tag>MES</tag>
         <tag>EOS</tag>
         <tag>工作小结</tag>
-        <tag>jqGrid</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Luban 现在能在 Zed 和 JetBrains 里用了：聊聊 ACP 支持</title>
+    <url>/2026/11/28/2026-11-28-luban-acp-support/</url>
+    <content><![CDATA[<h2 id="一句话"><a href="#一句话" class="headerlink" title="一句话"></a>一句话</h2><p><a href="https://github.com/eppen/luban">Luban</a> 加了 ACP（Agent Client Protocol）支持。同一个内核，现在除了跑在 VS Code &#x2F; VSCodium 侧边栏和终端 CLI 里，也能被 Zed、JetBrains 这类编辑器当成自己的编码 agent 来驱动 —— 正文、思考、工具卡片、计划都是客户端原生渲染，写文件前会把 diff 交给客户端的权限弹窗确认。</p>
+<p>内核一行没改。</p>
+<span id="more"></span>
+
+<h2 id="ACP-是什么，以及它不是什么"><a href="#ACP-是什么，以及它不是什么" class="headerlink" title="ACP 是什么，以及它不是什么"></a>ACP 是什么，以及它不是什么</h2><p>先说清楚一件事：<strong>ACP 是一层传输协议，不是新能力。</strong></p>
+<p>它解决的问题是「编辑器怎么跟一个外部编码 agent 说话」。以前每家编辑器都得为每个 agent 写一套私有集成；有了 ACP，agent 只要实现一遍协议，就能进所有支持它的客户端的安装列表。Zed 和 JetBrains 现在共用的就是这套接口。</p>
+<p>所以给 Luban 加 ACP，<strong>没有增加任何编码能力</strong> —— 工具循环、预算闸门、审阅、多 provider 这些都是原来就有的。它增加的是一个<strong>分发入口</strong>：注册一次，就同时进了 Zed 和 JetBrains 的 agent 列表。</p>
+<h2 id="为什么实现起来几乎不费力"><a href="#为什么实现起来几乎不费力" class="headerlink" title="为什么实现起来几乎不费力"></a>为什么实现起来几乎不费力</h2><p>这事儿能这么快做完，靠的是两个早就打好的底子。</p>
+<p><strong>第一，<code>runAgent</code> 本来就能在没有编辑器的进程里跑。</strong> Luban 的 CLI 早就证明了这点 —— 它把 <code>require(&#39;vscode&#39;)</code> 桩掉，agent 循环照样能跑。所以「脱离 VS Code 扩展宿主」这件事不是从零开始。</p>
+<p><strong>第二，<code>runAgent</code> 的回调基本就是 ACP <code>session/update</code> 的枚举。</strong> 看一眼这两边的对应关系：</p>
+<table>
+<thead>
+<tr>
+<th>Luban 内核回调</th>
+<th>ACP 通知</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onToken</code></td>
+<td><code>agent_message_chunk</code></td>
+</tr>
+<tr>
+<td><code>onReasoning</code></td>
+<td><code>agent_thought_chunk</code></td>
+</tr>
+<tr>
+<td><code>onTool</code>（start &#x2F; end）</td>
+<td><code>tool_call</code> &#x2F; <code>tool_call_update</code></td>
+</tr>
+<tr>
+<td><code>onTodos</code></td>
+<td><code>plan</code></td>
+</tr>
+<tr>
+<td><code>confirmWrite</code> &#x2F; <code>askWait</code></td>
+<td><code>session/request_permission</code></td>
+</tr>
+</tbody></table>
+<p>回调的形状和协议的形状几乎一一对应。所以 <code>acp.js</code> 这个新文件只负责两件事：在 stdio 上收发 JSON-RPC，以及把内核回调翻译成 ACP 通知。<strong>内核一行没动。</strong></p>
+<h2 id="怎么接（以-Zed-为例）"><a href="#怎么接（以-Zed-为例）" class="headerlink" title="怎么接（以 Zed 为例）"></a>怎么接（以 Zed 为例）</h2><p>Zed 设置（<code>Ctrl+,</code> &#x2F; <code>Cmd+,</code>）里加一个 agent：</p>
+<figure class="highlight jsonc"><table><tr><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;agent_servers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;Luban&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;custom&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="string">&quot;node&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;args&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;D:/Tools/luban/acp.js&quot;</span><span class="punctuation">,</span> <span class="string">&quot;--log&quot;</span><span class="punctuation">,</span> <span class="string">&quot;~/.luban/acp.log&quot;</span><span class="punctuation">]</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>从 npm 装过包的话，<code>command</code> 直接写 <code>luban-acp</code>（发布态的 <code>dist/acp.js</code>，需 Node 18+）。</p>
+<p>几个容易踩的点：</p>
+<ul>
+<li><strong>Windows 路径要转义</strong>：JSON 里反斜杠得写成 <code>\\</code>，或者直接用正斜杠 <code>&quot;args&quot;: [&quot;d:/Tools/luban/acp.js&quot;]</code></li>
+<li><strong>改完不用重启 Zed</strong>：它自动检测 <code>settings.json</code> 变化</li>
+<li>**密钥走 <code>env</code>**：Zed 起子进程时会继承你的 shell 环境，已经 export 的 key 直接可用；否则填进 <code>env</code> 字段。这段是个人配置，别提交进仓库</li>
+<li><strong>排错</strong>：命令面板跑 <code>dev: open acp logs</code>，能看到 Zed 与 agent 之间的完整 ACP 消息</li>
+</ul>
+<p>配好之后，在 agent 面板的 <code>+</code> 菜单里选 Luban 就行。</p>
+<p>JetBrains 的接入项同样是指定「启动命令 + 参数」，填 <code>node &lt;repo&gt;/acp.js</code> 即可。</p>
+<h2 id="客户端里能看到什么"><a href="#客户端里能看到什么" class="headerlink" title="客户端里能看到什么"></a>客户端里能看到什么</h2><p>因为渲染完全交给客户端，你在 Zed 里看到的是它的原生 UI：</p>
+<ul>
+<li><strong>正文流</strong>：模型输出实时流式显示，收尾总结（撞轮数 &#x2F; 墙钟那段）也补在同一条流里，不重复不漏</li>
+<li><strong>思考内容</strong>：模型支持 reasoning 时单独一块</li>
+<li><strong>工具卡片</strong>：每个工具调用一张卡片，<code>in_progress</code> → <code>completed</code> &#x2F; <code>failed</code>，结果正文在卡片里</li>
+<li><strong>计划步骤条</strong>：todo 清单按状态渲染</li>
+<li><strong>写文件 diff 权限弹窗</strong>：这是最有价值的一块 —— 落盘前把 diff 交给客户端，你点允许才写</li>
+</ul>
+<p>关于权限模型，有个设计取舍值得说：**<code>run_command</code> 不拦**。内核只在「写文件」处有 <code>confirmWrite</code> 钩子，命令没有执行前钩子。所以如果你只想让它读代码、不想让它跑命令，用 <code>--read-only</code> —— 写工具会被整个移出工具表，命令也过一道只读校验。</p>
+<h2 id="哪些是它做不到的（诚实版）"><a href="#哪些是它做不到的（诚实版）" class="headerlink" title="哪些是它做不到的（诚实版）"></a>哪些是它做不到的（诚实版）</h2><p>M1 有几个明确的限制，列出来免得你踩坑：</p>
+<table>
+<thead>
+<tr>
+<th>限制</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>没有历史会话</td>
+<td>重启客户端等于新建会话，<code>session/load</code> &#x2F; <code>session/list</code> 都不实现</td>
+</tr>
+<tr>
+<td>看不到编辑器里未保存的改动</td>
+<td>它直接读写磁盘，不接客户端文件系统（和 CLI 一致）</td>
+</tr>
+<tr>
+<td>没有 LSP 诊断</td>
+<td>进程里没有语言服务器，写完文件后的「自动读诊断」拿不到东西</td>
+</tr>
+<tr>
+<td>没有逐块审阅面板</td>
+<td>REVIEW 仍在内存里，但 ACP 客户端没有逐块接受 &#x2F; 撤销的界面；真正的关口就是那次 diff 权限弹窗</td>
+</tr>
+<tr>
+<td>一个进程一个活跃会话</td>
+<td>全局态是进程级单例，多 session 会排队而不是并行</td>
+</tr>
+</tbody></table>
+<p>这些不是 bug，是当前版本的边界。M2 候选（等有人真的用起来再做）：<code>session/load</code> 复用已有的会话落盘、接客户端 <code>fs/*</code> 以读到未保存内容、透传客户端的 MCP server。</p>
+<h2 id="一个容易误会的点：模型切换"><a href="#一个容易误会的点：模型切换" class="headerlink" title="一个容易误会的点：模型切换"></a>一个容易误会的点：模型切换</h2><p><strong>在 Zed 里切不了 Luban 的模型，这是设计如此，不是 bug。</strong></p>
+<p>Zed 的模型选择器只管它内置的 agent。对外部 ACP agent，「模型 &#x2F; provider 配置」由 agent 自己拥有 —— ACP v1 也没有标准的模型切换方法。要换模型，改 Luban 自己的配置（<code>~/.luban/config.json</code> 的 <code>provider</code> &#x2F; <code>model</code>，或 <code>LUBAN_PROVIDER</code> &#x2F; <code>LUBAN_MODEL</code> 环境变量），改完<strong>重启那个线程</strong> —— 进程启动时读一次配置，运行中不热加载。</p>
+<p>只影响 Zed 里的 Luban、不动全局的话，把环境变量写进 <code>agent_servers</code> 的 <code>env</code> 字段。</p>
+<h2 id="三个入口，一个内核"><a href="#三个入口，一个内核" class="headerlink" title="三个入口，一个内核"></a>三个入口，一个内核</h2><p>现在 Luban 有三个入口，共用同一份 <code>extension.js</code>：</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>宿主</th>
+<th>文件读写</th>
+<th>诊断</th>
+<th>审阅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧边栏扩展</td>
+<td>VS Code 扩展宿主</td>
+<td>编辑器 buffer 实时更新</td>
+<td>有</td>
+<td>有（逐块接受 &#x2F; 撤销）</td>
+</tr>
+<tr>
+<td><code>luban</code> CLI</td>
+<td>终端</td>
+<td>真 fs</td>
+<td>无</td>
+<td>无（写前 diff + y&#x2F;n）</td>
+</tr>
+<tr>
+<td><code>luban-acp</code></td>
+<td>ACP 客户端</td>
+<td>真 fs</td>
+<td>无</td>
+<td>客户端原生 diff 权限弹窗</td>
+</tr>
+</tbody></table>
+<p>侧边栏扩展的体验仍然是最完整的（有诊断、有逐块审阅）。ACP 的价值不在于替代它，而在于<strong>让不用 VS Code 的人也能用上同一个内核</strong>。</p>
+<h2 id="自测"><a href="#自测" class="headerlink" title="自测"></a>自测</h2><p>协议实现最容易在细节上出错（JSON-RPC 的 id 对应、取消时的 token、权限请求的挂起与恢复），所以配了一套不需要真模型的自测：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node scripts/test-acp.js      <span class="comment"># 或 npm run test:acp</span></span><br></pre></td></tr></table></figure>
+
+<p>测试自己起一个本地 OpenAI 兼容 mock，把 <code>HOME</code> 指到临时目录（绝不碰你真实的 <code>~/.luban</code>），覆盖 initialize &#x2F; session&#x2F;new &#x2F; 文本流 &#x2F; 多轮记忆 &#x2F; 写文件 diff 权限 &#x2F; ask_question &#x2F; 取消 &#x2F; 未知 session 这几条「协议接错才会挂」的路径。</p>
+<h2 id="试试看"><a href="#试试看" class="headerlink" title="试试看"></a>试试看</h2><p>如果你本来就在用 Zed 或 JetBrains，接上 Luban 大概五分钟。配置写法、参数说明、完整限制清单都在<a href="https://github.com/eppen/luban/blob/main/docs/acp.md">文档</a>里。</p>
+<p>遇到问题欢迎提 issue —— 尤其是真机联调的边角，那些往往是自测覆盖不到的。</p>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>AI</tag>
+        <tag>编码助手</tag>
+        <tag>ACP</tag>
+        <tag>Zed</tag>
+        <tag>JetBrains</tag>
+        <tag>开源</tag>
       </tags>
   </entry>
 </search>
