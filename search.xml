@@ -82,7 +82,9 @@
   <entry>
     <title>本周工作小结（2026-11-07 ~ 2026-11-13）</title>
     <url>/2026/11/13/2026-11-13-weekly-work-summary/</url>
-    <content><![CDATA[<h1 id="本周工作小结（2026-11-07-2026-11-13）"><a href="#本周工作小结（2026-11-07-2026-11-13）" class="headerlink" title="本周工作小结（2026-11-07 ~ 2026-11-13）"></a>本周工作小结（2026-11-07 ~ 2026-11-13）</h1><p>本周 jt-mes 项目共提交 <strong>72 个 commit</strong>，主要围绕三条线推进：EOS 单据设计器、固体盘点、SSO 单点登录。</p>
+    <content><![CDATA[<img src="/2026/11/13/2026-11-13-weekly-work-summary/cover.svg" class="">
+
+<p>本周 jt-mes 项目共提交 <strong>72 个 commit</strong>，主要围绕三条线推进：EOS 单据设计器、固体盘点、SSO 单点登录。</p>
 <h2 id="1-EOS-单据设计器"><a href="#1-EOS-单据设计器" class="headerlink" title="1. EOS 单据设计器"></a>1. EOS 单据设计器</h2><p>单据设计工具持续增强，本周合入 <code>feature/eos-document-design</code> 分支：</p>
 <ul>
 <li>表头设计器支持框选多选、整体移动与对齐&#x2F;分布</li>
@@ -114,10 +116,69 @@
 <li>EOS 单据设计器继续迭代</li>
 </ul>
 ]]></content>
+      <categories>
+        <category>工作小结</category>
+      </categories>
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
         <tag>EOS</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2026 work calendar</title>
+    <url>/2025/12/10/2026-work-calendar/</url>
+    <content><![CDATA[<p>介绍一个非常实用的开源项目：<a href="https://github.com/eppen/2026-work-calendar">2026-work-calendar</a>。</p>
+<p>这个项目的主要功能是将 PDF 格式的 2026 年工作日历转换为通用的 ICS 日历文件，方便导入到 Google Calendar、Outlook 或 Apple Calendar 中。</p>
+<h2 id="项目背景"><a href="#项目背景" class="headerlink" title="项目背景"></a>项目背景</h2><p>每年的工作日历通常以 PDF 或图片形式发布，手动将节假日和调休安排录入到手机或电脑日历中非常繁琐。这个工具通过自动化脚本解决了这个问题。</p>
+<p>pdf格式的日历</p>
+<img src="/2025/12/10/2026-work-calendar/1765374243229.png" class="" width="1765374243229">
+
+<p>2026&#x2F;01</p>
+<img src="/2025/12/10/2026-work-calendar/1765374530671.png" class="" width="1765374530671">
+
+<p>Google calendar</p>
+<img src="/2025/12/10/2026-work-calendar/1765374321988.png" class="" width="1765374321988">
+
+<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
+<li><strong>PDF 解析</strong>：自动解析 PDF 格式的日历表格。</li>
+<li><strong>智能识别</strong>：<ul>
+<li>识别黄色高亮的日期为休息日（节假日）。</li>
+<li>识别周末（周六&#x2F;周日）但没有高亮的日期为工作日（调休上班）。</li>
+</ul>
+</li>
+<li><strong>多格式输出</strong>：<ul>
+<li>生成标准 ICS 日历文件 (<code>calendar_2026.ics</code>)。</li>
+<li>生成 CSV 数据文件 (<code>calendar_2026.csv</code>)，便于二次分析。</li>
+</ul>
+</li>
+</ul>
+<h2 id="如何使用"><a href="#如何使用" class="headerlink" title="如何使用"></a>如何使用</h2><h3 id="1-准备环境"><a href="#1-准备环境" class="headerlink" title="1. 准备环境"></a>1. 准备环境</h3><p>首先克隆项目并安装依赖：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/eppen/2026-work-calendar.git</span><br><span class="line"><span class="built_in">cd</span> 2026-work-calendar</span><br><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+
+<p>主要依赖库包括 <code>pdfplumber</code>（用于 PDF 解析）和 <code>ics</code>（用于生成日历文件）。</p>
+<h3 id="2-运行脚本"><a href="#2-运行脚本" class="headerlink" title="2. 运行脚本"></a>2. 运行脚本</h3><p>确保目录下包含源文件 <code>附件：2026年工作日历表.pdf</code>，然后运行主脚本：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python generate_calendar.py</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-导入日历"><a href="#3-导入日历" class="headerlink" title="3. 导入日历"></a>3. 导入日历</h3><p>运行成功后，会生成 <code>calendar_2026.ics</code> 文件。你可以：</p>
+<ul>
+<li><strong>Google Calendar</strong>: 设置 -&gt; 导入和导出 -&gt; 选择文件导入。</li>
+<li><strong>Apple Calendar &#x2F; Outlook</strong>: 直接双击 ICS 文件即可添加。</li>
+</ul>
+<h2 id="数据处理规则"><a href="#数据处理规则" class="headerlink" title="数据处理规则"></a>数据处理规则</h2><ul>
+<li><strong>休息日</strong>：PDF 中黄色高亮的日期。</li>
+<li><strong>周末工作日</strong>：周六或周日，但未被标记为黄色的日期。</li>
+<li><strong>正常工作日</strong>：周一至周五且无高亮的日期（不会在日历中特别标记）。</li>
+</ul>
+<p>如果你也需要处理 2026 年的排班日历，不妨试试这个工具！</p>
+]]></content>
+      <categories>
+        <category>产品介绍</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>Calendar</tag>
+        <tag>Automation</tag>
       </tags>
   </entry>
   <entry>
@@ -271,161 +332,6 @@
       </tags>
   </entry>
   <entry>
-    <title>2026 work calendar</title>
-    <url>/2025/12/10/2026-work-calendar/</url>
-    <content><![CDATA[<p>介绍一个非常实用的开源项目：<a href="https://github.com/eppen/2026-work-calendar">2026-work-calendar</a>。</p>
-<p>这个项目的主要功能是将 PDF 格式的 2026 年工作日历转换为通用的 ICS 日历文件，方便导入到 Google Calendar、Outlook 或 Apple Calendar 中。</p>
-<h2 id="项目背景"><a href="#项目背景" class="headerlink" title="项目背景"></a>项目背景</h2><p>每年的工作日历通常以 PDF 或图片形式发布，手动将节假日和调休安排录入到手机或电脑日历中非常繁琐。这个工具通过自动化脚本解决了这个问题。</p>
-<p>pdf格式的日历</p>
-<img src="/2025/12/10/2026-work-calendar/1765374243229.png" class="" width="1765374243229">
-
-<p>2026&#x2F;01</p>
-<img src="/2025/12/10/2026-work-calendar/1765374530671.png" class="" width="1765374530671">
-
-<p>Google calendar</p>
-<img src="/2025/12/10/2026-work-calendar/1765374321988.png" class="" width="1765374321988">
-
-<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
-<li><strong>PDF 解析</strong>：自动解析 PDF 格式的日历表格。</li>
-<li><strong>智能识别</strong>：<ul>
-<li>识别黄色高亮的日期为休息日（节假日）。</li>
-<li>识别周末（周六&#x2F;周日）但没有高亮的日期为工作日（调休上班）。</li>
-</ul>
-</li>
-<li><strong>多格式输出</strong>：<ul>
-<li>生成标准 ICS 日历文件 (<code>calendar_2026.ics</code>)。</li>
-<li>生成 CSV 数据文件 (<code>calendar_2026.csv</code>)，便于二次分析。</li>
-</ul>
-</li>
-</ul>
-<h2 id="如何使用"><a href="#如何使用" class="headerlink" title="如何使用"></a>如何使用</h2><h3 id="1-准备环境"><a href="#1-准备环境" class="headerlink" title="1. 准备环境"></a>1. 准备环境</h3><p>首先克隆项目并安装依赖：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/eppen/2026-work-calendar.git</span><br><span class="line"><span class="built_in">cd</span> 2026-work-calendar</span><br><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
-
-<p>主要依赖库包括 <code>pdfplumber</code>（用于 PDF 解析）和 <code>ics</code>（用于生成日历文件）。</p>
-<h3 id="2-运行脚本"><a href="#2-运行脚本" class="headerlink" title="2. 运行脚本"></a>2. 运行脚本</h3><p>确保目录下包含源文件 <code>附件：2026年工作日历表.pdf</code>，然后运行主脚本：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python generate_calendar.py</span><br></pre></td></tr></table></figure>
-
-<h3 id="3-导入日历"><a href="#3-导入日历" class="headerlink" title="3. 导入日历"></a>3. 导入日历</h3><p>运行成功后，会生成 <code>calendar_2026.ics</code> 文件。你可以：</p>
-<ul>
-<li><strong>Google Calendar</strong>: 设置 -&gt; 导入和导出 -&gt; 选择文件导入。</li>
-<li><strong>Apple Calendar &#x2F; Outlook</strong>: 直接双击 ICS 文件即可添加。</li>
-</ul>
-<h2 id="数据处理规则"><a href="#数据处理规则" class="headerlink" title="数据处理规则"></a>数据处理规则</h2><ul>
-<li><strong>休息日</strong>：PDF 中黄色高亮的日期。</li>
-<li><strong>周末工作日</strong>：周六或周日，但未被标记为黄色的日期。</li>
-<li><strong>正常工作日</strong>：周一至周五且无高亮的日期（不会在日历中特别标记）。</li>
-</ul>
-<p>如果你也需要处理 2026 年的排班日历，不妨试试这个工具！</p>
-]]></content>
-      <categories>
-        <category>产品介绍</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>Calendar</tag>
-        <tag>Automation</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>AI Daily · 2026年5月21日 · MES 工作区简报</title>
-    <url>/2026/09/10/ai-daily-mes-brief-2026-05-21/</url>
-    <content><![CDATA[<img src="/2026/09/10/ai-daily-mes-brief-2026-05-21/cover.png" class="">
-
-<blockquote>
-<p>编码 Agent 产品层加速成熟；Harness（脚手架）仍是能力放大器；检索&#x2F;MCP 成为企业代码库 Agent 的基础设施。</p>
-</blockquote>
-<h2 id="核心摘要"><a href="#核心摘要" class="headerlink" title="核心摘要"></a>核心摘要</h2><ul>
-<li><strong>Harness 决定上限</strong>：同一模型在不同 Harness 下表现可差近一倍（如 Gemini 3.1 Pro 17.7→31.4），说明 Cursor&#x2F;规则&#x2F;子 Agent 配置值得持续投入，而非只换模型。</li>
-<li><strong>编码 Agent 从 IDE 走向跨设备运维</strong>：Codex 支持手机远程操作已锁屏 Mac、Appshots 抓取应用上下文，预示「长期在线操作员」形态，与 MES 7×24 运维场景有类比价值。</li>
-<li><strong>Agent 架构建议先单 Agent</strong>：工具&#x2F;提示膨胀后再拆 Manager&#x2F;子 Agent；与当前 <code>.cursor/rules</code> + 按需 <code>Task</code> 子代理的模式一致。</li>
-<li><strong>代码库检索 + MCP 一体化</strong>：Weaviate 内置 MCP、LangChain 沙箱 Auth Proxy 与 typed streaming，指向「大单体 Java 多模块仓库」的安全 RAG 方向。</li>
-<li><strong>开源编码模型竞争加剧</strong>：Qwen3.7-Max 在 SWE-bench 等榜单靠前，社区期待 27B&#x2F;35B 开放权重；对本地&#x2F;私有化辅助编码有参考意义。</li>
-</ul>
-<h2 id="与-mes-parent-直接相关"><a href="#与-mes-parent-直接相关" class="headerlink" title="与 mes-parent 直接相关"></a>与 mes-parent 直接相关</h2><h3 id="1-继续投资「Harness」，而不是只追新模型"><a href="#1-继续投资「Harness」，而不是只追新模型" class="headerlink" title="1. 继续投资「Harness」，而不是只追新模型"></a>1. 继续投资「Harness」，而不是只追新模型</h3><ul>
-<li>本仓库已有 <code>.cursor/rules</code>、<code>copilot-instructions.md</code>、HTML&#x2F;JS 版本规范等，本质上就是 <strong>Harness</strong>。</li>
-<li><strong>建议</strong>：把反复出现的坑（如 <code>var vm</code> 勿包在 <code>$(function()&#123;&#125;)</code>、<code>@Transactional</code> 默认 rollback、<code>html</code> 改 JS 必 bump 版本）沉淀进规则，效果往往大于换模型。</li>
-</ul>
-<h3 id="2-子-Agent-用在「模块边界清晰」的任务"><a href="#2-子-Agent-用在「模块边界清晰」的任务" class="headerlink" title="2. 子 Agent 用在「模块边界清晰」的任务"></a>2. 子 Agent 用在「模块边界清晰」的任务</h3><ul>
-<li>行业共识：先单 Agent，再在工具&#x2F;提示失控时拆子 Agent。</li>
-<li><strong>适合 mes-parent</strong>：按模块并行（如 <code>mes-plan</code> 页面规范对齐、<code>mes-document</code> 接口排查），避免一个 Agent 同时改十几个 <code>pom.xml</code>。</li>
-<li><strong>不适合</strong>：跨模块大重构且无明确回滚点——应先拆计划 + 小步提交。</li>
-</ul>
-<h3 id="3-MCP-与大型-Java-单体仓库"><a href="#3-MCP-与大型-Java-单体仓库" class="headerlink" title="3. MCP 与大型 Java 单体仓库"></a>3. MCP 与大型 Java 单体仓库</h3><ul>
-<li>Weaviate 内置 MCP + 混合检索（BM25 + 向量）说明：<strong>Agent 读全仓</strong> 时检索层是产品差异化点。</li>
-<li>本工作区已启用 MySQL&#x2F;MSSQL 等 MCP，可扩展模式：<ul>
-<li><strong>只读 Schema&#x2F;样例查询</strong> 辅助写 Mapper&#x2F;XML</li>
-<li><strong>禁止</strong> Agent 直接执行破坏性 SQL（配合二次确认，与现有删除按钮规范一致）</li>
-</ul>
-</li>
-</ul>
-<h3 id="4-编码-Agent-工作流（可借鉴到侧项目-脚本）"><a href="#4-编码-Agent-工作流（可借鉴到侧项目-脚本）" class="headerlink" title="4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）"></a>4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）</h3><p>Reddit 高赞「十年工程师手机 Vibe Coding」要点，经筛选后适用于 <strong>非核心生产路径</strong> 的实验性开发：</p>
-<table>
-<thead>
-<tr>
-<th>实践</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>计划模式先行</td>
-<td>先出计划、人工收窄范围，再自动改代码</td>
-</tr>
-<tr>
-<td>任务粒度</td>
-<td>计划须能「装在脑子里」；过大则拆</td>
-</tr>
-<tr>
-<td>每步 git commit</td>
-<td>与 MES 多模块协作时的回滚习惯一致</td>
-</tr>
-<tr>
-<td>测试与 E2E</td>
-<td>要求 Agent 生成测试；复杂变更加安全&#x2F;测试审查子步骤</td>
-</tr>
-<tr>
-<td>明确非目标</td>
-<td>提示中写清「不要动」的模块&#x2F;文件</td>
-</tr>
-</tbody></table>
-<h3 id="5-培训资源（团队-upskill）"><a href="#5-培训资源（团队-upskill）" class="headerlink" title="5. 培训资源（团队 upskill）"></a>5. 培训资源（团队 upskill）</h3><ul>
-<li>Anthropic 官方免费课程含 <strong>MCP、Claude Code、Plan Mode</strong>（<a href="https://www.anthropic.com/learn">anthropic.com&#x2F;learn</a>）。</li>
-<li><strong>建议</strong>：前端&#x2F;全栈同事优先 MCP + Agent 课；后端可侧重 Claude API + 企业部署路径。</li>
-</ul>
-<h2 id="工具与产品动态（节选）"><a href="#工具与产品动态（节选）" class="headerlink" title="工具与产品动态（节选）"></a>工具与产品动态（节选）</h2><h3 id="Codex-产品层"><a href="#Codex-产品层" class="headerlink" title="Codex 产品层"></a>Codex 产品层</h3><ul>
-<li><strong>Appshots</strong>：Mac 应用窗口截图+文本，丰富上下文。</li>
-<li><strong>远程 Mac 操作</strong>：手机可在 Mac 锁屏时安全调用应用——长期驻场 Agent 的形态信号。</li>
-<li><strong>团队插件共享、组织分析</strong>：企业落地编码 Agent 时的治理需求。</li>
-</ul>
-<h3 id="LangChain"><a href="#LangChain" class="headerlink" title="LangChain"></a>LangChain</h3><ul>
-<li><strong>Sandbox Auth Proxy</strong>：控制 Agent 与外界边界。</li>
-<li><strong>Typed streaming</strong>：工具&#x2F;子 Agent&#x2F;中断作为一等公民，而非纯 token 流——利于做「MES 操作进度 UI」类投影（若未来做内部 Agent 控制台）。</li>
-</ul>
-<h3 id="其他信号"><a href="#其他信号" class="headerlink" title="其他信号"></a>其他信号</h3><ul>
-<li><strong>mini-swe-agent</strong> 适配 ProgramBench：软件工程 Agent 的 Harness 创新仍在快速迭代。</li>
-<li><strong>turbopuffer</strong> 达 $100M ARR（检索基础设施）：上下文检索是 Agent 产品的核心战场。</li>
-</ul>
-<h2 id="模型与开源生态（节选）"><a href="#模型与开源生态（节选）" class="headerlink" title="模型与开源生态（节选）"></a>模型与开源生态（节选）</h2><ul>
-<li><strong>Qwen3.7-Max</strong>：多项编码&#x2F;Agent 基准靠前；开放权重 27B&#x2F;35B 仍待观望。</li>
-<li>**Cohere Command A+**：Apache 2.0 MoE，面向企业 Agent；社区关注 GGUF 本地部署。</li>
-<li><strong>Meta 向 Heretic 发函</strong>：Llama 衍生权重合规风险上升，选型需注意许可证链。</li>
-</ul>
-<h2 id="关键词"><a href="#关键词" class="headerlink" title="关键词"></a>关键词</h2><p>#CodingAgent #MCP #Harness #Cursor #LangChain #Qwen #Java #MES #检索 #子Agent</p>
-<hr>
-<p>数据来源: <a href="https://news.smol.ai/issues/26-05-21-not-much/">smol.ai · 2026-05-21</a><br>生成时间: 2026-05-23（由 ai-daily 插件拉取并针对 mes-parent 裁剪）</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>MES</tag>
-        <tag>AI Daily</tag>
-        <tag>CodingAgent</tag>
-        <tag>MCP</tag>
-        <tag>Harness</tag>
-        <tag>Cursor</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>AI 的发展历程与最终愿景</title>
     <url>/2026/07/30/ai-development-history-and-vision/</url>
     <content><![CDATA[<img src="/2026/07/30/ai-development-history-and-vision/cover.png" class="">
@@ -560,6 +466,105 @@
         <tag>AI</tag>
         <tag>学习</tag>
         <tag>效率</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>AI Daily · 2026年5月21日 · MES 工作区简报</title>
+    <url>/2026/09/10/ai-daily-mes-brief-2026-05-21/</url>
+    <content><![CDATA[<img src="/2026/09/10/ai-daily-mes-brief-2026-05-21/cover.png" class="">
+
+<blockquote>
+<p>编码 Agent 产品层加速成熟；Harness（脚手架）仍是能力放大器；检索&#x2F;MCP 成为企业代码库 Agent 的基础设施。</p>
+</blockquote>
+<h2 id="核心摘要"><a href="#核心摘要" class="headerlink" title="核心摘要"></a>核心摘要</h2><ul>
+<li><strong>Harness 决定上限</strong>：同一模型在不同 Harness 下表现可差近一倍（如 Gemini 3.1 Pro 17.7→31.4），说明 Cursor&#x2F;规则&#x2F;子 Agent 配置值得持续投入，而非只换模型。</li>
+<li><strong>编码 Agent 从 IDE 走向跨设备运维</strong>：Codex 支持手机远程操作已锁屏 Mac、Appshots 抓取应用上下文，预示「长期在线操作员」形态，与 MES 7×24 运维场景有类比价值。</li>
+<li><strong>Agent 架构建议先单 Agent</strong>：工具&#x2F;提示膨胀后再拆 Manager&#x2F;子 Agent；与当前 <code>.cursor/rules</code> + 按需 <code>Task</code> 子代理的模式一致。</li>
+<li><strong>代码库检索 + MCP 一体化</strong>：Weaviate 内置 MCP、LangChain 沙箱 Auth Proxy 与 typed streaming，指向「大单体 Java 多模块仓库」的安全 RAG 方向。</li>
+<li><strong>开源编码模型竞争加剧</strong>：Qwen3.7-Max 在 SWE-bench 等榜单靠前，社区期待 27B&#x2F;35B 开放权重；对本地&#x2F;私有化辅助编码有参考意义。</li>
+</ul>
+<h2 id="与-mes-parent-直接相关"><a href="#与-mes-parent-直接相关" class="headerlink" title="与 mes-parent 直接相关"></a>与 mes-parent 直接相关</h2><h3 id="1-继续投资「Harness」，而不是只追新模型"><a href="#1-继续投资「Harness」，而不是只追新模型" class="headerlink" title="1. 继续投资「Harness」，而不是只追新模型"></a>1. 继续投资「Harness」，而不是只追新模型</h3><ul>
+<li>本仓库已有 <code>.cursor/rules</code>、<code>copilot-instructions.md</code>、HTML&#x2F;JS 版本规范等，本质上就是 <strong>Harness</strong>。</li>
+<li><strong>建议</strong>：把反复出现的坑（如 <code>var vm</code> 勿包在 <code>$(function()&#123;&#125;)</code>、<code>@Transactional</code> 默认 rollback、<code>html</code> 改 JS 必 bump 版本）沉淀进规则，效果往往大于换模型。</li>
+</ul>
+<h3 id="2-子-Agent-用在「模块边界清晰」的任务"><a href="#2-子-Agent-用在「模块边界清晰」的任务" class="headerlink" title="2. 子 Agent 用在「模块边界清晰」的任务"></a>2. 子 Agent 用在「模块边界清晰」的任务</h3><ul>
+<li>行业共识：先单 Agent，再在工具&#x2F;提示失控时拆子 Agent。</li>
+<li><strong>适合 mes-parent</strong>：按模块并行（如 <code>mes-plan</code> 页面规范对齐、<code>mes-document</code> 接口排查），避免一个 Agent 同时改十几个 <code>pom.xml</code>。</li>
+<li><strong>不适合</strong>：跨模块大重构且无明确回滚点——应先拆计划 + 小步提交。</li>
+</ul>
+<h3 id="3-MCP-与大型-Java-单体仓库"><a href="#3-MCP-与大型-Java-单体仓库" class="headerlink" title="3. MCP 与大型 Java 单体仓库"></a>3. MCP 与大型 Java 单体仓库</h3><ul>
+<li>Weaviate 内置 MCP + 混合检索（BM25 + 向量）说明：<strong>Agent 读全仓</strong> 时检索层是产品差异化点。</li>
+<li>本工作区已启用 MySQL&#x2F;MSSQL 等 MCP，可扩展模式：<ul>
+<li><strong>只读 Schema&#x2F;样例查询</strong> 辅助写 Mapper&#x2F;XML</li>
+<li><strong>禁止</strong> Agent 直接执行破坏性 SQL（配合二次确认，与现有删除按钮规范一致）</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-编码-Agent-工作流（可借鉴到侧项目-脚本）"><a href="#4-编码-Agent-工作流（可借鉴到侧项目-脚本）" class="headerlink" title="4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）"></a>4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）</h3><p>Reddit 高赞「十年工程师手机 Vibe Coding」要点，经筛选后适用于 <strong>非核心生产路径</strong> 的实验性开发：</p>
+<table>
+<thead>
+<tr>
+<th>实践</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>计划模式先行</td>
+<td>先出计划、人工收窄范围，再自动改代码</td>
+</tr>
+<tr>
+<td>任务粒度</td>
+<td>计划须能「装在脑子里」；过大则拆</td>
+</tr>
+<tr>
+<td>每步 git commit</td>
+<td>与 MES 多模块协作时的回滚习惯一致</td>
+</tr>
+<tr>
+<td>测试与 E2E</td>
+<td>要求 Agent 生成测试；复杂变更加安全&#x2F;测试审查子步骤</td>
+</tr>
+<tr>
+<td>明确非目标</td>
+<td>提示中写清「不要动」的模块&#x2F;文件</td>
+</tr>
+</tbody></table>
+<h3 id="5-培训资源（团队-upskill）"><a href="#5-培训资源（团队-upskill）" class="headerlink" title="5. 培训资源（团队 upskill）"></a>5. 培训资源（团队 upskill）</h3><ul>
+<li>Anthropic 官方免费课程含 <strong>MCP、Claude Code、Plan Mode</strong>（<a href="https://www.anthropic.com/learn">anthropic.com&#x2F;learn</a>）。</li>
+<li><strong>建议</strong>：前端&#x2F;全栈同事优先 MCP + Agent 课；后端可侧重 Claude API + 企业部署路径。</li>
+</ul>
+<h2 id="工具与产品动态（节选）"><a href="#工具与产品动态（节选）" class="headerlink" title="工具与产品动态（节选）"></a>工具与产品动态（节选）</h2><h3 id="Codex-产品层"><a href="#Codex-产品层" class="headerlink" title="Codex 产品层"></a>Codex 产品层</h3><ul>
+<li><strong>Appshots</strong>：Mac 应用窗口截图+文本，丰富上下文。</li>
+<li><strong>远程 Mac 操作</strong>：手机可在 Mac 锁屏时安全调用应用——长期驻场 Agent 的形态信号。</li>
+<li><strong>团队插件共享、组织分析</strong>：企业落地编码 Agent 时的治理需求。</li>
+</ul>
+<h3 id="LangChain"><a href="#LangChain" class="headerlink" title="LangChain"></a>LangChain</h3><ul>
+<li><strong>Sandbox Auth Proxy</strong>：控制 Agent 与外界边界。</li>
+<li><strong>Typed streaming</strong>：工具&#x2F;子 Agent&#x2F;中断作为一等公民，而非纯 token 流——利于做「MES 操作进度 UI」类投影（若未来做内部 Agent 控制台）。</li>
+</ul>
+<h3 id="其他信号"><a href="#其他信号" class="headerlink" title="其他信号"></a>其他信号</h3><ul>
+<li><strong>mini-swe-agent</strong> 适配 ProgramBench：软件工程 Agent 的 Harness 创新仍在快速迭代。</li>
+<li><strong>turbopuffer</strong> 达 $100M ARR（检索基础设施）：上下文检索是 Agent 产品的核心战场。</li>
+</ul>
+<h2 id="模型与开源生态（节选）"><a href="#模型与开源生态（节选）" class="headerlink" title="模型与开源生态（节选）"></a>模型与开源生态（节选）</h2><ul>
+<li><strong>Qwen3.7-Max</strong>：多项编码&#x2F;Agent 基准靠前；开放权重 27B&#x2F;35B 仍待观望。</li>
+<li>**Cohere Command A+**：Apache 2.0 MoE，面向企业 Agent；社区关注 GGUF 本地部署。</li>
+<li><strong>Meta 向 Heretic 发函</strong>：Llama 衍生权重合规风险上升，选型需注意许可证链。</li>
+</ul>
+<h2 id="关键词"><a href="#关键词" class="headerlink" title="关键词"></a>关键词</h2><p>#CodingAgent #MCP #Harness #Cursor #LangChain #Qwen #Java #MES #检索 #子Agent</p>
+<hr>
+<p>数据来源: <a href="https://news.smol.ai/issues/26-05-21-not-much/">smol.ai · 2026-05-21</a><br>生成时间: 2026-05-23（由 ai-daily 插件拉取并针对 mes-parent 裁剪）</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>MES</tag>
+        <tag>AI Daily</tag>
+        <tag>CodingAgent</tag>
+        <tag>MCP</tag>
+        <tag>Harness</tag>
+        <tag>Cursor</tag>
       </tags>
   </entry>
   <entry>
@@ -1795,185 +1800,6 @@
       </tags>
   </entry>
   <entry>
-    <title>Flash 三国杀：DeepSeek / MiniMax / 小米 MiMo 轻量旗舰对比</title>
-    <url>/2026/11/11/flash-model-showdown-deepseek-minimax-mimo/</url>
-    <content><![CDATA[<p>2026 年底，三家国产厂商几乎同时把「Flash」档推到台前：DeepSeek 的 V4.1-Flash、MiniMax 的 M3.1 Flash、小米的 MiMo-V2.6-Flash。它们都主打「快 + 便宜」，但定位并不重合——一个押注极致成本，一个押注 Agent 能力，一个押注多模态。本文把三家的官方规格、benchmark、价格和速度摆在一起，帮你按场景选。</p>
-<h2 id="一句话定位"><a href="#一句话定位" class="headerlink" title="一句话定位"></a>一句话定位</h2><table>
-<thead>
-<tr>
-<th>模型</th>
-<th>一句话定位</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>DeepSeek V4.1-Flash</td>
-<td>极致成本 + 高并发，缓存命中近乎免费</td>
-</tr>
-<tr>
-<td>MiniMax M3.1 Flash</td>
-<td>Agent &#x2F; 编程 &#x2F; 电脑操作，速度最快</td>
-</tr>
-<tr>
-<td>小米 MiMo-V2.6-Flash</td>
-<td>多模态（含音频），输出价最低</td>
-</tr>
-</tbody></table>
-<h2 id="规格对比"><a href="#规格对比" class="headerlink" title="规格对比"></a>规格对比</h2><table>
-<thead>
-<tr>
-<th>维度</th>
-<th>DeepSeek V4.1-Flash</th>
-<th>MiniMax M3.1 Flash</th>
-<th>MiMo-V2.6-Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>上下文窗口</td>
-<td>256K</td>
-<td>200K</td>
-<td>256K</td>
-</tr>
-<tr>
-<td>最大输出</td>
-<td>384K</td>
-<td>128K</td>
-<td>128K</td>
-</tr>
-<tr>
-<td>思考模式</td>
-<td>可开关</td>
-<td>常开（不可关）</td>
-<td>可开关</td>
-</tr>
-<tr>
-<td>多模态输入</td>
-<td>文本</td>
-<td>文本</td>
-<td>文本 + 图像 + 音频</td>
-</tr>
-<tr>
-<td>并发上限</td>
-<td>2500</td>
-<td>未公开</td>
-<td>未公开</td>
-</tr>
-</tbody></table>
-<p>几点值得注意：</p>
-<ul>
-<li><strong>DeepSeek 的输出上限 384K 是三者中最长</strong>，适合超长生成任务；并发 2500 也是公开数据里最高的，适合高并发批量场景。</li>
-<li><strong>MiniMax 的思考模式常开、不可关闭</strong>，意味着每一轮都会产生思考 token，成本和延迟都吃这一点；换来的是推理能力的稳定发挥。</li>
-<li><strong>只有 MiMo 支持音频输入</strong>，是三者里唯一能做语音相关任务的原生多模态模型。</li>
-</ul>
-<h2 id="Benchmark-对比"><a href="#Benchmark-对比" class="headerlink" title="Benchmark 对比"></a>Benchmark 对比</h2><p>这里必须先说明一个数据缺口：<strong>只有 MiniMax 公开了 Flash 档的完整 benchmark</strong>，DeepSeek 和小米对 Flash 档都只给了规格、没给详细分数（DeepSeek 的详表只覆盖 Pro &#x2F; R1，小米只宣传了 Pro 的 Artificial Analysis 46.32 分）。所以下面的对比对 MiniMax 是「实测」，对另两家是「未披露」。</p>
-<p>MiniMax M3.1 Flash 官方公布的成绩：</p>
-<table>
-<thead>
-<tr>
-<th>Benchmark</th>
-<th>M3.1 Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>DeepSWE（编程）</td>
-<td>73.7%</td>
-</tr>
-<tr>
-<td>Terminal-Bench Pro</td>
-<td>51.6%</td>
-</tr>
-<tr>
-<td>BrowseComp</td>
-<td>50.0%</td>
-</tr>
-<tr>
-<td>AgentCompany</td>
-<td>76.0%</td>
-</tr>
-<tr>
-<td>OSWorld（电脑操作）</td>
-<td>61.7</td>
-</tr>
-<tr>
-<td>CyberGym</td>
-<td>82.0%</td>
-</tr>
-<tr>
-<td>Vending-Bench 2</td>
-<td>2393</td>
-</tr>
-</tbody></table>
-<p>从这份表能看出 MiniMax 的重心非常明确：<strong>Agent、编程、电脑操作、网络安全</strong>这几类任务全面领先，尤其 OSWorld 61.7 和 CyberGym 82% 在 Flash 档里是稀缺的。代价是它没有把「通用对话 &#x2F; 写作」作为宣传重点。</p>
-<p>DeepSeek 和 MiMo 的 Flash 档没有对应分数可比，这是官方未披露，不是本文遗漏。若要横向比编程或 Agent 能力，目前只能参考它们 Pro 档的成绩，但那已经不是「Flash 对 Flash」的公平对比了。</p>
-<h2 id="价格与速度"><a href="#价格与速度" class="headerlink" title="价格与速度"></a>价格与速度</h2><p>以官方 API 定价为准，单位为每百万 token（¥ &#x2F; $）：</p>
-<table>
-<thead>
-<tr>
-<th>项目</th>
-<th>DeepSeek V4.1-Flash</th>
-<th>MiniMax M3.1 Flash</th>
-<th>MiMo-V2.6-Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>输入（缓存未命中）</td>
-<td>$0.034</td>
-<td>¥1.5（≈$0.21）</td>
-<td>¥1.2（≈$0.17）</td>
-</tr>
-<tr>
-<td>输入（缓存命中）</td>
-<td>$0.003</td>
-<td>未公开</td>
-<td>未公开</td>
-</tr>
-<tr>
-<td>输出</td>
-<td>$0.12</td>
-<td>¥4（≈$0.56）</td>
-<td>¥2（≈$0.28）</td>
-</tr>
-<tr>
-<td>速度</td>
-<td>未公开</td>
-<td>200+ TPS</td>
-<td>未公开</td>
-</tr>
-</tbody></table>
-<p>价格上有几个反差点：</p>
-<ul>
-<li><strong>DeepSeek 的缓存命中价 $0.003&#x2F;M 几乎等于免费</strong>，对重复前缀多的场景（如长 system prompt、RAG、多轮对话）成本优势碾压级。</li>
-<li><strong>MiMo 的输出价 ¥2&#x2F;M 是三者最低</strong>，输出密集型任务（长文生成、代码补全）更划算。</li>
-<li><strong>MiniMax 输出价 ¥4&#x2F;M 最贵</strong>，叠加「思考常开」带来的额外思考 token，实际单次成本会明显高于标价。</li>
-<li><strong>速度上只有 MiniMax 公开了 200+ TPS</strong>，是三者里唯一有明确速度数据的，对延迟敏感的交互式 Agent 场景是加分项。</li>
-</ul>
-<h2 id="怎么选"><a href="#怎么选" class="headerlink" title="怎么选"></a>怎么选</h2><p>按场景给结论：</p>
-<ul>
-<li><strong>Agent &#x2F; 编程 &#x2F; 电脑操作 &#x2F; 网络安全</strong> → <strong>MiniMax M3.1 Flash</strong>。它是唯一有完整公开成绩且在 DeepSWE、OSWorld、CyberGym 上领先的，200+ TPS 也最快。代价是思考不可关、输出价最贵，预算敏感时要掂量。</li>
-<li><strong>多模态（尤其音频 &#x2F; 视频）</strong> → <strong>MiMo-V2.6-Flash</strong>。唯一原生音频输入，输出价最低，适合语音交互、音视频理解类应用。</li>
-<li><strong>极致成本 &#x2F; 高并发批量</strong> → <strong>DeepSeek V4.1-Flash</strong>。缓存命中 $0.003&#x2F;M 近乎免费，输出上限 384K 最长，并发 2500 最高，适合大批量、重复前缀多的离线或半离线任务。</li>
-</ul>
-<p>如果只能记一句话：<strong>要 Agent 能力选 MiniMax，要多模态选 MiMo，要省钱选 DeepSeek。</strong></p>
-<h2 id="数据来源"><a href="#数据来源" class="headerlink" title="数据来源"></a>数据来源</h2><ul>
-<li>DeepSeek：官方定价与模型文档（V4.1-Flash 规格、价格、并发；benchmark 详表仅覆盖 Pro &#x2F; R1）。</li>
-<li>MiniMax：官方博客《MiniMax M3.1 Flash：为 Agent 而生的轻量旗舰》（规格、benchmark、价格、200+ TPS）。</li>
-<li>小米 MiMo：官方文档（MiMo-V2.6-Flash 规格、价格、多模态能力；Pro 档 Artificial Analysis 46.32 分）。</li>
-</ul>
-<blockquote>
-<p>说明：三家对 Flash 档的信息披露程度不同，MiniMax 最完整，DeepSeek 与小米未公布 Flash 档详细 benchmark。本文所有数据均来自各厂商官方渠道，未混入第三方评测。</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>DeepSeek</tag>
-        <tag>MiniMax</tag>
-        <tag>MiMo</tag>
-        <tag>LLM</tag>
-        <tag>模型对比</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>EOS 菜单树 NodeID 与 ObjectID 说明</title>
     <url>/2026/07/31/eos-role-tree-nodeid-objectid/</url>
     <content><![CDATA[<img src="/2026/07/31/eos-role-tree-nodeid-objectid/cover.svg" class="">
@@ -2515,6 +2341,210 @@
       </tags>
   </entry>
   <entry>
+    <title>Flash 三国杀：DeepSeek / MiniMax / 小米 MiMo 轻量旗舰对比</title>
+    <url>/2026/11/11/flash-model-showdown-deepseek-minimax-mimo/</url>
+    <content><![CDATA[<p>2026 年底，三家国产厂商几乎同时把「Flash」档推到台前：DeepSeek 的 V4.1-Flash、MiniMax 的 M3.1 Flash、小米的 MiMo-V2.6-Flash。它们都主打「快 + 便宜」，但定位并不重合——一个押注极致成本，一个押注 Agent 能力，一个押注多模态。本文把三家的官方规格、benchmark、价格和速度摆在一起，帮你按场景选。</p>
+<h2 id="一句话定位"><a href="#一句话定位" class="headerlink" title="一句话定位"></a>一句话定位</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>一句话定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DeepSeek V4.1-Flash</td>
+<td>极致成本 + 高并发，缓存命中近乎免费</td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td>Agent &#x2F; 编程 &#x2F; 电脑操作，速度最快</td>
+</tr>
+<tr>
+<td>小米 MiMo-V2.6-Flash</td>
+<td>多模态（含音频），输出价最低</td>
+</tr>
+</tbody></table>
+<h2 id="规格对比"><a href="#规格对比" class="headerlink" title="规格对比"></a>规格对比</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>DeepSeek V4.1-Flash</th>
+<th>MiniMax M3.1 Flash</th>
+<th>MiMo-V2.6-Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上下文窗口</td>
+<td>256K</td>
+<td>200K</td>
+<td>256K</td>
+</tr>
+<tr>
+<td>最大输出</td>
+<td>384K</td>
+<td>128K</td>
+<td>128K</td>
+</tr>
+<tr>
+<td>思考模式</td>
+<td>可开关</td>
+<td>常开（不可关）</td>
+<td>可开关</td>
+</tr>
+<tr>
+<td>多模态输入</td>
+<td>文本</td>
+<td>文本</td>
+<td>文本 + 图像 + 音频</td>
+</tr>
+<tr>
+<td>并发上限</td>
+<td>2500</td>
+<td>未公开</td>
+<td>未公开</td>
+</tr>
+</tbody></table>
+<p>几点值得注意：</p>
+<ul>
+<li><strong>DeepSeek 的输出上限 384K 是三者中最长</strong>，适合超长生成任务；并发 2500 也是公开数据里最高的，适合高并发批量场景。</li>
+<li><strong>MiniMax 的思考模式常开、不可关闭</strong>，意味着每一轮都会产生思考 token，成本和延迟都吃这一点；换来的是推理能力的稳定发挥。</li>
+<li><strong>只有 MiMo 支持音频输入</strong>，是三者里唯一能做语音相关任务的原生多模态模型。</li>
+</ul>
+<h2 id="Benchmark-对比"><a href="#Benchmark-对比" class="headerlink" title="Benchmark 对比"></a>Benchmark 对比</h2><p>这里必须先说明一个数据缺口：<strong>只有 MiniMax 公开了 Flash 档的完整 benchmark</strong>，DeepSeek 和小米对 Flash 档都只给了规格、没给详细分数（DeepSeek 的详表只覆盖 Pro &#x2F; R1，小米只宣传了 Pro 的 Artificial Analysis 46.32 分）。所以下面的对比对 MiniMax 是「实测」，对另两家是「未披露」。</p>
+<p>MiniMax M3.1 Flash 官方公布的成绩：</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>M3.1 Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DeepSWE（编程）</td>
+<td>73.7%</td>
+</tr>
+<tr>
+<td>Terminal-Bench Pro</td>
+<td>51.6%</td>
+</tr>
+<tr>
+<td>BrowseComp</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>AgentCompany</td>
+<td>76.0%</td>
+</tr>
+<tr>
+<td>OSWorld（电脑操作）</td>
+<td>61.7</td>
+</tr>
+<tr>
+<td>CyberGym</td>
+<td>82.0%</td>
+</tr>
+<tr>
+<td>Vending-Bench 2</td>
+<td>2393</td>
+</tr>
+</tbody></table>
+<p>从这份表能看出 MiniMax 的重心非常明确：<strong>Agent、编程、电脑操作、网络安全</strong>这几类任务全面领先，尤其 OSWorld 61.7 和 CyberGym 82% 在 Flash 档里是稀缺的。代价是它没有把「通用对话 &#x2F; 写作」作为宣传重点。</p>
+<p>DeepSeek 和 MiMo 的 Flash 档没有对应分数可比，这是官方未披露，不是本文遗漏。若要横向比编程或 Agent 能力，目前只能参考它们 Pro 档的成绩，但那已经不是「Flash 对 Flash」的公平对比了。</p>
+<h2 id="价格与速度"><a href="#价格与速度" class="headerlink" title="价格与速度"></a>价格与速度</h2><p>以官方 API 定价为准，单位为每百万 token（¥ &#x2F; $）：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>DeepSeek V4.1-Flash</th>
+<th>MiniMax M3.1 Flash</th>
+<th>MiMo-V2.6-Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入（缓存未命中）</td>
+<td>$0.034</td>
+<td>¥1.5（≈$0.21）</td>
+<td>¥1.2（≈$0.17）</td>
+</tr>
+<tr>
+<td>输入（缓存命中）</td>
+<td>$0.003</td>
+<td>未公开</td>
+<td>未公开</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>$0.12</td>
+<td>¥4（≈$0.56）</td>
+<td>¥2（≈$0.28）</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>未公开</td>
+<td>200+ TPS</td>
+<td>未公开</td>
+</tr>
+</tbody></table>
+<p>价格上有几个反差点：</p>
+<ul>
+<li><strong>DeepSeek 的缓存命中价 $0.003&#x2F;M 几乎等于免费</strong>，对重复前缀多的场景（如长 system prompt、RAG、多轮对话）成本优势碾压级。</li>
+<li><strong>MiMo 的输出价 ¥2&#x2F;M 是三者最低</strong>，输出密集型任务（长文生成、代码补全）更划算。</li>
+<li><strong>MiniMax 输出价 ¥4&#x2F;M 最贵</strong>，叠加「思考常开」带来的额外思考 token，实际单次成本会明显高于标价。</li>
+<li><strong>速度上只有 MiniMax 公开了 200+ TPS</strong>，是三者里唯一有明确速度数据的，对延迟敏感的交互式 Agent 场景是加分项。</li>
+</ul>
+<h2 id="怎么选"><a href="#怎么选" class="headerlink" title="怎么选"></a>怎么选</h2><p>按场景给结论：</p>
+<ul>
+<li><strong>Agent &#x2F; 编程 &#x2F; 电脑操作 &#x2F; 网络安全</strong> → <strong>MiniMax M3.1 Flash</strong>。它是唯一有完整公开成绩且在 DeepSWE、OSWorld、CyberGym 上领先的，200+ TPS 也最快。代价是思考不可关、输出价最贵，预算敏感时要掂量。</li>
+<li><strong>多模态（尤其音频 &#x2F; 视频）</strong> → <strong>MiMo-V2.6-Flash</strong>。唯一原生音频输入，输出价最低，适合语音交互、音视频理解类应用。</li>
+<li><strong>极致成本 &#x2F; 高并发批量</strong> → <strong>DeepSeek V4.1-Flash</strong>。缓存命中 $0.003&#x2F;M 近乎免费，输出上限 384K 最长，并发 2500 最高，适合大批量、重复前缀多的离线或半离线任务。</li>
+</ul>
+<p>如果只能记一句话：<strong>要 Agent 能力选 MiniMax，要多模态选 MiMo，要省钱选 DeepSeek。</strong></p>
+<h2 id="数据来源"><a href="#数据来源" class="headerlink" title="数据来源"></a>数据来源</h2><ul>
+<li>DeepSeek：官方定价与模型文档（V4.1-Flash 规格、价格、并发；benchmark 详表仅覆盖 Pro &#x2F; R1）。</li>
+<li>MiniMax：官方博客《MiniMax M3.1 Flash：为 Agent 而生的轻量旗舰》（规格、benchmark、价格、200+ TPS）。</li>
+<li>小米 MiMo：官方文档（MiMo-V2.6-Flash 规格、价格、多模态能力；Pro 档 Artificial Analysis 46.32 分）。</li>
+</ul>
+<blockquote>
+<p>说明：三家对 Flash 档的信息披露程度不同，MiniMax 最完整，DeepSeek 与小米未公布 Flash 档详细 benchmark。本文所有数据均来自各厂商官方渠道，未混入第三方评测。</p>
+</blockquote>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>DeepSeek</tag>
+        <tag>MiniMax</tag>
+        <tag>MiMo</tag>
+        <tag>LLM</tag>
+        <tag>模型对比</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/2026/10/30/hello-world/</url>
+    <content><![CDATA[<img src="/2026/10/30/hello-world/cover.svg" class="">
+
+<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
+<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><span id="more"></span>
+
+<h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p>
+<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p>
+<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p>
+<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+  </entry>
+  <entry>
     <title>health</title>
     <url>/2025/06/12/health/</url>
     <content><![CDATA[<img src="/2025/06/12/health/cover.svg" class="">
@@ -2611,29 +2641,81 @@
       </categories>
   </entry>
   <entry>
-    <title>Hello World</title>
-    <url>/2026/10/30/hello-world/</url>
-    <content><![CDATA[<img src="/2026/10/30/hello-world/cover.svg" class="">
+    <title>肝癌是怎么造成的？乙肝、黄曲霉毒素和酒，怎么一条链走到癌</title>
+    <url>/2026/11/21/liver-cancer-causes/</url>
+    <content><![CDATA[<img src="/2026/11/21/liver-cancer-causes/cover.svg" class="">
 
-<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><span id="more"></span>
+<p>有人问我「肝癌是怎么得的」，一开始我想一句话答完，后来发现答不简洁——因为它从来不是单一原因，而是同一条链上的多个因素叠了几十年。这条链大致是：</p>
+<blockquote>
+<p>长期慢性肝损伤 → 纤维化 → 肝硬化 → 基因突变累积 → 癌变</p>
+</blockquote>
+<img src="/2026/11/21/liver-cancer-causes/cause-chain.svg" class="" title="一张图看完整条链：多种病因从上面汇入，终点是同一个">
 
-<h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+<p>原发性肝癌里约 85% 以上是肝细胞癌（HCC），下面按病因拆开说，每个都说清楚「它凭什么致癌」。</p>
+<h2 id="一、病毒性肝炎：中国最主要的病因"><a href="#一、病毒性肝炎：中国最主要的病因" class="headerlink" title="一、病毒性肝炎：中国最主要的病因"></a>一、病毒性肝炎：中国最主要的病因</h2><p><strong>乙肝（HBV）</strong> 是中国肝癌的第一位原因，国内大约 80% 的肝癌与乙肝感染相关。它致癌有两条路同时走：</p>
+<ol>
+<li><strong>慢性炎症 + 免疫损伤</strong>：病毒在肝细胞里长期存在，免疫系统反复攻击被感染的细胞，肝细胞不断坏死又再生，增殖压力大、突变机会就多。</li>
+<li><strong>病毒 DNA 整合进宿主基因组</strong>：HBV 是 DNA 病毒，其基因组可以插进肝细胞 DNA，直接干扰抑癌基因和基因组稳定性。</li>
+</ol>
+<p>这也是为什么乙肝相关肝癌有个特殊之处：<strong>它可以不经过明显肝硬化就发生癌变</strong>。所以「我 B 超没说肝硬化」不等于可以不做随访。</p>
+<p><strong>丙肝（HCV）</strong> 慢性化率高，路径更经典——慢性肝炎 → 肝硬化 → 肝癌；在中国占比低于乙肝，但在欧美、日本是主要病因之一。好消息是丙肝现在有直接抗病毒药（DAA），可以治愈；但<strong>已经形成的肝硬化，癌变风险不会因为病毒清除而归零</strong>，仍要筛查。</p>
+<h2 id="二、黄曲霉毒素：最被低估的那个"><a href="#二、黄曲霉毒素：最被低估的那个" class="headerlink" title="二、黄曲霉毒素：最被低估的那个"></a>二、黄曲霉毒素：最被低估的那个</h2><p>黄曲霉毒素（以 AFB1 最强）由<strong>黄曲霉、寄生曲霉</strong>产生，是明确的 I 类致癌物。常见来源：</p>
+<ul>
+<li>发霉的花生、玉米、大米、坚果；</li>
+<li><strong>土榨油</strong>（小作坊工艺无法去除毒素，这是很多人忽略的一条）；</li>
+<li>受潮的砧板、筷子、粮食储存不当。</li>
+</ul>
+<p>它的机制是代谢活化后与 DNA 形成加合物，直接造成 <strong>TP53 基因 249 位密码子的特征性突变</strong>（这也是黄曲霉毒素暴露的分子指纹）。</p>
+<p>关键在于<strong>协同</strong>：AFB1 与 HBV 不是简单相加——乙肝感染者同时暴露黄曲霉毒素，肝癌风险显著高于两者单独作用。中国广西、广东等高温高湿地区历史上是肝癌高发区，和这两件事叠在一起直接相关。</p>
+<h2 id="三、酒精"><a href="#三、酒精" class="headerlink" title="三、酒精"></a>三、酒精</h2><p>乙醇本身不是最强致癌物，但它的代谢产物<strong>乙醛是 I 类致癌物</strong>。长期大量饮酒的路子是：</p>
+<blockquote>
+<p>酒精性脂肪肝 → 酒精性肝炎 → 酒精性肝硬化 → 肝癌</p>
+</blockquote>
+<p>酒精还会：干扰 DNA 修复、诱导氧化应激、与 HBV&#x2F;HCV 协同（喝酒的乙肝携带者风险明显更高）、并且让已有的肝病进展更快。所谓「少量饮酒有益健康」在肝脏肿瘤这块基本站不住。</p>
+<h2 id="四、代谢因素：近年增长最快的一类"><a href="#四、代谢因素：近年增长最快的一类" class="headerlink" title="四、代谢因素：近年增长最快的一类"></a>四、代谢因素：近年增长最快的一类</h2><p><strong>非酒精性脂肪性肝病（NAFLD，新命名 MAFLD）</strong> 随着肥胖、2 型糖尿病、高血脂、代谢综合征的流行而激增。它有两点值得单独拎出来：</p>
+<ul>
+<li>它可以走「脂肪性肝炎 → 纤维化 → 肝硬化 → 肝癌」的完整路径；</li>
+<li>也可以<strong>绕过明显肝硬化直接癌变</strong>（所谓「非肝硬化性 HCC」），这部分患者往往不认为自己属于高危人群，筛查意识最弱。</li>
+</ul>
+<p><strong>糖尿病</strong>本身是肝癌的独立危险因素，即便不考虑脂肪肝。</p>
+<h2 id="五、其他病因"><a href="#五、其他病因" class="headerlink" title="五、其他病因"></a>五、其他病因</h2><ul>
+<li><strong>任何原因的肝硬化</strong>：自身免疫性肝病、原发性胆汁性胆管炎、遗传代谢病（血色病、α1-抗胰蛋白酶缺乏、Wilson 病）等；</li>
+<li><strong>肝吸虫（华支睾吸虫）</strong>：吃生淡水鱼感染，与<strong>胆管细胞癌</strong>相关，两广地区高发；</li>
+<li><strong>毒物与药物</strong>：亚硝胺、有机氯农药、马兜铃酸（与肝癌、尿路上皮癌均相关）、长期雄激素等；</li>
+<li><strong>吸烟</strong>：独立危险因素，与 HBV&#x2F;HCV 协同；</li>
+<li><strong>遗传与家族聚集</strong>：肝癌家族史是明确的风险因素。</li>
+</ul>
+<h2 id="六、为什么「肝硬化」是关键节点"><a href="#六、为什么「肝硬化」是关键节点" class="headerlink" title="六、为什么「肝硬化」是关键节点"></a>六、为什么「肝硬化」是关键节点</h2><p>约 70–90% 的 HCC 发生在肝硬化背景上。机制上是一串连锁反应：</p>
+<p>反复坏死—再生 → 端粒缩短、增殖压力持续 → 突变逐步累积（<strong>TERT 启动子、TP53、CTNNB1</strong> 等）→ 出现异型增生结节 → 癌变。同时肝内免疫微环境改变、免疫监视被削弱，让异常克隆更容易活下来。</p>
+<p>所以「肝硬化」不是一个静态诊断，而是一个<strong>持续产生突变的高危状态</strong>——这也是为什么肝硬化患者需要终身筛查。</p>
+<h2 id="七、落到预防上，最有价值的几条"><a href="#七、落到预防上，最有价值的几条" class="headerlink" title="七、落到预防上，最有价值的几条"></a>七、落到预防上，最有价值的几条</h2><ol>
+<li><strong>新生儿乙肝疫苗 + 高危成人接种</strong>——这是中国肝癌发病率能往下走的根本性措施，比任何治疗都划算；</li>
+<li>乙肝&#x2F;丙肝患者<strong>规范抗病毒治疗</strong>，把病毒压住就大幅降低风险；</li>
+<li><strong>不吃霉变粮食、不用土榨油</strong>，粮食干燥储存；</li>
+<li><strong>限酒、控体重、控血糖血脂</strong>；</li>
+<li><strong>高危人群每 6 个月做一次腹部超声 + 甲胎蛋白（AFP）</strong>。高危人群包括：乙肝&#x2F;丙肝携带者、各种原因的肝硬化、肝癌家族史、40 岁以上长期饮酒者、代谢相关脂肪肝合并纤维化者。</li>
+</ol>
+<p>第 5 条值得多说一句：早期肝癌可以根治（手术、消融、移植），晚期肝癌预后很差。<strong>筛查是性价比最高的一环</strong>，成本远低于晚期治疗。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>在中国，肝癌主要是「<strong>乙肝 + 黄曲霉毒素 + 酒</strong>」三者长期叠加的结果；</li>
+<li>在欧美，更多是「<strong>丙肝 + 酒精 + 脂肪肝</strong>」；</li>
+<li>这些因素的共同终点，都是<strong>慢性炎症与肝硬化</strong>；而脂肪肝这条路正在让「没有肝病病史的人」也进入风险区。</li>
+</ul>
+<hr>
+<blockquote>
+<p>以上为一般性医学知识科普，不构成诊断或治疗建议。如有乙肝&#x2F;丙肝携带、肝硬化、脂肪肝或肝癌家族史，请到肝病科&#x2F;消化科做规范随访。</p>
+</blockquote>
 ]]></content>
       <categories>
-        <category>技术</category>
+        <category>健康</category>
       </categories>
+      <tags>
+        <tag>肝癌</tag>
+        <tag>乙肝</tag>
+        <tag>黄曲霉毒素</tag>
+        <tag>肝硬化</tag>
+        <tag>科普</tag>
+      </tags>
   </entry>
   <entry>
     <title>认识 Luban CLI：把编码 Agent 搬进终端</title>
@@ -3686,91 +3768,6 @@
       </tags>
   </entry>
   <entry>
-    <title>macOS 终端连接 Windows SSH 后崩溃</title>
-    <url>/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/</url>
-    <content><![CDATA[<img src="/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/cover.svg" class="">
-
-<p>从 Mac 用系统自带「终端」执行 <code>ssh liuhualiang@192.168.3.9</code> 后，Terminal.app 在同一天崩溃了 5 次。崩溃的是 macOS 终端本身，不是本机 <code>ssh</code>，也不是 Windows 上的 OpenSSH 服务。</p>
-<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><table>
-<thead>
-<tr>
-<th>时间</th>
-<th>进程已运行</th>
-<th>异常</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>13:42</td>
-<td>约 26 分钟</td>
-<td><code>EXC_BAD_ACCESS</code> &#x2F; <code>SIGSEGV</code>，Swift Observation</td>
-</tr>
-<tr>
-<td>15:44</td>
-<td>约 2 小时</td>
-<td><code>EXC_BREAKPOINT</code> &#x2F; <code>SIGTRAP</code>，CoreGraphics 分配阴影样式时 malloc 元数据损坏</td>
-</tr>
-<tr>
-<td>19:18</td>
-<td>约 3.5 小时</td>
-<td><code>EXC_BAD_ACCESS</code>，画屏时 <code>__CFStringCreateImmutableFunnel3</code></td>
-</tr>
-<tr>
-<td>19:31</td>
-<td>约 13 分钟</td>
-<td><code>SIGBUS</code>，Terminal 内部同一函数无限递归，栈被打穿</td>
-</tr>
-<tr>
-<td>19:44</td>
-<td>约 12 分钟</td>
-<td><code>EXC_BAD_ACCESS</code> &#x2F; PAC，同样死在画屏创建字符串；坏指针里带有空格字节 <code>0x20</code></td>
-</tr>
-</tbody></table>
-<p>进程都是 <code>/System/Applications/Utilities/Terminal.app</code>（2.15，build 488），系统是 macOS 27.0.1。会话不是握手失败立刻断开，而是连上之后跑了一段时间，在重绘窗口时崩溃。</p>
-<h2 id="对端"><a href="#对端" class="headerlink" title="对端"></a>对端</h2><p>本机客户端是 OpenSSH 10.3。对端横幅是 <code>OpenSSH_for_Windows_9.5</code>。Windows OpenSSH 用 ConPTY 把控制台输出转成 VT 转义序列，这些序列进入 Terminal.app 的解析和绘制路径。</p>
-<p>19:31 那次同一栈帧反复出现，是转义序列解析递归没有出口。19:18 和 19:44 两次则是画文字时字符串内存已经被写坏。</p>
-<h2 id="社区里有没有同样的报告"><a href="#社区里有没有同样的报告" class="headerlink" title="社区里有没有同样的报告"></a>社区里有没有同样的报告</h2><p>没有一份公开报告和这组签名完全一致：macOS 27 的 Terminal 2.15，连 <code>OpenSSH_for_Windows_9.5</code>，死在 <code>CFStringCreateImmutableFunnel3</code> 或 Terminal 内部递归。</p>
-<p>相近的记录：</p>
-<ul>
-<li><a href="https://github.com/openai/codex/issues/39265">openai&#x2F;codex#39265</a>：Terminal.app 在 SSH 里跑较重的终端界面时反复崩溃，签名包括 <code>EXC_BAD_ACCESS</code>、堆损坏和 CoreText。远程是 Linux。</li>
-<li><a href="https://note.chiilabo.jp/2026-06/terminal-savedstate-crash-macos-ssh-codex/">SSH 会话把 Terminal 的 savedState 写坏</a>：画屏时内存损坏，窗口状态被写进 savedState，下次启动接着崩。文中建议改用 iTerm2、Ghostty 或 WezTerm。</li>
-</ul>
-<p>Windows 侧另有一类相反的问题：客户端把鼠标上报序列发回 ConPTY，把 <code>conhost</code> 打崩，SSH 会话一起被拆掉（<a href="https://github.com/psmux/psmux/issues/457">psmux#457</a>）。那是 Windows 进程崩溃，对不上这次的 Terminal.app 报告。</p>
-<h2 id="可以换的终端"><a href="#可以换的终端" class="headerlink" title="可以换的终端"></a>可以换的终端</h2><p>这台 Mac 上当时只有系统自带终端。下面几个都走自己的模拟器，仍然用本机 <code>ssh</code>：</p>
-<table>
-<thead>
-<tr>
-<th>终端</th>
-<th>安装</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>iTerm2</td>
-<td><code>brew install --cask iterm2</code></td>
-</tr>
-<tr>
-<td>Ghostty</td>
-<td><code>brew install --cask ghostty</code></td>
-</tr>
-<tr>
-<td>WezTerm</td>
-<td><code>brew install --cask wezterm</code></td>
-</tr>
-</tbody></table>
-<p>Cursor 的集成终端也是另一套实现，不会走 Terminal.app 这条绘制路径。</p>
-<p>如果暂时还用系统终端，可以把终端类型收窄后再连：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">TERM=xterm ssh liuhualiang@192.168.3.9</span><br></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>macOS</tag>
-        <tag>Windows</tag>
-        <tag>Terminal</tag>
-        <tag>SSH</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Maven 项目还能像 Sysdeo 那样用 Tomcat 插件启动吗？Eclipse 与 Cursor 选型</title>
     <url>/2026/10/12/maven-tomcat-eclipse-cursor/</url>
     <content><![CDATA[<img src="/2026/10/12/maven-tomcat-eclipse-cursor/cover.png" class="">
@@ -3889,6 +3886,154 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年 5 月工作小结</title>
+    <url>/2026/08/01/mes-monthly-2026-05/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-05/cover.png" class="">
+
+<p>5 月（约 <strong>220+ 次提交</strong>、合并 PR <strong>#239–#281</strong>）主线落在业务现场能力：交接班 Docx 模型导入、液体码头&#x2F;船舶作业增强、仪表位号与报表关联，以及 RTDB&#x2F;ISYS 采集链路。改动最集中的是 <code>mes-operation</code>、<code>mes-measure</code>、<code>mes-vessel-operation</code>，辅以 <code>mes-web</code> &#x2F; <code>mes-rtdb</code>。</p>
+<h2 id="一、交接班-ShiftLog（中下旬主线）"><a href="#一、交接班-ShiftLog（中下旬主线）" class="headerlink" title="一、交接班 ShiftLog（中下旬主线）"></a>一、交接班 ShiftLog（中下旬主线）</h2><ul>
+<li>Docx 模型导入与解析预览（#263）：锚点注入、单元格模式、输入类型与公式处理。</li>
+<li>跳过孤儿锚点（#270）、批量删除与归属校验、调度日志预览。</li>
+<li>Docx 解析器持续增强（#278）：条目类型、标签推断、TABLE_STR_BC 批量生成等。</li>
+<li>月末补齐 docx_code 唯一性校验（#281）。</li>
+</ul>
+<h2 id="二、船舶-液体码头作业"><a href="#二、船舶-液体码头作业" class="headerlink" title="二、船舶 &#x2F; 液体码头作业"></a>二、船舶 &#x2F; 液体码头作业</h2><ul>
+<li>内外贸字段、管线名称、货种筛选与泊位告警（#239&#x2F;#241&#x2F;#246&#x2F;#248）。</li>
+<li>收发油罐按物料多选（#244）；船名模糊检索等终端体验。</li>
+<li>船舶动态导入：到港时间格式与提示信息修复（#258&#x2F;#276）。</li>
+<li>排船页接入真实 LLM 辅助（#275）。</li>
+</ul>
+<h2 id="三、仪表位号与报表"><a href="#三、仪表位号与报表" class="headerlink" title="三、仪表位号与报表"></a>三、仪表位号与报表</h2><ul>
+<li>手动采集按钮（#254）；位号配置、导入导出、唯一性与时间处理（#267）。</li>
+<li>关联报表模板展示与批量查询、模板维度（#252&#x2F;#265）。</li>
+<li>报表&#x2F;位号侧过滤与 jqGrid 行范围选择。</li>
+</ul>
+<h2 id="四、实时库与工程体验"><a href="#四、实时库与工程体验" class="headerlink" title="四、实时库与工程体验"></a>四、实时库与工程体验</h2><ul>
+<li>RTDB ISYS SDK RMI 回调（#271）；ISYS 配置与 HTTP 客户端增强。</li>
+<li>SpringDoc OpenAPI &#x2F; Swagger UI 接入。</li>
+<li>多 Tab 溢出箭头滚动（#273）、滚动条样式、模态间菜单切换；菜单关键词逗号 OR 搜索（#269）。</li>
+<li>反馈排程关闭&#x2F;驳回态隐藏按钮等细节（#250）。</li>
+</ul>
+<h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上旬</td>
+<td>液体码头罐&#x2F;管线&#x2F;货种、位号手动采集、报表模板维度</td>
+</tr>
+<tr>
+<td>中旬</td>
+<td>交接班 Docx 导入起步、位号关联报表、菜单搜索与 UI 修复</td>
+</tr>
+<tr>
+<td>下旬</td>
+<td>ShiftLog 解析深化、RTDB RMI、排船 AI、到港时间导入、docx 唯一性</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：5 月把交接班 Docx 导入做成可用链路，并加强液体码头作业与仪表采集&#x2F;报表关联；实时库回调与若干前端体验同步落地，为 6 月平台化（AI&#x2F;能耗&#x2F;图表）腾出业务底座。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>交接班</tag>
+        <tag>船舶作业</tag>
+        <tag>月报</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>macOS 终端连接 Windows SSH 后崩溃</title>
+    <url>/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/</url>
+    <content><![CDATA[<img src="/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/cover.svg" class="">
+
+<p>从 Mac 用系统自带「终端」执行 <code>ssh liuhualiang@192.168.3.9</code> 后，Terminal.app 在同一天崩溃了 5 次。崩溃的是 macOS 终端本身，不是本机 <code>ssh</code>，也不是 Windows 上的 OpenSSH 服务。</p>
+<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>进程已运行</th>
+<th>异常</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>13:42</td>
+<td>约 26 分钟</td>
+<td><code>EXC_BAD_ACCESS</code> &#x2F; <code>SIGSEGV</code>，Swift Observation</td>
+</tr>
+<tr>
+<td>15:44</td>
+<td>约 2 小时</td>
+<td><code>EXC_BREAKPOINT</code> &#x2F; <code>SIGTRAP</code>，CoreGraphics 分配阴影样式时 malloc 元数据损坏</td>
+</tr>
+<tr>
+<td>19:18</td>
+<td>约 3.5 小时</td>
+<td><code>EXC_BAD_ACCESS</code>，画屏时 <code>__CFStringCreateImmutableFunnel3</code></td>
+</tr>
+<tr>
+<td>19:31</td>
+<td>约 13 分钟</td>
+<td><code>SIGBUS</code>，Terminal 内部同一函数无限递归，栈被打穿</td>
+</tr>
+<tr>
+<td>19:44</td>
+<td>约 12 分钟</td>
+<td><code>EXC_BAD_ACCESS</code> &#x2F; PAC，同样死在画屏创建字符串；坏指针里带有空格字节 <code>0x20</code></td>
+</tr>
+</tbody></table>
+<p>进程都是 <code>/System/Applications/Utilities/Terminal.app</code>（2.15，build 488），系统是 macOS 27.0.1。会话不是握手失败立刻断开，而是连上之后跑了一段时间，在重绘窗口时崩溃。</p>
+<h2 id="对端"><a href="#对端" class="headerlink" title="对端"></a>对端</h2><p>本机客户端是 OpenSSH 10.3。对端横幅是 <code>OpenSSH_for_Windows_9.5</code>。Windows OpenSSH 用 ConPTY 把控制台输出转成 VT 转义序列，这些序列进入 Terminal.app 的解析和绘制路径。</p>
+<p>19:31 那次同一栈帧反复出现，是转义序列解析递归没有出口。19:18 和 19:44 两次则是画文字时字符串内存已经被写坏。</p>
+<h2 id="社区里有没有同样的报告"><a href="#社区里有没有同样的报告" class="headerlink" title="社区里有没有同样的报告"></a>社区里有没有同样的报告</h2><p>没有一份公开报告和这组签名完全一致：macOS 27 的 Terminal 2.15，连 <code>OpenSSH_for_Windows_9.5</code>，死在 <code>CFStringCreateImmutableFunnel3</code> 或 Terminal 内部递归。</p>
+<p>相近的记录：</p>
+<ul>
+<li><a href="https://github.com/openai/codex/issues/39265">openai&#x2F;codex#39265</a>：Terminal.app 在 SSH 里跑较重的终端界面时反复崩溃，签名包括 <code>EXC_BAD_ACCESS</code>、堆损坏和 CoreText。远程是 Linux。</li>
+<li><a href="https://note.chiilabo.jp/2026-06/terminal-savedstate-crash-macos-ssh-codex/">SSH 会话把 Terminal 的 savedState 写坏</a>：画屏时内存损坏，窗口状态被写进 savedState，下次启动接着崩。文中建议改用 iTerm2、Ghostty 或 WezTerm。</li>
+</ul>
+<p>Windows 侧另有一类相反的问题：客户端把鼠标上报序列发回 ConPTY，把 <code>conhost</code> 打崩，SSH 会话一起被拆掉（<a href="https://github.com/psmux/psmux/issues/457">psmux#457</a>）。那是 Windows 进程崩溃，对不上这次的 Terminal.app 报告。</p>
+<h2 id="可以换的终端"><a href="#可以换的终端" class="headerlink" title="可以换的终端"></a>可以换的终端</h2><p>这台 Mac 上当时只有系统自带终端。下面几个都走自己的模拟器，仍然用本机 <code>ssh</code>：</p>
+<table>
+<thead>
+<tr>
+<th>终端</th>
+<th>安装</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>iTerm2</td>
+<td><code>brew install --cask iterm2</code></td>
+</tr>
+<tr>
+<td>Ghostty</td>
+<td><code>brew install --cask ghostty</code></td>
+</tr>
+<tr>
+<td>WezTerm</td>
+<td><code>brew install --cask wezterm</code></td>
+</tr>
+</tbody></table>
+<p>Cursor 的集成终端也是另一套实现，不会走 Terminal.app 这条绘制路径。</p>
+<p>如果暂时还用系统终端，可以把终端类型收窄后再连：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">TERM=xterm ssh liuhualiang@192.168.3.9</span><br></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>macOS</tag>
+        <tag>Windows</tag>
+        <tag>Terminal</tag>
+        <tag>SSH</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 计划范围文档：Excel 绿色区块解析核心</title>
     <url>/2026/09/10/mes-jhfwdoc-excel-green-import/</url>
     <content><![CDATA[<img src="/2026/09/10/mes-jhfwdoc-excel-green-import/cover.png" class="">
@@ -3963,69 +4108,6 @@
         <tag>计划范围</tag>
         <tag>Excel</tag>
         <tag>POI</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年 5 月工作小结</title>
-    <url>/2026/08/01/mes-monthly-2026-05/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-05/cover.png" class="">
-
-<p>5 月（约 <strong>220+ 次提交</strong>、合并 PR <strong>#239–#281</strong>）主线落在业务现场能力：交接班 Docx 模型导入、液体码头&#x2F;船舶作业增强、仪表位号与报表关联，以及 RTDB&#x2F;ISYS 采集链路。改动最集中的是 <code>mes-operation</code>、<code>mes-measure</code>、<code>mes-vessel-operation</code>，辅以 <code>mes-web</code> &#x2F; <code>mes-rtdb</code>。</p>
-<h2 id="一、交接班-ShiftLog（中下旬主线）"><a href="#一、交接班-ShiftLog（中下旬主线）" class="headerlink" title="一、交接班 ShiftLog（中下旬主线）"></a>一、交接班 ShiftLog（中下旬主线）</h2><ul>
-<li>Docx 模型导入与解析预览（#263）：锚点注入、单元格模式、输入类型与公式处理。</li>
-<li>跳过孤儿锚点（#270）、批量删除与归属校验、调度日志预览。</li>
-<li>Docx 解析器持续增强（#278）：条目类型、标签推断、TABLE_STR_BC 批量生成等。</li>
-<li>月末补齐 docx_code 唯一性校验（#281）。</li>
-</ul>
-<h2 id="二、船舶-液体码头作业"><a href="#二、船舶-液体码头作业" class="headerlink" title="二、船舶 &#x2F; 液体码头作业"></a>二、船舶 &#x2F; 液体码头作业</h2><ul>
-<li>内外贸字段、管线名称、货种筛选与泊位告警（#239&#x2F;#241&#x2F;#246&#x2F;#248）。</li>
-<li>收发油罐按物料多选（#244）；船名模糊检索等终端体验。</li>
-<li>船舶动态导入：到港时间格式与提示信息修复（#258&#x2F;#276）。</li>
-<li>排船页接入真实 LLM 辅助（#275）。</li>
-</ul>
-<h2 id="三、仪表位号与报表"><a href="#三、仪表位号与报表" class="headerlink" title="三、仪表位号与报表"></a>三、仪表位号与报表</h2><ul>
-<li>手动采集按钮（#254）；位号配置、导入导出、唯一性与时间处理（#267）。</li>
-<li>关联报表模板展示与批量查询、模板维度（#252&#x2F;#265）。</li>
-<li>报表&#x2F;位号侧过滤与 jqGrid 行范围选择。</li>
-</ul>
-<h2 id="四、实时库与工程体验"><a href="#四、实时库与工程体验" class="headerlink" title="四、实时库与工程体验"></a>四、实时库与工程体验</h2><ul>
-<li>RTDB ISYS SDK RMI 回调（#271）；ISYS 配置与 HTTP 客户端增强。</li>
-<li>SpringDoc OpenAPI &#x2F; Swagger UI 接入。</li>
-<li>多 Tab 溢出箭头滚动（#273）、滚动条样式、模态间菜单切换；菜单关键词逗号 OR 搜索（#269）。</li>
-<li>反馈排程关闭&#x2F;驳回态隐藏按钮等细节（#250）。</li>
-</ul>
-<h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>重点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>上旬</td>
-<td>液体码头罐&#x2F;管线&#x2F;货种、位号手动采集、报表模板维度</td>
-</tr>
-<tr>
-<td>中旬</td>
-<td>交接班 Docx 导入起步、位号关联报表、菜单搜索与 UI 修复</td>
-</tr>
-<tr>
-<td>下旬</td>
-<td>ShiftLog 解析深化、RTDB RMI、排船 AI、到港时间导入、docx 唯一性</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>一句话</strong>：5 月把交接班 Docx 导入做成可用链路，并加强液体码头作业与仪表采集&#x2F;报表关联；实时库回调与若干前端体验同步落地，为 6 月平台化（AI&#x2F;能耗&#x2F;图表）腾出业务底座。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>交接班</tag>
-        <tag>船舶作业</tag>
-        <tag>月报</tag>
       </tags>
   </entry>
   <entry>
@@ -4410,51 +4492,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 本周工作小结（2026-07-28 ~ 08-01）</title>
-    <url>/2026/08/01/mes-weekly-2026-w31/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-weekly-2026-w31/cover.png" class="">
-
-<p>本周（7&#x2F;28–8&#x2F;1）工作以 <strong>MES-AI 能耗分析与对话表格展示</strong> 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。</p>
-<h2 id="一、MES-AI-能耗智能体（主线）"><a href="#一、MES-AI-能耗智能体（主线）" class="headerlink" title="一、MES-AI 能耗智能体（主线）"></a>一、MES-AI 能耗智能体（主线）</h2><ul>
-<li><strong>SQL 工具与参数</strong>：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。</li>
-<li><strong>日表查询</strong>：新增 <code>energy_nhfx_day</code> &#x2F; <code>Z_View_NHFX_TABLE</code> 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。</li>
-<li><strong>表格与图表</strong>：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、<code>excludeFromUiTable</code> 隐藏辅助结果（#365）。</li>
-<li><strong>稳定性</strong>：<code>StoredProcToolHandler</code> 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。</li>
-<li><strong>硬编码治理</strong>：默认模型可配置、Embedding base-url 清理等 P0 项合入（#367）。</li>
-</ul>
-<h2 id="二、AI-管理端与规范"><a href="#二、AI-管理端与规范" class="headerlink" title="二、AI 管理端与规范"></a>二、AI 管理端与规范</h2><ul>
-<li>AI 列表&#x2F;编辑页统一按钮样式、导航、成功提示改用 <code>msg</code>（#364）。</li>
-<li>Cursor 规则与页面约定对齐（成功&#x2F;失败提示、按钮风格）。</li>
-</ul>
-<h2 id="三、Eos-安全任务"><a href="#三、Eos-安全任务" class="headerlink" title="三、Eos &#x2F; 安全任务"></a>三、Eos &#x2F; 安全任务</h2><ul>
-<li>新增 <strong>Eos 工程师日志</strong> 模块（OpenService 客户端、定时任务、装置配置、测试）（#366）。</li>
-<li>日常用 skill&#x2F;脚本按 token 批量生成各装置工程师日志。</li>
-<li>补充&#x2F;更新 EOS 角色-菜单、角色树 nodeId&#x2F;objectId 文档。</li>
-</ul>
-<h2 id="四、船舶作业"><a href="#四、船舶作业" class="headerlink" title="四、船舶作业"></a>四、船舶作业</h2><ul>
-<li>终端侧强制&#x2F;校验 <code>vesselOperationDynamicId</code>（#362）。</li>
-<li>完善到离港接口与 <code>mes-measure-vessel</code> ↔ <code>mes-vessel-operation</code> 调用说明文档。</li>
-</ul>
-<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a>五、其他</h2><ul>
-<li>mesdata 存储过程&#x2F;函数梳理、能耗模型数据核对、日志错误报告更新。</li>
-<li>README 与若干 AI&#x2F;业务 PDF 文档整理。</li>
-</ul>
-<h2 id="六、周末进行中"><a href="#六、周末进行中" class="headerlink" title="六、周末进行中"></a>六、周末进行中</h2><p>本地仍有未合入改动：<code>ai-chat-render.js</code>、若干 AI HTML，以及 <code>index.html</code> &#x2F; <code>main.css</code>（偏首页&#x2F;样式微调）。</p>
-<hr>
-<p><strong>一句话</strong>：本周把能耗 AI 从「能查」推进到「表格好看、图表可用、结果可控、配置可治理」，并完成工程师日志自动化与船舶动态 ID 校验。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>能耗分析</tag>
-        <tag>Eos</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 2026 年三季度工作小结</title>
     <url>/2026/09/29/mes-quarterly-2026-q3/</url>
     <content><![CDATA[<img src="/2026/09/29/mes-quarterly-2026-q3/cover.png" class="">
@@ -4522,74 +4559,46 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 36 周工作小结</title>
-    <url>/2026/09/04/mes-weekly-2026-w36/</url>
-    <content><![CDATA[<img src="/2026/09/04/mes-weekly-2026-w36/cover.png" class="">
+    <title>MES 2026 年第 32 周工作小结</title>
+    <url>/2026/08/06/mes-weekly-2026-w32/</url>
+    <content><![CDATA[<img src="/2026/08/06/mes-weekly-2026-w32/cover.png" class="">
 
-<p>本周（8&#x2F;31–9&#x2F;4，约 <strong>74 次提交</strong>，合并 PR <strong>#384</strong> 等）主线在 <strong>计量器具台账</strong>（导入导出、附件、权限与列表体验）与 <strong>看板能力增强</strong>（书签 URL、筛选联动、透视、虚拟滚动、导出与 SQL 安全）。主力模块 <code>mes-measure</code> &#x2F; <code>mes-chart</code>，另有 <code>mes-ai</code>、<code>mes-utils</code>。</p>
-<h2 id="一、计量器具台账（mes-measure）"><a href="#一、计量器具台账（mes-measure）" class="headerlink" title="一、计量器具台账（mes-measure）"></a>一、计量器具台账（mes-measure）</h2><ul>
-<li><strong>导入</strong>：已有设备编码增强、备注字段、导入进度与新增&#x2F;更新计数</li>
-<li><strong>导出</strong>：Excel 样式重构、状态转换、日期处理、进度条；底座导出能力同步增强</li>
-<li><strong>台账编辑</strong>：附件上传（<code>sys_attach</code>）、详情按钮、表单字段行为</li>
-<li><strong>字典</strong>：条目复制、批量取字典（<code>sys-dict</code>）</li>
-<li><strong>列表与权限</strong>：列宽动态调整、菜单权限与单位选择 UI、jqGrid 行数与布局细节</li>
+<p>本周（8&#x2F;3–8&#x2F;6，约 <strong>50 次提交</strong>、合并 PR <strong>#360、#374</strong>）主线在 <strong>AI 图表内联渲染</strong>与<strong>相对月份推理修复</strong>，同时推进运行日志可观测性和 ExternalApi 集成。主力模块 <code>mes-ai</code>（167 文件触达），次为 <code>mes-chart</code>（15 文件）。</p>
+<h2 id="一、AI-图表内联与看板增强（-360）"><a href="#一、AI-图表内联与看板增强（-360）" class="headerlink" title="一、AI 图表内联与看板增强（#360）"></a>一、AI 图表内联与看板增强（#360）</h2><p>在 AI 聊天中落地面向 SQL 工具的内联图表渲染，并增强看板筛选能力：</p>
+<ul>
+<li><strong>SqlToolChartPolicy</strong>：新增图表配置编辑入口，支持为 SQL 工具指定折线&#x2F;柱状&#x2F;表格等图表类型，查询结果直接在对话中渲染</li>
+<li><strong>看板增强</strong>：Tab 筛选与可见性管理、月份过滤支持、<code>renderFilterBar</code> 异步时序修复</li>
+<li><strong>健壮性修复</strong>：<code>ClassCastException</code>（图表配置为标量值时）、<code>NumberUtil</code> 统一替代自定义数值解析方法</li>
 </ul>
-<h2 id="二、看板-Chart（-384）"><a href="#二、看板-Chart（-384）" class="headerlink" title="二、看板 &#x2F; Chart（#384）"></a>二、看板 &#x2F; Chart（#384）</h2><ul>
-<li><strong>能力</strong>：书签 URL、筛选联动、透视、虚拟滚动、DBMON 缓存</li>
-<li><strong>导出</strong>：看板导出与数值导出；表头渲染增强</li>
-<li><strong>安全</strong>：SQL 校验由 JSqlParser 切到 Druid；前导分号校验</li>
-<li><strong>Demo</strong>：<code>DEMO_CAPABILITY_BOARD</code> 演示新能力；组件高度与布局微调</li>
+<h2 id="二、相对月份查询修复（-985、-992）"><a href="#二、相对月份查询修复（-985、-992）" class="headerlink" title="二、相对月份查询修复（#985、#992）"></a>二、相对月份查询修复（#985、#992）</h2><p>针对性修复”上个月”等相对月份提示词输出错误日历月份的问题：</p>
+<ul>
+<li><code>RelativeMonthOverviewNormalizer</code>：正则从 <code>RELATIVE_MONTH_PHRASES</code> 集中化短语列表动态构建，消除分散常量</li>
+<li><code>AgentReactExecutor</code>：注入已解析年月提示，防止 Agent 在强制结单前过早输出 JSON 导致月份错误</li>
+<li>新增单测覆盖多种相对月份表述场景</li>
 </ul>
-<h2 id="三、AI-与装置开停工（mes-ai）"><a href="#三、AI-与装置开停工（mes-ai）" class="headerlink" title="三、AI 与装置开停工（mes-ai）"></a>三、AI 与装置开停工（mes-ai）</h2><ul>
-<li>装置开停工区间表与年份日期解析</li>
-<li>Agent 绑定 SQL&#x2F;Java 调整；联锁使用汇总查询优化</li>
-<li>能耗图 SQL 去掉冗余能源类型过滤</li>
+<h2 id="三、AI-运行日志可观测性（-374）"><a href="#三、AI-运行日志可观测性（-374）" class="headerlink" title="三、AI 运行日志可观测性（#374）"></a>三、AI 运行日志可观测性（#374）</h2><ul>
+<li>运行日志列表新增<strong>会话详情弹窗</strong>，支持按 sessionId 匹配 assistant 消息并展示</li>
+<li><code>AiChatRunLogEntity</code> 关联 <code>SysUserEntity</code>，日志列表展示用户信息（用户名&#x2F;姓名）</li>
+<li><code>AgentChatController</code> 会话管理功能增强：分页、搜索、会话切换</li>
+<li><code>AgentAnswerParser</code> 新增 <code>intentional_choices</code> JSON 解析</li>
 </ul>
-<h2 id="四、运行监控、配置与位号"><a href="#四、运行监控、配置与位号" class="headerlink" title="四、运行监控、配置与位号"></a>四、运行监控、配置与位号</h2><ul>
-<li>Tomcat 运行状态监控与可视化增强（<code>mes-utils-runtime-monitor</code>）</li>
-<li>系统配置变更事件发布与资源管理重构</li>
-<li>位号（fm）数据源筛选与 UI；调度页操作栏布局</li>
+<h2 id="四、ExternalApi-工具增强"><a href="#四、ExternalApi-工具增强" class="headerlink" title="四、ExternalApi 工具增强"></a>四、ExternalApi 工具增强</h2><ul>
+<li>URI 构造与编码重构，<code>urlEncode</code> 冗余方法移除</li>
+<li>测试用例覆盖 URI 特殊字符编码场景</li>
+<li>文档补充：高德天气工具、通用 External API 接入示例</li>
 </ul>
-<h2 id="五、其它平台项"><a href="#五、其它平台项" class="headerlink" title="五、其它平台项"></a>五、其它平台项</h2><ul>
-<li>容器作业 &#x2F; 报表模板：jqGrid 默认页大小统一为 30；UI 与提示方式调整</li>
-<li>菜单与 EOS Tree 同步；文档侧更新 2026 H2 计划与 Spring Boot 3 迁移计划</li>
+<h2 id="五、文档与基础设施"><a href="#五、文档与基础设施" class="headerlink" title="五、文档与基础设施"></a>五、文档与基础设施</h2><ul>
+<li>MES vs Dify &#x2F; AgentScope 对比文档大幅更新，详列成本&#x2F;标注反馈闭环等维度差距</li>
+<li>mes-ai 工具配置复杂度分析文档</li>
+<li>新增 <code>mes-count-loc</code> Skill</li>
+<li><code>.mcp.json</code> 加入 <code>.gitignore</code>，清理过期 LLM 文档和已吸收的单次 SQL 补丁</li>
 </ul>
-<h3 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h3><table>
-<thead>
-<tr>
-<th>日期</th>
-<th>提交约数</th>
-<th>重心</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>08-31</td>
-<td>7</td>
-<td>计量导入&#x2F;导出&#x2F;附件起步</td>
-</tr>
-<tr>
-<td>09-01</td>
-<td>27</td>
-<td>计量台账集中交付</td>
-</tr>
-<tr>
-<td>09-02</td>
-<td>12</td>
-<td>运行监控、配置、位号</td>
-</tr>
-<tr>
-<td>09-03</td>
-<td>10</td>
-<td>AI 开停工、列表分页统一</td>
-</tr>
-<tr>
-<td>09-04</td>
-<td>18</td>
-<td>Chart 看板能力合入</td>
-</tr>
-</tbody></table>
+<h2 id="六、物料查询"><a href="#六、物料查询" class="headerlink" title="六、物料查询"></a>六、物料查询</h2><ul>
+<li>新增物料 ZZTJ 日进出 SQL 工具种子及文档索引</li>
+<li>物料单位 IO 明细查询增加含量、类别筛选参数</li>
+</ul>
 <hr>
-<p><strong>一句话</strong>：本周前半段夯实计量台账导入导出与编辑体验，后半段合入看板书签&#x2F;联动&#x2F;透视&#x2F;虚拟滚动与导出安全，并补齐装置开停工与运行监控。</p>
+<p><strong>一句话</strong>：本周以 AI 图表内联和相对月份修复落地为主，运行日志可观测性明显提升，ExternalApi 和物料查询逐步补全。</p>
 ]]></content>
       <categories>
         <category>日志</category>
@@ -4599,8 +4608,52 @@
         <tag>MES</tag>
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
-        <tag>mes-measure</tag>
         <tag>周报</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 本周工作小结（2026-07-28 ~ 08-01）</title>
+    <url>/2026/08/01/mes-weekly-2026-w31/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-weekly-2026-w31/cover.png" class="">
+
+<p>本周（7&#x2F;28–8&#x2F;1）工作以 <strong>MES-AI 能耗分析与对话表格展示</strong> 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。</p>
+<h2 id="一、MES-AI-能耗智能体（主线）"><a href="#一、MES-AI-能耗智能体（主线）" class="headerlink" title="一、MES-AI 能耗智能体（主线）"></a>一、MES-AI 能耗智能体（主线）</h2><ul>
+<li><strong>SQL 工具与参数</strong>：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。</li>
+<li><strong>日表查询</strong>：新增 <code>energy_nhfx_day</code> &#x2F; <code>Z_View_NHFX_TABLE</code> 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。</li>
+<li><strong>表格与图表</strong>：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、<code>excludeFromUiTable</code> 隐藏辅助结果（#365）。</li>
+<li><strong>稳定性</strong>：<code>StoredProcToolHandler</code> 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。</li>
+<li><strong>硬编码治理</strong>：默认模型可配置、Embedding base-url 清理等 P0 项合入（#367）。</li>
+</ul>
+<h2 id="二、AI-管理端与规范"><a href="#二、AI-管理端与规范" class="headerlink" title="二、AI 管理端与规范"></a>二、AI 管理端与规范</h2><ul>
+<li>AI 列表&#x2F;编辑页统一按钮样式、导航、成功提示改用 <code>msg</code>（#364）。</li>
+<li>Cursor 规则与页面约定对齐（成功&#x2F;失败提示、按钮风格）。</li>
+</ul>
+<h2 id="三、Eos-安全任务"><a href="#三、Eos-安全任务" class="headerlink" title="三、Eos &#x2F; 安全任务"></a>三、Eos &#x2F; 安全任务</h2><ul>
+<li>新增 <strong>Eos 工程师日志</strong> 模块（OpenService 客户端、定时任务、装置配置、测试）（#366）。</li>
+<li>日常用 skill&#x2F;脚本按 token 批量生成各装置工程师日志。</li>
+<li>补充&#x2F;更新 EOS 角色-菜单、角色树 nodeId&#x2F;objectId 文档。</li>
+</ul>
+<h2 id="四、船舶作业"><a href="#四、船舶作业" class="headerlink" title="四、船舶作业"></a>四、船舶作业</h2><ul>
+<li>终端侧强制&#x2F;校验 <code>vesselOperationDynamicId</code>（#362）。</li>
+<li>完善到离港接口与 <code>mes-measure-vessel</code> ↔ <code>mes-vessel-operation</code> 调用说明文档。</li>
+</ul>
+<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a>五、其他</h2><ul>
+<li>mesdata 存储过程&#x2F;函数梳理、能耗模型数据核对、日志错误报告更新。</li>
+<li>README 与若干 AI&#x2F;业务 PDF 文档整理。</li>
+</ul>
+<h2 id="六、周末进行中"><a href="#六、周末进行中" class="headerlink" title="六、周末进行中"></a>六、周末进行中</h2><p>本地仍有未合入改动：<code>ai-chat-render.js</code>、若干 AI HTML，以及 <code>index.html</code> &#x2F; <code>main.css</code>（偏首页&#x2F;样式微调）。</p>
+<hr>
+<p><strong>一句话</strong>：本周把能耗 AI 从「能查」推进到「表格好看、图表可用、结果可控、配置可治理」，并完成工程师日志自动化与船舶动态 ID 校验。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>能耗分析</tag>
+        <tag>Eos</tag>
       </tags>
   </entry>
   <entry>
@@ -4650,6 +4703,56 @@
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
         <tag>周报</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 35 周工作小结</title>
+    <url>/2026/08/31/mes-weekly-2026-w35/</url>
+    <content><![CDATA[<img src="/2026/08/31/mes-weekly-2026-w35/cover.png" class="">
+
+<p>本周（8&#x2F;24–8&#x2F;29，约 <strong>85 次提交</strong>，合并 PR <strong>#174</strong>、**#382** 等）主线在 <strong>壳层导航体验</strong>（全局搜索、侧栏、模块 Tab）、<strong>LIMS 数据源与位号对接</strong>、<strong>本地 bge-m3 embedding</strong>，以及工作台到期提醒与 EOS 权限移除。主力模块 <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-factory</code> &#x2F; <code>mes-ai</code>。</p>
+<h2 id="一、壳层导航与全局搜索（-174）"><a href="#一、壳层导航与全局搜索（-174）" class="headerlink" title="一、壳层导航与全局搜索（#174）"></a>一、壳层导航与全局搜索（#174）</h2><ul>
+<li><strong>全局菜单搜索</strong>：组件布局、响应式样式与状态管理；z-index 与下拉交互</li>
+<li><strong>侧栏</strong>：折叠态展示、滚动行为、本地过滤；菜单加载后再初始化路由</li>
+<li><strong>模块 Tab &#x2F; 导航栏</strong>：Tab 布局与样式、打开方式项；页脚版权年份动态化</li>
+<li>角色详情页布局可读性调整</li>
+</ul>
+<h2 id="二、LIMS-数据源与位号"><a href="#二、LIMS-数据源与位号" class="headerlink" title="二、LIMS 数据源与位号"></a>二、LIMS 数据源与位号</h2><ul>
+<li><strong>LIMS 数据源配置</strong>：RDB SQL 数据源实现；精度保留；<code>sys_config</code> value 扩至 4000</li>
+<li><strong>结果数据</strong>：筛选排序、网格配置与菜单 SQL</li>
+<li><strong>位号（fm）</strong>：导入下载对接 LIMS；采集流程与样式收敛</li>
+<li>数据源配置页 JSON 编辑器</li>
+</ul>
+<h2 id="三、AI-embedding-与知识库"><a href="#三、AI-embedding-与知识库" class="headerlink" title="三、AI embedding 与知识库"></a>三、AI embedding 与知识库</h2><ul>
+<li>默认改用本地 <strong>bge-m3</strong> embedding（免 API Key）；Docker 环境配置同步</li>
+<li>知识库 <strong>测试检索</strong> 能力与 UI</li>
+<li>当前时间预调用（系统消息前置合并）；SQL 工具参数解析增强</li>
+</ul>
+<h2 id="四、工作台、到期提醒与容器"><a href="#四、工作台、到期提醒与容器" class="headerlink" title="四、工作台、到期提醒与容器"></a>四、工作台、到期提醒与容器</h2><ul>
+<li>首页 badge 接口与工作台快照&#x2F;超时处理</li>
+<li>到期提醒：状态判定、聚合调度、复制；工作台提醒汇总</li>
+<li>容器工作台 providers 与状态计数；任务组参数加载</li>
+<li>首页提示统一为 <code>msg</code> &#x2F; <code>alert</code></li>
+</ul>
+<h2 id="五、工艺可视化、过程控制与安全"><a href="#五、工艺可视化、过程控制与安全" class="headerlink" title="五、工艺可视化、过程控制与安全"></a>五、工艺可视化、过程控制与安全</h2><ul>
+<li><strong>P&amp;ID</strong>：集成 draw.io Stencils、ISA 符号管理；SVG 描边与样式归一</li>
+<li><strong>过程控制</strong>（#382）：超限异常记录时长计算与写入</li>
+<li><strong>EOS 权限</strong>：角色权限「移除授权」模式；清理孤立空目录</li>
+<li>Docker 本地直连端口映射、Flowable schema 自动升级等开发便利项</li>
+</ul>
+<hr>
+<p><strong>一句话</strong>：本周以壳层导航与全局搜索落地为主，LIMS 数据源&#x2F;位号与本地 embedding 并进，工作台到期提醒与 P&amp;ID 图元、EOS 权限移除补齐平台与安全侧能力。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>周报</tag>
+        <tag>mes-web</tag>
+        <tag>LIMS</tag>
       </tags>
   </entry>
   <entry>
@@ -4739,6 +4842,88 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年第 36 周工作小结</title>
+    <url>/2026/09/04/mes-weekly-2026-w36/</url>
+    <content><![CDATA[<img src="/2026/09/04/mes-weekly-2026-w36/cover.png" class="">
+
+<p>本周（8&#x2F;31–9&#x2F;4，约 <strong>74 次提交</strong>，合并 PR <strong>#384</strong> 等）主线在 <strong>计量器具台账</strong>（导入导出、附件、权限与列表体验）与 <strong>看板能力增强</strong>（书签 URL、筛选联动、透视、虚拟滚动、导出与 SQL 安全）。主力模块 <code>mes-measure</code> &#x2F; <code>mes-chart</code>，另有 <code>mes-ai</code>、<code>mes-utils</code>。</p>
+<h2 id="一、计量器具台账（mes-measure）"><a href="#一、计量器具台账（mes-measure）" class="headerlink" title="一、计量器具台账（mes-measure）"></a>一、计量器具台账（mes-measure）</h2><ul>
+<li><strong>导入</strong>：已有设备编码增强、备注字段、导入进度与新增&#x2F;更新计数</li>
+<li><strong>导出</strong>：Excel 样式重构、状态转换、日期处理、进度条；底座导出能力同步增强</li>
+<li><strong>台账编辑</strong>：附件上传（<code>sys_attach</code>）、详情按钮、表单字段行为</li>
+<li><strong>字典</strong>：条目复制、批量取字典（<code>sys-dict</code>）</li>
+<li><strong>列表与权限</strong>：列宽动态调整、菜单权限与单位选择 UI、jqGrid 行数与布局细节</li>
+</ul>
+<h2 id="二、看板-Chart（-384）"><a href="#二、看板-Chart（-384）" class="headerlink" title="二、看板 &#x2F; Chart（#384）"></a>二、看板 &#x2F; Chart（#384）</h2><ul>
+<li><strong>能力</strong>：书签 URL、筛选联动、透视、虚拟滚动、DBMON 缓存</li>
+<li><strong>导出</strong>：看板导出与数值导出；表头渲染增强</li>
+<li><strong>安全</strong>：SQL 校验由 JSqlParser 切到 Druid；前导分号校验</li>
+<li><strong>Demo</strong>：<code>DEMO_CAPABILITY_BOARD</code> 演示新能力；组件高度与布局微调</li>
+</ul>
+<h2 id="三、AI-与装置开停工（mes-ai）"><a href="#三、AI-与装置开停工（mes-ai）" class="headerlink" title="三、AI 与装置开停工（mes-ai）"></a>三、AI 与装置开停工（mes-ai）</h2><ul>
+<li>装置开停工区间表与年份日期解析</li>
+<li>Agent 绑定 SQL&#x2F;Java 调整；联锁使用汇总查询优化</li>
+<li>能耗图 SQL 去掉冗余能源类型过滤</li>
+</ul>
+<h2 id="四、运行监控、配置与位号"><a href="#四、运行监控、配置与位号" class="headerlink" title="四、运行监控、配置与位号"></a>四、运行监控、配置与位号</h2><ul>
+<li>Tomcat 运行状态监控与可视化增强（<code>mes-utils-runtime-monitor</code>）</li>
+<li>系统配置变更事件发布与资源管理重构</li>
+<li>位号（fm）数据源筛选与 UI；调度页操作栏布局</li>
+</ul>
+<h2 id="五、其它平台项"><a href="#五、其它平台项" class="headerlink" title="五、其它平台项"></a>五、其它平台项</h2><ul>
+<li>容器作业 &#x2F; 报表模板：jqGrid 默认页大小统一为 30；UI 与提示方式调整</li>
+<li>菜单与 EOS Tree 同步；文档侧更新 2026 H2 计划与 Spring Boot 3 迁移计划</li>
+</ul>
+<h3 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h3><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>提交约数</th>
+<th>重心</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>08-31</td>
+<td>7</td>
+<td>计量导入&#x2F;导出&#x2F;附件起步</td>
+</tr>
+<tr>
+<td>09-01</td>
+<td>27</td>
+<td>计量台账集中交付</td>
+</tr>
+<tr>
+<td>09-02</td>
+<td>12</td>
+<td>运行监控、配置、位号</td>
+</tr>
+<tr>
+<td>09-03</td>
+<td>10</td>
+<td>AI 开停工、列表分页统一</td>
+</tr>
+<tr>
+<td>09-04</td>
+<td>18</td>
+<td>Chart 看板能力合入</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：本周前半段夯实计量台账导入导出与编辑体验，后半段合入看板书签&#x2F;联动&#x2F;透视&#x2F;虚拟滚动与导出安全，并补齐装置开停工与运行监控。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-chart</tag>
+        <tag>mes-measure</tag>
+        <tag>周报</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年第 38 周工作小结</title>
     <url>/2026/09/18/mes-weekly-2026-w38/</url>
     <content><![CDATA[<img src="/2026/09/18/mes-weekly-2026-w38/cover.png" class="">
@@ -4814,109 +4999,6 @@
         <tag>mes-measure</tag>
         <tag>周报</tag>
         <tag>mes-web</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 32 周工作小结</title>
-    <url>/2026/08/06/mes-weekly-2026-w32/</url>
-    <content><![CDATA[<img src="/2026/08/06/mes-weekly-2026-w32/cover.png" class="">
-
-<p>本周（8&#x2F;3–8&#x2F;6，约 <strong>50 次提交</strong>、合并 PR <strong>#360、#374</strong>）主线在 <strong>AI 图表内联渲染</strong>与<strong>相对月份推理修复</strong>，同时推进运行日志可观测性和 ExternalApi 集成。主力模块 <code>mes-ai</code>（167 文件触达），次为 <code>mes-chart</code>（15 文件）。</p>
-<h2 id="一、AI-图表内联与看板增强（-360）"><a href="#一、AI-图表内联与看板增强（-360）" class="headerlink" title="一、AI 图表内联与看板增强（#360）"></a>一、AI 图表内联与看板增强（#360）</h2><p>在 AI 聊天中落地面向 SQL 工具的内联图表渲染，并增强看板筛选能力：</p>
-<ul>
-<li><strong>SqlToolChartPolicy</strong>：新增图表配置编辑入口，支持为 SQL 工具指定折线&#x2F;柱状&#x2F;表格等图表类型，查询结果直接在对话中渲染</li>
-<li><strong>看板增强</strong>：Tab 筛选与可见性管理、月份过滤支持、<code>renderFilterBar</code> 异步时序修复</li>
-<li><strong>健壮性修复</strong>：<code>ClassCastException</code>（图表配置为标量值时）、<code>NumberUtil</code> 统一替代自定义数值解析方法</li>
-</ul>
-<h2 id="二、相对月份查询修复（-985、-992）"><a href="#二、相对月份查询修复（-985、-992）" class="headerlink" title="二、相对月份查询修复（#985、#992）"></a>二、相对月份查询修复（#985、#992）</h2><p>针对性修复”上个月”等相对月份提示词输出错误日历月份的问题：</p>
-<ul>
-<li><code>RelativeMonthOverviewNormalizer</code>：正则从 <code>RELATIVE_MONTH_PHRASES</code> 集中化短语列表动态构建，消除分散常量</li>
-<li><code>AgentReactExecutor</code>：注入已解析年月提示，防止 Agent 在强制结单前过早输出 JSON 导致月份错误</li>
-<li>新增单测覆盖多种相对月份表述场景</li>
-</ul>
-<h2 id="三、AI-运行日志可观测性（-374）"><a href="#三、AI-运行日志可观测性（-374）" class="headerlink" title="三、AI 运行日志可观测性（#374）"></a>三、AI 运行日志可观测性（#374）</h2><ul>
-<li>运行日志列表新增<strong>会话详情弹窗</strong>，支持按 sessionId 匹配 assistant 消息并展示</li>
-<li><code>AiChatRunLogEntity</code> 关联 <code>SysUserEntity</code>，日志列表展示用户信息（用户名&#x2F;姓名）</li>
-<li><code>AgentChatController</code> 会话管理功能增强：分页、搜索、会话切换</li>
-<li><code>AgentAnswerParser</code> 新增 <code>intentional_choices</code> JSON 解析</li>
-</ul>
-<h2 id="四、ExternalApi-工具增强"><a href="#四、ExternalApi-工具增强" class="headerlink" title="四、ExternalApi 工具增强"></a>四、ExternalApi 工具增强</h2><ul>
-<li>URI 构造与编码重构，<code>urlEncode</code> 冗余方法移除</li>
-<li>测试用例覆盖 URI 特殊字符编码场景</li>
-<li>文档补充：高德天气工具、通用 External API 接入示例</li>
-</ul>
-<h2 id="五、文档与基础设施"><a href="#五、文档与基础设施" class="headerlink" title="五、文档与基础设施"></a>五、文档与基础设施</h2><ul>
-<li>MES vs Dify &#x2F; AgentScope 对比文档大幅更新，详列成本&#x2F;标注反馈闭环等维度差距</li>
-<li>mes-ai 工具配置复杂度分析文档</li>
-<li>新增 <code>mes-count-loc</code> Skill</li>
-<li><code>.mcp.json</code> 加入 <code>.gitignore</code>，清理过期 LLM 文档和已吸收的单次 SQL 补丁</li>
-</ul>
-<h2 id="六、物料查询"><a href="#六、物料查询" class="headerlink" title="六、物料查询"></a>六、物料查询</h2><ul>
-<li>新增物料 ZZTJ 日进出 SQL 工具种子及文档索引</li>
-<li>物料单位 IO 明细查询增加含量、类别筛选参数</li>
-</ul>
-<hr>
-<p><strong>一句话</strong>：本周以 AI 图表内联和相对月份修复落地为主，运行日志可观测性明显提升，ExternalApi 和物料查询逐步补全。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>mes-chart</tag>
-        <tag>周报</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 35 周工作小结</title>
-    <url>/2026/08/31/mes-weekly-2026-w35/</url>
-    <content><![CDATA[<img src="/2026/08/31/mes-weekly-2026-w35/cover.png" class="">
-
-<p>本周（8&#x2F;24–8&#x2F;29，约 <strong>85 次提交</strong>，合并 PR <strong>#174</strong>、**#382** 等）主线在 <strong>壳层导航体验</strong>（全局搜索、侧栏、模块 Tab）、<strong>LIMS 数据源与位号对接</strong>、<strong>本地 bge-m3 embedding</strong>，以及工作台到期提醒与 EOS 权限移除。主力模块 <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-factory</code> &#x2F; <code>mes-ai</code>。</p>
-<h2 id="一、壳层导航与全局搜索（-174）"><a href="#一、壳层导航与全局搜索（-174）" class="headerlink" title="一、壳层导航与全局搜索（#174）"></a>一、壳层导航与全局搜索（#174）</h2><ul>
-<li><strong>全局菜单搜索</strong>：组件布局、响应式样式与状态管理；z-index 与下拉交互</li>
-<li><strong>侧栏</strong>：折叠态展示、滚动行为、本地过滤；菜单加载后再初始化路由</li>
-<li><strong>模块 Tab &#x2F; 导航栏</strong>：Tab 布局与样式、打开方式项；页脚版权年份动态化</li>
-<li>角色详情页布局可读性调整</li>
-</ul>
-<h2 id="二、LIMS-数据源与位号"><a href="#二、LIMS-数据源与位号" class="headerlink" title="二、LIMS 数据源与位号"></a>二、LIMS 数据源与位号</h2><ul>
-<li><strong>LIMS 数据源配置</strong>：RDB SQL 数据源实现；精度保留；<code>sys_config</code> value 扩至 4000</li>
-<li><strong>结果数据</strong>：筛选排序、网格配置与菜单 SQL</li>
-<li><strong>位号（fm）</strong>：导入下载对接 LIMS；采集流程与样式收敛</li>
-<li>数据源配置页 JSON 编辑器</li>
-</ul>
-<h2 id="三、AI-embedding-与知识库"><a href="#三、AI-embedding-与知识库" class="headerlink" title="三、AI embedding 与知识库"></a>三、AI embedding 与知识库</h2><ul>
-<li>默认改用本地 <strong>bge-m3</strong> embedding（免 API Key）；Docker 环境配置同步</li>
-<li>知识库 <strong>测试检索</strong> 能力与 UI</li>
-<li>当前时间预调用（系统消息前置合并）；SQL 工具参数解析增强</li>
-</ul>
-<h2 id="四、工作台、到期提醒与容器"><a href="#四、工作台、到期提醒与容器" class="headerlink" title="四、工作台、到期提醒与容器"></a>四、工作台、到期提醒与容器</h2><ul>
-<li>首页 badge 接口与工作台快照&#x2F;超时处理</li>
-<li>到期提醒：状态判定、聚合调度、复制；工作台提醒汇总</li>
-<li>容器工作台 providers 与状态计数；任务组参数加载</li>
-<li>首页提示统一为 <code>msg</code> &#x2F; <code>alert</code></li>
-</ul>
-<h2 id="五、工艺可视化、过程控制与安全"><a href="#五、工艺可视化、过程控制与安全" class="headerlink" title="五、工艺可视化、过程控制与安全"></a>五、工艺可视化、过程控制与安全</h2><ul>
-<li><strong>P&amp;ID</strong>：集成 draw.io Stencils、ISA 符号管理；SVG 描边与样式归一</li>
-<li><strong>过程控制</strong>（#382）：超限异常记录时长计算与写入</li>
-<li><strong>EOS 权限</strong>：角色权限「移除授权」模式；清理孤立空目录</li>
-<li>Docker 本地直连端口映射、Flowable schema 自动升级等开发便利项</li>
-</ul>
-<hr>
-<p><strong>一句话</strong>：本周以壳层导航与全局搜索落地为主，LIMS 数据源&#x2F;位号与本地 embedding 并进，工作台到期提醒与 P&amp;ID 图元、EOS 权限移除补齐平台与安全侧能力。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>周报</tag>
-        <tag>mes-web</tag>
-        <tag>LIMS</tag>
       </tags>
   </entry>
   <entry>
@@ -5043,147 +5125,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 41 周工作小结</title>
-    <url>/2026/10/10/mes-weekly-2026-w41/</url>
-    <content><![CDATA[<img src="/2026/10/10/mes-weekly-2026-w41/cover.png" class="">
-
-<p>本周（10&#x2F;6–10&#x2F;10，master 约 <strong>18 次提交</strong>）主线是 <strong>PI API（piapi64）Java 封装</strong> 与 <strong>实时库通讯完整性（Comm Int）</strong>，并顺带统一 <strong>Jackson 时间格式</strong>、清理 IO 模型与本地开发文档。合入分支：<code>copilot/add-java-wrapper-for-piapi64</code>、<code>feature/rtdb-comm-int</code>。主力模块 <code>mes-rtdb</code>、<code>mes-factory</code>、<code>mes-process-*</code>。</p>
-<h2 id="一、PI-API-piapi64-Java-封装（mes-rtdb-pi）"><a href="#一、PI-API-piapi64-Java-封装（mes-rtdb-pi）" class="headerlink" title="一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）"></a>一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）</h2><ul>
-<li>合入 <code>copilot/add-java-wrapper-for-piapi64</code>：JNA 对接 <code>piapi64</code> 原生库，经 RMI 对外提供快照等能力（<code>mes-rtdb-pi</code> &#x2F; <code>mes-rtdb-pi-core</code>）</li>
-<li>封装 <code>pisn_getsnapshots</code> <strong>批量读快照</strong>；完善快照取数错误处理</li>
-<li>支持 <strong>字符串点（string points）</strong>；补充 PI C API 参考与库加载测试文档</li>
-</ul>
-<h2 id="二、实时库通讯完整性-Comm-Int（mes-rtdb-process）"><a href="#二、实时库通讯完整性-Comm-Int（mes-rtdb-process）" class="headerlink" title="二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）"></a>二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）</h2><ul>
-<li>合入 <code>feature/rtdb-comm-int</code>：工艺卡 &#x2F; 自控 &#x2F; 联锁侧通讯完整性实体、服务、任务与前端列表页</li>
-<li>数据源侧增强 <strong>质量位校验</strong> 与空值处理；新增 <code>RtdbMissTracker</code> 及单测</li>
-<li>配套 SQL：<code>doc/sql/process_rtdb_comm_int.sql</code></li>
-</ul>
-<h2 id="三、IO-模型整理（InstrumentResult-Parameter）"><a href="#三、IO-模型整理（InstrumentResult-Parameter）" class="headerlink" title="三、IO 模型整理（InstrumentResult &#x2F; Parameter）"></a>三、IO 模型整理（InstrumentResult &#x2F; Parameter）</h2><ul>
-<li><code>InstrumentResult</code>：补文档、收敛旧方法并标废弃，配合数据源改造</li>
-<li><code>InstrumentParameter</code>：清理无用字段与注释</li>
-</ul>
-<h2 id="四、平台与文档杂项"><a href="#四、平台与文档杂项" class="headerlink" title="四、平台与文档杂项"></a>四、平台与文档杂项</h2><ul>
-<li>多子应用补齐 <code>spring.jackson</code> 时间格式；<code>SysRole</code> &#x2F; <code>SysUser</code> 等实体 <code>createTime</code> 显式 JSON 格式</li>
-<li>Docx 模板 <code>sortOrder</code> 处理修正</li>
-<li>本地开发：STS &#x2F; Nginx 文档整理、<code>/mes/</code> location 说明；API Key 占位改为 <code>local-no-key</code>；去掉无用 <code>hc4j-intf</code> 依赖</li>
-</ul>
-<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
-<thead>
-<tr>
-<th>时段</th>
-<th>侧重</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>周三</td>
-<td>PI wrapper 与 Comm Int 合入；Jackson &#x2F; Docx &#x2F; 本地文档</td>
-</tr>
-<tr>
-<td>周四</td>
-<td>批量快照、字符串点、PI 文档与 Instrument 清理</td>
-</tr>
-<tr>
-<td>周五</td>
-<td>InstrumentResult 文档化与废弃收敛</td>
-</tr>
-</tbody></table>
-<p>一句话：把 PI 原生能力接到 Java RMI 链路上，同时把工艺侧实时库「通讯是否断了」做成可查的 Comm Int 能力。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-rtdb</tag>
-        <tag>周报</tag>
-        <tag>mes-factory</tag>
-        <tag>PI</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 43 周工作小结</title>
-    <url>/2026/10/24/mes-weekly-2026-w43/</url>
-    <content><![CDATA[<img src="/2026/10/24/mes-weekly-2026-w43/cover.png" class="">
-
-<p>本周（10&#x2F;19–10&#x2F;24，合入 master 的非合并提交 <strong>77</strong> 条，非快进合并 <strong>1</strong> 次）主线是把 EOS 流程设计器做到「和 EOS 一致」，并让流程在上线前可模拟自测：周一到周六，<code>mes-nwf</code> 的设计器模型、XML 导出、表达式向导、模拟器轮番推进，周四合入 <code>feature/eos-nwf-setup-wizard</code>。文件改动集中在 <code>mes-workflow</code>（<code>mes-nwf</code> 311 个、<code>eos-nwf-web</code> 58 个），其次是 <code>mes-security</code>、<code>mes-core</code>、<code>mes-process-interlock</code>、<code>mes-quartz</code>、<code>mes-process-card</code>。</p>
-<h2 id="一、NWF-XML-对齐-EOS"><a href="#一、NWF-XML-对齐-EOS" class="headerlink" title="一、NWF XML 对齐 EOS"></a>一、NWF XML 对齐 EOS</h2><p>设计器产出的流程定义要和 EOS 客户端生成的一致，本周把差异一条条收掉了：</p>
-<ul>
-<li><code>CustomizedBtns</code> 输出位置对齐 EOS，置于 <code>MultiWorkItemSet</code> 之后、<code>InformSetting</code> 之前</li>
-<li><code>EnableTerminate=false</code> 时不再写出 <code>TerminateConditionC</code> &#x2F; <code>TerminateConditionE</code>；<code>AllowRollBack=false</code> 时不再写出 <code>RbRemarksC</code> &#x2F; <code>RbRemarksE</code> &#x2F; <code>RollBackTrigEvent</code></li>
-<li>保存时保留 <code>ProcParams</code> 参数列表，避免存储过程参数丢失；版本比对也不再输出空白参与者属性</li>
-<li>去掉列表容器样板 <code>Description</code>，但保留 <code>ProcessViewerList</code></li>
-<li>修正换行解析与序列化，处理表达式转义时丢失 EOS 表名分区后缀的问题</li>
-<li>发布版本号改为「同名流程最大版本 +1」，并把版本状态判断与文案统一到一处</li>
-</ul>
-<h2 id="二、流程模拟器（本周从零到可用）"><a href="#二、流程模拟器（本周从零到可用）" class="headerlink" title="二、流程模拟器（本周从零到可用）"></a>二、流程模拟器（本周从零到可用）</h2><p>周三起新增流程模拟测试页，随后几天几乎每天补一层：</p>
-<ul>
-<li>单据字段可预填生成单据定义，也能直接从业务表头数据填充；录入时同步中英字段别名，同一条传递线上的中英同义字段自动合并</li>
-<li>表达式求值覆盖 <code>iif</code> &#x2F; <code>runsql</code> &#x2F; <code>GetXm</code> &#x2F; <code>GetXmValueArray</code> &#x2F; <code>djicount</code>，并支持 <code>DjDy</code> 中文解析；修掉了 Pascal 字符串拼接（<code>+</code> 与 <code>&amp;</code>）求值错误</li>
-<li>审批人校验会展开角色成员、判断审批人是否可取；左侧展示传递线判定并可折叠</li>
-<li>分支对齐 <code>splitMode=or</code> 多路分支；排除审批人视图中 <code>dbo.uf_*</code> 被误抽为业务字段</li>
-<li>回退能力增强：动态显示终止活动与回退轨迹、支持终止其它待办实例、审批结果处理</li>
-<li>有版本管理与模拟器按钮图标；页面高度随窗口自适应</li>
-<li>去掉模拟外层事务，避免异常被吞导致提交失败；加载单据字段时改为挂起外层事务</li>
-</ul>
-<h2 id="三、表达式向导与审批人配置"><a href="#三、表达式向导与审批人配置" class="headerlink" title="三、表达式向导与审批人配置"></a>三、表达式向导与审批人配置</h2><ul>
-<li>向导窗口放大并支持函数搜索，自定义函数可维护、可加载多示例；业务实例描述与业务详细描述接入向导</li>
-<li>支持选择其它 EOS 单据字段，并可自动生成英文表达式</li>
-<li>审批人改为配置表驱动的 <code>uf_*</code> 函数并配套维护页，补充采购付款申请节点的审批人函数与映射</li>
-<li>测试单据&#x2F;模拟填单排除审批人视图与其他表字段</li>
-</ul>
-<h2 id="四、EOS-安装向导与独立前端"><a href="#四、EOS-安装向导与独立前端" class="headerlink" title="四、EOS 安装向导与独立前端"></a>四、EOS 安装向导与独立前端</h2><ul>
-<li>新增安装向导与角色权限初始化；支持配置系统库&#x2F;用户库并把映射落盘到 <code>schema.properties</code></li>
-<li>周四合入后立刻修了配置覆盖、库映射与安全问题</li>
-<li>新增 <code>eos-nwf-web</code>：以 EOS public token 作为身份，映射到 MES 角色权限，流程设计器有了独立入口</li>
-</ul>
-<h2 id="五、权限与系统"><a href="#五、权限与系统" class="headerlink" title="五、权限与系统"></a>五、权限与系统</h2><ul>
-<li>用户详情的数据权限改为按「被查看用户的实际授权」返回，不再按当前登录人</li>
-<li>用户详情的工作组信息改为展示该用户拥有权限的工作组；补充用户组查询接口与页面联动</li>
-<li>EOS 单据设计器：单据字段类型对齐 EOS 项目类型；生成单据必须先选目录；支持拖动单据到目录调整分类</li>
-</ul>
-<h2 id="六、支线与现场问题"><a href="#六、支线与现场问题" class="headerlink" title="六、支线与现场问题"></a>六、支线与现场问题</h2><ul>
-<li><code>mes-process-interlock</code>：<code>CardSteadyRateService</code> 新增 <code>calculateStabilityMetrics</code>（装置三率），补了 08:00 时间窗的单元测试；另补充动力站综合指标计算公式文档</li>
-<li><code>mes-process-card</code>：正式环境指标变更定时器持续报 <code>NonUniqueResultException</code>——<code>PROCESS_CARDB</code> 中同一 <code>SOURCE_ID</code> 同时对应公司级&#x2F;部门级两行，而 <code>findBySourceId</code> 返回单实体。改为按「来源 + 指标等级」精确定位，新增分支做幂等，0&#x2F;多条时记录明细并保留变更单状态，顺带增强任务异常日志；已出热补丁包</li>
-<li><code>mes-quartz</code>：定时任务日志跨应用读取改造，修复平台查看日志时提示文件不存在</li>
-</ul>
-<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
-<thead>
-<tr>
-<th>日期</th>
-<th>10&#x2F;19 一</th>
-<th>10&#x2F;20 二</th>
-<th>10&#x2F;21 三</th>
-<th>10&#x2F;22 四</th>
-<th>10&#x2F;23 五</th>
-<th>10&#x2F;24 六</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>侧重</td>
-<td>单据字段预填、EOS 单据目录与字段类型</td>
-<td>模拟求值 <code>iif</code>&#x2F;<code>runsql</code>&#x2F;<code>GetXm</code>、表达式向导</td>
-<td>模拟器回退轨迹、多工作项集、<code>eos-nwf-web</code></td>
-<td>安装向导合入、表达式向导选它单字段、用户组权限</td>
-<td>XML 对齐 EOS 细节、分区后缀</td>
-<td>指标变更 <code>NonUniqueResultException</code>、任务日志</td>
-</tr>
-</tbody></table>
-<p>一句话：设计器先把「写出来的 XML 要像 EOS 写的」这件事做完，再给设计师一个能自己跑流程的模拟器，流程上线前的验证不再只靠人肉推演。</p>
-<p>下周待办：继续收口模拟器的边界场景（多工作项集、动态回退），把 NWF 遗留分支（转场属性、备注、单据定义）逐个合入并回归。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-nwf</tag>
-        <tag>周报</tag>
-        <tag>mes-workflow</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 2026 年第 42 周工作小结</title>
     <url>/2026/10/16/mes-weekly-2026-w42/</url>
     <content><![CDATA[<img src="/2026/10/16/mes-weekly-2026-w42/cover.png" class="">
@@ -5254,6 +5195,65 @@
         <tag>mes-indicator</tag>
         <tag>周报</tag>
         <tag>mes-workflow</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 41 周工作小结</title>
+    <url>/2026/10/10/mes-weekly-2026-w41/</url>
+    <content><![CDATA[<img src="/2026/10/10/mes-weekly-2026-w41/cover.png" class="">
+
+<p>本周（10&#x2F;6–10&#x2F;10，master 约 <strong>18 次提交</strong>）主线是 <strong>PI API（piapi64）Java 封装</strong> 与 <strong>实时库通讯完整性（Comm Int）</strong>，并顺带统一 <strong>Jackson 时间格式</strong>、清理 IO 模型与本地开发文档。合入分支：<code>copilot/add-java-wrapper-for-piapi64</code>、<code>feature/rtdb-comm-int</code>。主力模块 <code>mes-rtdb</code>、<code>mes-factory</code>、<code>mes-process-*</code>。</p>
+<h2 id="一、PI-API-piapi64-Java-封装（mes-rtdb-pi）"><a href="#一、PI-API-piapi64-Java-封装（mes-rtdb-pi）" class="headerlink" title="一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）"></a>一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）</h2><ul>
+<li>合入 <code>copilot/add-java-wrapper-for-piapi64</code>：JNA 对接 <code>piapi64</code> 原生库，经 RMI 对外提供快照等能力（<code>mes-rtdb-pi</code> &#x2F; <code>mes-rtdb-pi-core</code>）</li>
+<li>封装 <code>pisn_getsnapshots</code> <strong>批量读快照</strong>；完善快照取数错误处理</li>
+<li>支持 <strong>字符串点（string points）</strong>；补充 PI C API 参考与库加载测试文档</li>
+</ul>
+<h2 id="二、实时库通讯完整性-Comm-Int（mes-rtdb-process）"><a href="#二、实时库通讯完整性-Comm-Int（mes-rtdb-process）" class="headerlink" title="二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）"></a>二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）</h2><ul>
+<li>合入 <code>feature/rtdb-comm-int</code>：工艺卡 &#x2F; 自控 &#x2F; 联锁侧通讯完整性实体、服务、任务与前端列表页</li>
+<li>数据源侧增强 <strong>质量位校验</strong> 与空值处理；新增 <code>RtdbMissTracker</code> 及单测</li>
+<li>配套 SQL：<code>doc/sql/process_rtdb_comm_int.sql</code></li>
+</ul>
+<h2 id="三、IO-模型整理（InstrumentResult-Parameter）"><a href="#三、IO-模型整理（InstrumentResult-Parameter）" class="headerlink" title="三、IO 模型整理（InstrumentResult &#x2F; Parameter）"></a>三、IO 模型整理（InstrumentResult &#x2F; Parameter）</h2><ul>
+<li><code>InstrumentResult</code>：补文档、收敛旧方法并标废弃，配合数据源改造</li>
+<li><code>InstrumentParameter</code>：清理无用字段与注释</li>
+</ul>
+<h2 id="四、平台与文档杂项"><a href="#四、平台与文档杂项" class="headerlink" title="四、平台与文档杂项"></a>四、平台与文档杂项</h2><ul>
+<li>多子应用补齐 <code>spring.jackson</code> 时间格式；<code>SysRole</code> &#x2F; <code>SysUser</code> 等实体 <code>createTime</code> 显式 JSON 格式</li>
+<li>Docx 模板 <code>sortOrder</code> 处理修正</li>
+<li>本地开发：STS &#x2F; Nginx 文档整理、<code>/mes/</code> location 说明；API Key 占位改为 <code>local-no-key</code>；去掉无用 <code>hc4j-intf</code> 依赖</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>侧重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>周三</td>
+<td>PI wrapper 与 Comm Int 合入；Jackson &#x2F; Docx &#x2F; 本地文档</td>
+</tr>
+<tr>
+<td>周四</td>
+<td>批量快照、字符串点、PI 文档与 Instrument 清理</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>InstrumentResult 文档化与废弃收敛</td>
+</tr>
+</tbody></table>
+<p>一句话：把 PI 原生能力接到 Java RMI 链路上，同时把工艺侧实时库「通讯是否断了」做成可查的 Comm Int 能力。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-rtdb</tag>
+        <tag>周报</tag>
+        <tag>mes-factory</tag>
+        <tag>PI</tag>
       </tags>
   </entry>
   <entry>
@@ -5404,6 +5404,88 @@
         <tag>eos-document-design</tag>
         <tag>jqgrid-fork</tag>
         <tag>supos-isys</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 43 周工作小结</title>
+    <url>/2026/10/24/mes-weekly-2026-w43/</url>
+    <content><![CDATA[<img src="/2026/10/24/mes-weekly-2026-w43/cover.png" class="">
+
+<p>本周（10&#x2F;19–10&#x2F;24，合入 master 的非合并提交 <strong>77</strong> 条，非快进合并 <strong>1</strong> 次）主线是把 EOS 流程设计器做到「和 EOS 一致」，并让流程在上线前可模拟自测：周一到周六，<code>mes-nwf</code> 的设计器模型、XML 导出、表达式向导、模拟器轮番推进，周四合入 <code>feature/eos-nwf-setup-wizard</code>。文件改动集中在 <code>mes-workflow</code>（<code>mes-nwf</code> 311 个、<code>eos-nwf-web</code> 58 个），其次是 <code>mes-security</code>、<code>mes-core</code>、<code>mes-process-interlock</code>、<code>mes-quartz</code>、<code>mes-process-card</code>。</p>
+<h2 id="一、NWF-XML-对齐-EOS"><a href="#一、NWF-XML-对齐-EOS" class="headerlink" title="一、NWF XML 对齐 EOS"></a>一、NWF XML 对齐 EOS</h2><p>设计器产出的流程定义要和 EOS 客户端生成的一致，本周把差异一条条收掉了：</p>
+<ul>
+<li><code>CustomizedBtns</code> 输出位置对齐 EOS，置于 <code>MultiWorkItemSet</code> 之后、<code>InformSetting</code> 之前</li>
+<li><code>EnableTerminate=false</code> 时不再写出 <code>TerminateConditionC</code> &#x2F; <code>TerminateConditionE</code>；<code>AllowRollBack=false</code> 时不再写出 <code>RbRemarksC</code> &#x2F; <code>RbRemarksE</code> &#x2F; <code>RollBackTrigEvent</code></li>
+<li>保存时保留 <code>ProcParams</code> 参数列表，避免存储过程参数丢失；版本比对也不再输出空白参与者属性</li>
+<li>去掉列表容器样板 <code>Description</code>，但保留 <code>ProcessViewerList</code></li>
+<li>修正换行解析与序列化，处理表达式转义时丢失 EOS 表名分区后缀的问题</li>
+<li>发布版本号改为「同名流程最大版本 +1」，并把版本状态判断与文案统一到一处</li>
+</ul>
+<h2 id="二、流程模拟器（本周从零到可用）"><a href="#二、流程模拟器（本周从零到可用）" class="headerlink" title="二、流程模拟器（本周从零到可用）"></a>二、流程模拟器（本周从零到可用）</h2><p>周三起新增流程模拟测试页，随后几天几乎每天补一层：</p>
+<ul>
+<li>单据字段可预填生成单据定义，也能直接从业务表头数据填充；录入时同步中英字段别名，同一条传递线上的中英同义字段自动合并</li>
+<li>表达式求值覆盖 <code>iif</code> &#x2F; <code>runsql</code> &#x2F; <code>GetXm</code> &#x2F; <code>GetXmValueArray</code> &#x2F; <code>djicount</code>，并支持 <code>DjDy</code> 中文解析；修掉了 Pascal 字符串拼接（<code>+</code> 与 <code>&amp;</code>）求值错误</li>
+<li>审批人校验会展开角色成员、判断审批人是否可取；左侧展示传递线判定并可折叠</li>
+<li>分支对齐 <code>splitMode=or</code> 多路分支；排除审批人视图中 <code>dbo.uf_*</code> 被误抽为业务字段</li>
+<li>回退能力增强：动态显示终止活动与回退轨迹、支持终止其它待办实例、审批结果处理</li>
+<li>有版本管理与模拟器按钮图标；页面高度随窗口自适应</li>
+<li>去掉模拟外层事务，避免异常被吞导致提交失败；加载单据字段时改为挂起外层事务</li>
+</ul>
+<h2 id="三、表达式向导与审批人配置"><a href="#三、表达式向导与审批人配置" class="headerlink" title="三、表达式向导与审批人配置"></a>三、表达式向导与审批人配置</h2><ul>
+<li>向导窗口放大并支持函数搜索，自定义函数可维护、可加载多示例；业务实例描述与业务详细描述接入向导</li>
+<li>支持选择其它 EOS 单据字段，并可自动生成英文表达式</li>
+<li>审批人改为配置表驱动的 <code>uf_*</code> 函数并配套维护页，补充采购付款申请节点的审批人函数与映射</li>
+<li>测试单据&#x2F;模拟填单排除审批人视图与其他表字段</li>
+</ul>
+<h2 id="四、EOS-安装向导与独立前端"><a href="#四、EOS-安装向导与独立前端" class="headerlink" title="四、EOS 安装向导与独立前端"></a>四、EOS 安装向导与独立前端</h2><ul>
+<li>新增安装向导与角色权限初始化；支持配置系统库&#x2F;用户库并把映射落盘到 <code>schema.properties</code></li>
+<li>周四合入后立刻修了配置覆盖、库映射与安全问题</li>
+<li>新增 <code>eos-nwf-web</code>：以 EOS public token 作为身份，映射到 MES 角色权限，流程设计器有了独立入口</li>
+</ul>
+<h2 id="五、权限与系统"><a href="#五、权限与系统" class="headerlink" title="五、权限与系统"></a>五、权限与系统</h2><ul>
+<li>用户详情的数据权限改为按「被查看用户的实际授权」返回，不再按当前登录人</li>
+<li>用户详情的工作组信息改为展示该用户拥有权限的工作组；补充用户组查询接口与页面联动</li>
+<li>EOS 单据设计器：单据字段类型对齐 EOS 项目类型；生成单据必须先选目录；支持拖动单据到目录调整分类</li>
+</ul>
+<h2 id="六、支线与现场问题"><a href="#六、支线与现场问题" class="headerlink" title="六、支线与现场问题"></a>六、支线与现场问题</h2><ul>
+<li><code>mes-process-interlock</code>：<code>CardSteadyRateService</code> 新增 <code>calculateStabilityMetrics</code>（装置三率），补了 08:00 时间窗的单元测试；另补充动力站综合指标计算公式文档</li>
+<li><code>mes-process-card</code>：正式环境指标变更定时器持续报 <code>NonUniqueResultException</code>——<code>PROCESS_CARDB</code> 中同一 <code>SOURCE_ID</code> 同时对应公司级&#x2F;部门级两行，而 <code>findBySourceId</code> 返回单实体。改为按「来源 + 指标等级」精确定位，新增分支做幂等，0&#x2F;多条时记录明细并保留变更单状态，顺带增强任务异常日志；已出热补丁包</li>
+<li><code>mes-quartz</code>：定时任务日志跨应用读取改造，修复平台查看日志时提示文件不存在</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>10&#x2F;19 一</th>
+<th>10&#x2F;20 二</th>
+<th>10&#x2F;21 三</th>
+<th>10&#x2F;22 四</th>
+<th>10&#x2F;23 五</th>
+<th>10&#x2F;24 六</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧重</td>
+<td>单据字段预填、EOS 单据目录与字段类型</td>
+<td>模拟求值 <code>iif</code>&#x2F;<code>runsql</code>&#x2F;<code>GetXm</code>、表达式向导</td>
+<td>模拟器回退轨迹、多工作项集、<code>eos-nwf-web</code></td>
+<td>安装向导合入、表达式向导选它单字段、用户组权限</td>
+<td>XML 对齐 EOS 细节、分区后缀</td>
+<td>指标变更 <code>NonUniqueResultException</code>、任务日志</td>
+</tr>
+</tbody></table>
+<p>一句话：设计器先把「写出来的 XML 要像 EOS 写的」这件事做完，再给设计师一个能自己跑流程的模拟器，流程上线前的验证不再只靠人肉推演。</p>
+<p>下周待办：继续收口模拟器的边界场景（多工作项集、动态回退），把 NWF 遗留分支（转场属性、备注、单据定义）逐个合入并回归。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-nwf</tag>
+        <tag>周报</tag>
+        <tag>mes-workflow</tag>
       </tags>
   </entry>
   <entry>
@@ -5751,89 +5833,6 @@
       </tags>
   </entry>
   <entry>
-    <title>同样写着 48GB，T480 和 MacBook、RTX Spark 差多少钱</title>
-    <url>/2026/10/17/t480-48g-vs-mac-rtx-spark/</url>
-    <content><![CDATA[<img src="/2026/10/17/t480-48g-vs-mac-rtx-spark/cover.svg" class="">
-
-<p>手里这台是联想 ThinkPad T480（20L6Z3TGUS），CPU 是 i5-8250U。任务管理器里大约 48GB，拆开是两条：32GB（RMSA3330ME88HCF-3200）加 16GB（RMSA3300MH78HBF-2666），实际都跑在 2400。今天拿「同样 48GB」去对 MacBook Pro 和刚开卖的 RTX Spark 笔记本，比的是标价，不是跑分。</p>
-<p>价格取 2026-10-17 能公开核对到的国内渠道。促销会变，下面每一行都标了出处。</p>
-<h2 id="三台机器"><a href="#三台机器" class="headerlink" title="三台机器"></a>三台机器</h2><table>
-<thead>
-<tr>
-<th></th>
-<th>这台 T480</th>
-<th>MacBook Pro 14（M5 Pro）</th>
-<th>Surface Laptop Ultra（RTX Spark）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>内存</td>
-<td>48GB DDR4-2400，两条可换（32+16）</td>
-<td>48GB 统一内存，焊死</td>
-<td>48GB LPDDR5X 统一内存，焊死</td>
-</tr>
-<tr>
-<td>处理器</td>
-<td>i5-8250U，4 核 8 线程，15W</td>
-<td>M5 Pro，公开在售的 48GB&#x2F;1TB 是 15 核 CPU + 16 核 GPU</td>
-<td>RTX Spark N1X 满血，20 核 CPU，GPU 6144 CUDA</td>
-</tr>
-<tr>
-<td>存储</td>
-<td>本机另算，二手常见 256GB&#x2F;512GB</td>
-<td>1TB</td>
-<td>1TB</td>
-</tr>
-<tr>
-<td>系统</td>
-<td>Windows 11 企业版</td>
-<td>macOS</td>
-<td>Windows 11 专业版</td>
-</tr>
-<tr>
-<td>价格</td>
-<td>见下，重置大约三千到五千</td>
-<td>京东活动价 27874，国补后 26374</td>
-<td>京东&#x2F;官网 33188；商用版 33588</td>
-</tr>
-</tbody></table>
-<p>Mac 这一行来自什么值得买 2026-09-24 的京东自营记录：14 英寸 M5 Pro、48GB+1TB、深空黑，活动价 27874 元，国家补贴 1500 元后 26374 元。苹果 2026-03 新闻稿里，M5 Pro 14 英寸起售价是 17999 元，那是入门内存，不是 48GB。</p>
-<p>RTX Spark 这一行来自芯硬件 2026-10-17 对京东自营和官网的汇总。同为 48GB、1TB、20 核的 Surface Laptop Ultra 消费版是 33188 元（夜幕色、Windows 11 专业版），商用版 33588 元。华硕、联想、微星同一天也有 RTX Spark，但公开价要么是 32GB（ProArt P14，20 核 + 1TB，18999 元），要么直接跳到 64GB、128GB，没有另一条干净的 48GB 标价，所以表里只用 Surface。</p>
-<h2 id="T480-这一列怎么算"><a href="#T480-这一列怎么算" class="headerlink" title="T480 这一列怎么算"></a>T480 这一列怎么算</h2><p>没有给这台机器单独的成交价，用的是重置成本，不是当年买内存的发票。</p>
-<p>裸机按 2026 年闲鱼个人直卖：i5-8250U、8GB、256GB、成色好的大约 850–1300 元；带质保的翻新商家大约 1500 元上下（什么值得买对闲鱼和知乎报价的整理）。这台已经是 48GB，裸机行情不含这两根条。</p>
-<p>内存按现在重买。2026 年 DDR4 不便宜：台湾零售里 Crucial DDR4-3200 32GB 笔记本条约新台币 9090 元，大约人民币 2000 元出头；大陆有铨兴同规格挂 1599 元。16GB 按容量粗算大约一半。两条一起，大约 2400–3200 元。加上裸机，凑出一台同样 48GB 的 T480，大约 3400–4700 元。下面对比取中间，按 4000 元。</p>
-<p>这是估算。内存一周一个价，闲鱼成色差一截价也差一截。</p>
-<h2 id="差几倍"><a href="#差几倍" class="headerlink" title="差几倍"></a>差几倍</h2><p>按 4000 元重置：</p>
-<ul>
-<li>MacBook Pro 14，48GB&#x2F;1TB，国补后 26374 元，大约 <strong>6.6 倍</strong>。不吃补贴按 27874 元，大约 7 倍。</li>
-<li>Surface Laptop Ultra，48GB&#x2F;1TB，33188 元，大约 <strong>8.3 倍</strong>。商用版 33588 元，差不多。</li>
-</ul>
-<p>只拿裸机行情 1200 元去比，会算出二十多倍。那一列把已经插在主板上的 48GB 当成零成本，2026 年不算数。贵的是内存条，不是 2018 年的模具。</p>
-<p>反过来说，48GB 这个数字在三台机器上不是同一种东西。</p>
-<p>T480 是双通道 DDR4-2400，带宽大约 38GB&#x2F;s，槽子还在，坏了能换。Mac 的 48GB 是统一内存，CPU 和 GPU 共用，不能加。RTX Spark 的 48GB 是 256-bit LPDDR5X，芯硬件写的峰值带宽 300GB&#x2F;s，另外还有 CPU 和 GPU 之间 600GB&#x2F;s 的 NVLink-C2C；满血版标称 FP4 约 1 PFLOPS，用来本地跑大模型。同样四个字，一个是办公内存，一个是显存。</p>
-<h2 id="这笔钱买到什么"><a href="#这笔钱买到什么" class="headerlink" title="这笔钱买到什么"></a>这笔钱买到什么</h2><p>T480 继续用，买的是键盘、双电池、接口和能自己换件。i5-8250U 在 Windows 11 上写代码、开浏览器够用，本地大模型和剪 4K 不是它的活。C 盘满、常驻太多，会比 CPU 更先让人觉得卡。</p>
-<p>26374 元的 MacBook，买的是续航、屏幕、系统和一块能当显存用的 48GB。它不是「内存多 48GB 的 T480」。</p>
-<p>33188 元的 Surface，买的是 20 核 Arm CPU 加 6144 个 CUDA 核心，内存带宽比这台 T480 高一个数量级。48GB 在这里是入门档：同系列 128GB 的 Surface 到 48388 元，华硕 ProArt P14 的 128GB 是 35999 元。</p>
-<p>所以这台机器现在的位置很具体。内存容量已经和两万六的 Mac、三万三的 RTX Spark 写在同一行；处理器和带宽不在同一行。差出去的五六倍到八倍，是芯片和焊死的高速内存，不是多出来的那几十 GB。</p>
-<h2 id="出处"><a href="#出处" class="headerlink" title="出处"></a>出处</h2><ul>
-<li>本机配置：2026-10-17 在这台 T480 上读的内存条和 CPU</li>
-<li>T480 二手行情：<a href="https://post.smzdm.com/p/a4qpldn8/">内存涨价后的老商务本</a>，<a href="https://post.smzdm.com/p/anv30792/">T480 2026 行情</a></li>
-<li>DDR4-3200 32GB 笔记本条：<a href="https://biggo.com.tw/s/ddr4%203200%2032g%20%E7%AD%86%E8%A8%98">BigGo 台湾零售</a></li>
-<li>MacBook：<a href="https://www.smzdm.com/p/182905124/">什么值得买，2026-09-24</a>；<a href="https://www.apple.com.cn/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/">苹果新闻稿起售价</a></li>
-<li>RTX Spark：<a href="https://www.163.com/dy/article/L9EJGM2D0556OH4N.html">芯硬件，2026-10-17</a></li>
-</ul>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>ThinkPad</tag>
-        <tag>T480</tag>
-        <tag>MacBook</tag>
-        <tag>RTX Spark</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>采购订单（注文书）系统：从订单生成到到货验收的电子化流程</title>
     <url>/2026/10/24/purchase-order-workflow-zh/</url>
     <content><![CDATA[<img src="/2026/10/24/purchase-order-workflow-zh/cover.svg" class="">
@@ -6082,6 +6081,89 @@
         <tag>注文书</tag>
         <tag>电子审批</tag>
         <tag>业务流程</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>同样写着 48GB，T480 和 MacBook、RTX Spark 差多少钱</title>
+    <url>/2026/10/17/t480-48g-vs-mac-rtx-spark/</url>
+    <content><![CDATA[<img src="/2026/10/17/t480-48g-vs-mac-rtx-spark/cover.svg" class="">
+
+<p>手里这台是联想 ThinkPad T480（20L6Z3TGUS），CPU 是 i5-8250U。任务管理器里大约 48GB，拆开是两条：32GB（RMSA3330ME88HCF-3200）加 16GB（RMSA3300MH78HBF-2666），实际都跑在 2400。今天拿「同样 48GB」去对 MacBook Pro 和刚开卖的 RTX Spark 笔记本，比的是标价，不是跑分。</p>
+<p>价格取 2026-10-17 能公开核对到的国内渠道。促销会变，下面每一行都标了出处。</p>
+<h2 id="三台机器"><a href="#三台机器" class="headerlink" title="三台机器"></a>三台机器</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>这台 T480</th>
+<th>MacBook Pro 14（M5 Pro）</th>
+<th>Surface Laptop Ultra（RTX Spark）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内存</td>
+<td>48GB DDR4-2400，两条可换（32+16）</td>
+<td>48GB 统一内存，焊死</td>
+<td>48GB LPDDR5X 统一内存，焊死</td>
+</tr>
+<tr>
+<td>处理器</td>
+<td>i5-8250U，4 核 8 线程，15W</td>
+<td>M5 Pro，公开在售的 48GB&#x2F;1TB 是 15 核 CPU + 16 核 GPU</td>
+<td>RTX Spark N1X 满血，20 核 CPU，GPU 6144 CUDA</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>本机另算，二手常见 256GB&#x2F;512GB</td>
+<td>1TB</td>
+<td>1TB</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>Windows 11 企业版</td>
+<td>macOS</td>
+<td>Windows 11 专业版</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>见下，重置大约三千到五千</td>
+<td>京东活动价 27874，国补后 26374</td>
+<td>京东&#x2F;官网 33188；商用版 33588</td>
+</tr>
+</tbody></table>
+<p>Mac 这一行来自什么值得买 2026-09-24 的京东自营记录：14 英寸 M5 Pro、48GB+1TB、深空黑，活动价 27874 元，国家补贴 1500 元后 26374 元。苹果 2026-03 新闻稿里，M5 Pro 14 英寸起售价是 17999 元，那是入门内存，不是 48GB。</p>
+<p>RTX Spark 这一行来自芯硬件 2026-10-17 对京东自营和官网的汇总。同为 48GB、1TB、20 核的 Surface Laptop Ultra 消费版是 33188 元（夜幕色、Windows 11 专业版），商用版 33588 元。华硕、联想、微星同一天也有 RTX Spark，但公开价要么是 32GB（ProArt P14，20 核 + 1TB，18999 元），要么直接跳到 64GB、128GB，没有另一条干净的 48GB 标价，所以表里只用 Surface。</p>
+<h2 id="T480-这一列怎么算"><a href="#T480-这一列怎么算" class="headerlink" title="T480 这一列怎么算"></a>T480 这一列怎么算</h2><p>没有给这台机器单独的成交价，用的是重置成本，不是当年买内存的发票。</p>
+<p>裸机按 2026 年闲鱼个人直卖：i5-8250U、8GB、256GB、成色好的大约 850–1300 元；带质保的翻新商家大约 1500 元上下（什么值得买对闲鱼和知乎报价的整理）。这台已经是 48GB，裸机行情不含这两根条。</p>
+<p>内存按现在重买。2026 年 DDR4 不便宜：台湾零售里 Crucial DDR4-3200 32GB 笔记本条约新台币 9090 元，大约人民币 2000 元出头；大陆有铨兴同规格挂 1599 元。16GB 按容量粗算大约一半。两条一起，大约 2400–3200 元。加上裸机，凑出一台同样 48GB 的 T480，大约 3400–4700 元。下面对比取中间，按 4000 元。</p>
+<p>这是估算。内存一周一个价，闲鱼成色差一截价也差一截。</p>
+<h2 id="差几倍"><a href="#差几倍" class="headerlink" title="差几倍"></a>差几倍</h2><p>按 4000 元重置：</p>
+<ul>
+<li>MacBook Pro 14，48GB&#x2F;1TB，国补后 26374 元，大约 <strong>6.6 倍</strong>。不吃补贴按 27874 元，大约 7 倍。</li>
+<li>Surface Laptop Ultra，48GB&#x2F;1TB，33188 元，大约 <strong>8.3 倍</strong>。商用版 33588 元，差不多。</li>
+</ul>
+<p>只拿裸机行情 1200 元去比，会算出二十多倍。那一列把已经插在主板上的 48GB 当成零成本，2026 年不算数。贵的是内存条，不是 2018 年的模具。</p>
+<p>反过来说，48GB 这个数字在三台机器上不是同一种东西。</p>
+<p>T480 是双通道 DDR4-2400，带宽大约 38GB&#x2F;s，槽子还在，坏了能换。Mac 的 48GB 是统一内存，CPU 和 GPU 共用，不能加。RTX Spark 的 48GB 是 256-bit LPDDR5X，芯硬件写的峰值带宽 300GB&#x2F;s，另外还有 CPU 和 GPU 之间 600GB&#x2F;s 的 NVLink-C2C；满血版标称 FP4 约 1 PFLOPS，用来本地跑大模型。同样四个字，一个是办公内存，一个是显存。</p>
+<h2 id="这笔钱买到什么"><a href="#这笔钱买到什么" class="headerlink" title="这笔钱买到什么"></a>这笔钱买到什么</h2><p>T480 继续用，买的是键盘、双电池、接口和能自己换件。i5-8250U 在 Windows 11 上写代码、开浏览器够用，本地大模型和剪 4K 不是它的活。C 盘满、常驻太多，会比 CPU 更先让人觉得卡。</p>
+<p>26374 元的 MacBook，买的是续航、屏幕、系统和一块能当显存用的 48GB。它不是「内存多 48GB 的 T480」。</p>
+<p>33188 元的 Surface，买的是 20 核 Arm CPU 加 6144 个 CUDA 核心，内存带宽比这台 T480 高一个数量级。48GB 在这里是入门档：同系列 128GB 的 Surface 到 48388 元，华硕 ProArt P14 的 128GB 是 35999 元。</p>
+<p>所以这台机器现在的位置很具体。内存容量已经和两万六的 Mac、三万三的 RTX Spark 写在同一行；处理器和带宽不在同一行。差出去的五六倍到八倍，是芯片和焊死的高速内存，不是多出来的那几十 GB。</p>
+<h2 id="出处"><a href="#出处" class="headerlink" title="出处"></a>出处</h2><ul>
+<li>本机配置：2026-10-17 在这台 T480 上读的内存条和 CPU</li>
+<li>T480 二手行情：<a href="https://post.smzdm.com/p/a4qpldn8/">内存涨价后的老商务本</a>，<a href="https://post.smzdm.com/p/anv30792/">T480 2026 行情</a></li>
+<li>DDR4-3200 32GB 笔记本条：<a href="https://biggo.com.tw/s/ddr4%203200%2032g%20%E7%AD%86%E8%A8%98">BigGo 台湾零售</a></li>
+<li>MacBook：<a href="https://www.smzdm.com/p/182905124/">什么值得买，2026-09-24</a>；<a href="https://www.apple.com.cn/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/">苹果新闻稿起售价</a></li>
+<li>RTX Spark：<a href="https://www.163.com/dy/article/L9EJGM2D0556OH4N.html">芯硬件，2026-10-17</a></li>
+</ul>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>ThinkPad</tag>
+        <tag>T480</tag>
+        <tag>MacBook</tag>
+        <tag>RTX Spark</tag>
       </tags>
   </entry>
   <entry>
@@ -7075,78 +7157,5 @@
       <categories>
         <category>生活</category>
       </categories>
-  </entry>
-  <entry>
-    <title>肝癌是怎么造成的？乙肝、黄曲霉毒素和酒，怎么一条链走到癌</title>
-    <url>/2026/11/21/liver-cancer-causes/</url>
-    <content><![CDATA[<p>有人问我「肝癌是怎么得的」，一开始我想一句话答完，后来发现答不简洁——因为它从来不是单一原因，而是同一条链上的多个因素叠了几十年。这条链大致是：</p>
-<blockquote>
-<p>长期慢性肝损伤 → 纤维化 → 肝硬化 → 基因突变累积 → 癌变</p>
-</blockquote>
-<p>原发性肝癌里约 85% 以上是肝细胞癌（HCC），下面按病因拆开说，每个都说清楚「它凭什么致癌」。</p>
-<h2 id="一、病毒性肝炎：中国最主要的病因"><a href="#一、病毒性肝炎：中国最主要的病因" class="headerlink" title="一、病毒性肝炎：中国最主要的病因"></a>一、病毒性肝炎：中国最主要的病因</h2><p><strong>乙肝（HBV）</strong> 是中国肝癌的第一位原因，国内大约 80% 的肝癌与乙肝感染相关。它致癌有两条路同时走：</p>
-<ol>
-<li><strong>慢性炎症 + 免疫损伤</strong>：病毒在肝细胞里长期存在，免疫系统反复攻击被感染的细胞，肝细胞不断坏死又再生，增殖压力大、突变机会就多。</li>
-<li><strong>病毒 DNA 整合进宿主基因组</strong>：HBV 是 DNA 病毒，其基因组可以插进肝细胞 DNA，直接干扰抑癌基因和基因组稳定性。</li>
-</ol>
-<p>这也是为什么乙肝相关肝癌有个特殊之处：<strong>它可以不经过明显肝硬化就发生癌变</strong>。所以「我 B 超没说肝硬化」不等于可以不做随访。</p>
-<p><strong>丙肝（HCV）</strong> 慢性化率高，路径更经典——慢性肝炎 → 肝硬化 → 肝癌；在中国占比低于乙肝，但在欧美、日本是主要病因之一。好消息是丙肝现在有直接抗病毒药（DAA），可以治愈；但<strong>已经形成的肝硬化，癌变风险不会因为病毒清除而归零</strong>，仍要筛查。</p>
-<h2 id="二、黄曲霉毒素：最被低估的那个"><a href="#二、黄曲霉毒素：最被低估的那个" class="headerlink" title="二、黄曲霉毒素：最被低估的那个"></a>二、黄曲霉毒素：最被低估的那个</h2><p>黄曲霉毒素（以 AFB1 最强）由<strong>黄曲霉、寄生曲霉</strong>产生，是明确的 I 类致癌物。常见来源：</p>
-<ul>
-<li>发霉的花生、玉米、大米、坚果；</li>
-<li><strong>土榨油</strong>（小作坊工艺无法去除毒素，这是很多人忽略的一条）；</li>
-<li>受潮的砧板、筷子、粮食储存不当。</li>
-</ul>
-<p>它的机制是代谢活化后与 DNA 形成加合物，直接造成 <strong>TP53 基因 249 位密码子的特征性突变</strong>（这也是黄曲霉毒素暴露的分子指纹）。</p>
-<p>关键在于<strong>协同</strong>：AFB1 与 HBV 不是简单相加——乙肝感染者同时暴露黄曲霉毒素，肝癌风险显著高于两者单独作用。中国广西、广东等高温高湿地区历史上是肝癌高发区，和这两件事叠在一起直接相关。</p>
-<h2 id="三、酒精"><a href="#三、酒精" class="headerlink" title="三、酒精"></a>三、酒精</h2><p>乙醇本身不是最强致癌物，但它的代谢产物<strong>乙醛是 I 类致癌物</strong>。长期大量饮酒的路子是：</p>
-<blockquote>
-<p>酒精性脂肪肝 → 酒精性肝炎 → 酒精性肝硬化 → 肝癌</p>
-</blockquote>
-<p>酒精还会：干扰 DNA 修复、诱导氧化应激、与 HBV&#x2F;HCV 协同（喝酒的乙肝携带者风险明显更高）、并且让已有的肝病进展更快。所谓「少量饮酒有益健康」在肝脏肿瘤这块基本站不住。</p>
-<h2 id="四、代谢因素：近年增长最快的一类"><a href="#四、代谢因素：近年增长最快的一类" class="headerlink" title="四、代谢因素：近年增长最快的一类"></a>四、代谢因素：近年增长最快的一类</h2><p><strong>非酒精性脂肪性肝病（NAFLD，新命名 MAFLD）</strong> 随着肥胖、2 型糖尿病、高血脂、代谢综合征的流行而激增。它有两点值得单独拎出来：</p>
-<ul>
-<li>它可以走「脂肪性肝炎 → 纤维化 → 肝硬化 → 肝癌」的完整路径；</li>
-<li>也可以<strong>绕过明显肝硬化直接癌变</strong>（所谓「非肝硬化性 HCC」），这部分患者往往不认为自己属于高危人群，筛查意识最弱。</li>
-</ul>
-<p><strong>糖尿病</strong>本身是肝癌的独立危险因素，即便不考虑脂肪肝。</p>
-<h2 id="五、其他病因"><a href="#五、其他病因" class="headerlink" title="五、其他病因"></a>五、其他病因</h2><ul>
-<li><strong>任何原因的肝硬化</strong>：自身免疫性肝病、原发性胆汁性胆管炎、遗传代谢病（血色病、α1-抗胰蛋白酶缺乏、Wilson 病）等；</li>
-<li><strong>肝吸虫（华支睾吸虫）</strong>：吃生淡水鱼感染，与<strong>胆管细胞癌</strong>相关，两广地区高发；</li>
-<li><strong>毒物与药物</strong>：亚硝胺、有机氯农药、马兜铃酸（与肝癌、尿路上皮癌均相关）、长期雄激素等；</li>
-<li><strong>吸烟</strong>：独立危险因素，与 HBV&#x2F;HCV 协同；</li>
-<li><strong>遗传与家族聚集</strong>：肝癌家族史是明确的风险因素。</li>
-</ul>
-<h2 id="六、为什么「肝硬化」是关键节点"><a href="#六、为什么「肝硬化」是关键节点" class="headerlink" title="六、为什么「肝硬化」是关键节点"></a>六、为什么「肝硬化」是关键节点</h2><p>约 70–90% 的 HCC 发生在肝硬化背景上。机制上是一串连锁反应：</p>
-<p>反复坏死—再生 → 端粒缩短、增殖压力持续 → 突变逐步累积（<strong>TERT 启动子、TP53、CTNNB1</strong> 等）→ 出现异型增生结节 → 癌变。同时肝内免疫微环境改变、免疫监视被削弱，让异常克隆更容易活下来。</p>
-<p>所以「肝硬化」不是一个静态诊断，而是一个<strong>持续产生突变的高危状态</strong>——这也是为什么肝硬化患者需要终身筛查。</p>
-<h2 id="七、落到预防上，最有价值的几条"><a href="#七、落到预防上，最有价值的几条" class="headerlink" title="七、落到预防上，最有价值的几条"></a>七、落到预防上，最有价值的几条</h2><ol>
-<li><strong>新生儿乙肝疫苗 + 高危成人接种</strong>——这是中国肝癌发病率能往下走的根本性措施，比任何治疗都划算；</li>
-<li>乙肝&#x2F;丙肝患者<strong>规范抗病毒治疗</strong>，把病毒压住就大幅降低风险；</li>
-<li><strong>不吃霉变粮食、不用土榨油</strong>，粮食干燥储存；</li>
-<li><strong>限酒、控体重、控血糖血脂</strong>；</li>
-<li><strong>高危人群每 6 个月做一次腹部超声 + 甲胎蛋白（AFP）</strong>。高危人群包括：乙肝&#x2F;丙肝携带者、各种原因的肝硬化、肝癌家族史、40 岁以上长期饮酒者、代谢相关脂肪肝合并纤维化者。</li>
-</ol>
-<p>第 5 条值得多说一句：早期肝癌可以根治（手术、消融、移植），晚期肝癌预后很差。<strong>筛查是性价比最高的一环</strong>，成本远低于晚期治疗。</p>
-<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
-<li>在中国，肝癌主要是「<strong>乙肝 + 黄曲霉毒素 + 酒</strong>」三者长期叠加的结果；</li>
-<li>在欧美，更多是「<strong>丙肝 + 酒精 + 脂肪肝</strong>」；</li>
-<li>这些因素的共同终点，都是<strong>慢性炎症与肝硬化</strong>；而脂肪肝这条路正在让「没有肝病病史的人」也进入风险区。</li>
-</ul>
-<hr>
-<blockquote>
-<p>以上为一般性医学知识科普，不构成诊断或治疗建议。如有乙肝&#x2F;丙肝携带、肝硬化、脂肪肝或肝癌家族史，请到肝病科&#x2F;消化科做规范随访。</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>健康</category>
-      </categories>
-      <tags>
-        <tag>肝癌</tag>
-        <tag>乙肝</tag>
-        <tag>黄曲霉毒素</tag>
-        <tag>肝硬化</tag>
-        <tag>科普</tag>
-      </tags>
   </entry>
 </search>
