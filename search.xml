@@ -126,62 +126,6 @@
       </tags>
   </entry>
   <entry>
-    <title>2026 work calendar</title>
-    <url>/2025/12/10/2026-work-calendar/</url>
-    <content><![CDATA[<p>介绍一个非常实用的开源项目：<a href="https://github.com/eppen/2026-work-calendar">2026-work-calendar</a>。</p>
-<p>这个项目的主要功能是将 PDF 格式的 2026 年工作日历转换为通用的 ICS 日历文件，方便导入到 Google Calendar、Outlook 或 Apple Calendar 中。</p>
-<h2 id="项目背景"><a href="#项目背景" class="headerlink" title="项目背景"></a>项目背景</h2><p>每年的工作日历通常以 PDF 或图片形式发布，手动将节假日和调休安排录入到手机或电脑日历中非常繁琐。这个工具通过自动化脚本解决了这个问题。</p>
-<p>pdf格式的日历</p>
-<img src="/2025/12/10/2026-work-calendar/1765374243229.png" class="" width="1765374243229">
-
-<p>2026&#x2F;01</p>
-<img src="/2025/12/10/2026-work-calendar/1765374530671.png" class="" width="1765374530671">
-
-<p>Google calendar</p>
-<img src="/2025/12/10/2026-work-calendar/1765374321988.png" class="" width="1765374321988">
-
-<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
-<li><strong>PDF 解析</strong>：自动解析 PDF 格式的日历表格。</li>
-<li><strong>智能识别</strong>：<ul>
-<li>识别黄色高亮的日期为休息日（节假日）。</li>
-<li>识别周末（周六&#x2F;周日）但没有高亮的日期为工作日（调休上班）。</li>
-</ul>
-</li>
-<li><strong>多格式输出</strong>：<ul>
-<li>生成标准 ICS 日历文件 (<code>calendar_2026.ics</code>)。</li>
-<li>生成 CSV 数据文件 (<code>calendar_2026.csv</code>)，便于二次分析。</li>
-</ul>
-</li>
-</ul>
-<h2 id="如何使用"><a href="#如何使用" class="headerlink" title="如何使用"></a>如何使用</h2><h3 id="1-准备环境"><a href="#1-准备环境" class="headerlink" title="1. 准备环境"></a>1. 准备环境</h3><p>首先克隆项目并安装依赖：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/eppen/2026-work-calendar.git</span><br><span class="line"><span class="built_in">cd</span> 2026-work-calendar</span><br><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
-
-<p>主要依赖库包括 <code>pdfplumber</code>（用于 PDF 解析）和 <code>ics</code>（用于生成日历文件）。</p>
-<h3 id="2-运行脚本"><a href="#2-运行脚本" class="headerlink" title="2. 运行脚本"></a>2. 运行脚本</h3><p>确保目录下包含源文件 <code>附件：2026年工作日历表.pdf</code>，然后运行主脚本：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python generate_calendar.py</span><br></pre></td></tr></table></figure>
-
-<h3 id="3-导入日历"><a href="#3-导入日历" class="headerlink" title="3. 导入日历"></a>3. 导入日历</h3><p>运行成功后，会生成 <code>calendar_2026.ics</code> 文件。你可以：</p>
-<ul>
-<li><strong>Google Calendar</strong>: 设置 -&gt; 导入和导出 -&gt; 选择文件导入。</li>
-<li><strong>Apple Calendar &#x2F; Outlook</strong>: 直接双击 ICS 文件即可添加。</li>
-</ul>
-<h2 id="数据处理规则"><a href="#数据处理规则" class="headerlink" title="数据处理规则"></a>数据处理规则</h2><ul>
-<li><strong>休息日</strong>：PDF 中黄色高亮的日期。</li>
-<li><strong>周末工作日</strong>：周六或周日，但未被标记为黄色的日期。</li>
-<li><strong>正常工作日</strong>：周一至周五且无高亮的日期（不会在日历中特别标记）。</li>
-</ul>
-<p>如果你也需要处理 2026 年的排班日历，不妨试试这个工具！</p>
-]]></content>
-      <categories>
-        <category>产品介绍</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>Calendar</tag>
-        <tag>Automation</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Luban 现在能在 Zed 和 JetBrains 里用了：聊聊 ACP 支持</title>
     <url>/2026/11/28/2026-11-28-luban-acp-support/</url>
     <content><![CDATA[<h2 id="一句话"><a href="#一句话" class="headerlink" title="一句话"></a>一句话</h2><p><a href="https://github.com/eppen/luban">Luban</a> 加了 ACP（Agent Client Protocol）支持。同一个内核，现在除了跑在 VS Code &#x2F; VSCodium 侧边栏和终端 CLI 里，也能被 Zed、JetBrains 这类编辑器当成自己的编码 agent 来驱动 —— 正文、思考、工具卡片、计划都是客户端原生渲染，写文件前会把 diff 交给客户端的权限弹窗确认。</p>
@@ -329,6 +273,62 @@
         <tag>Zed</tag>
         <tag>JetBrains</tag>
         <tag>开源</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2026 work calendar</title>
+    <url>/2025/12/10/2026-work-calendar/</url>
+    <content><![CDATA[<p>介绍一个非常实用的开源项目：<a href="https://github.com/eppen/2026-work-calendar">2026-work-calendar</a>。</p>
+<p>这个项目的主要功能是将 PDF 格式的 2026 年工作日历转换为通用的 ICS 日历文件，方便导入到 Google Calendar、Outlook 或 Apple Calendar 中。</p>
+<h2 id="项目背景"><a href="#项目背景" class="headerlink" title="项目背景"></a>项目背景</h2><p>每年的工作日历通常以 PDF 或图片形式发布，手动将节假日和调休安排录入到手机或电脑日历中非常繁琐。这个工具通过自动化脚本解决了这个问题。</p>
+<p>pdf格式的日历</p>
+<img src="/2025/12/10/2026-work-calendar/1765374243229.png" class="" width="1765374243229">
+
+<p>2026&#x2F;01</p>
+<img src="/2025/12/10/2026-work-calendar/1765374530671.png" class="" width="1765374530671">
+
+<p>Google calendar</p>
+<img src="/2025/12/10/2026-work-calendar/1765374321988.png" class="" width="1765374321988">
+
+<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
+<li><strong>PDF 解析</strong>：自动解析 PDF 格式的日历表格。</li>
+<li><strong>智能识别</strong>：<ul>
+<li>识别黄色高亮的日期为休息日（节假日）。</li>
+<li>识别周末（周六&#x2F;周日）但没有高亮的日期为工作日（调休上班）。</li>
+</ul>
+</li>
+<li><strong>多格式输出</strong>：<ul>
+<li>生成标准 ICS 日历文件 (<code>calendar_2026.ics</code>)。</li>
+<li>生成 CSV 数据文件 (<code>calendar_2026.csv</code>)，便于二次分析。</li>
+</ul>
+</li>
+</ul>
+<h2 id="如何使用"><a href="#如何使用" class="headerlink" title="如何使用"></a>如何使用</h2><h3 id="1-准备环境"><a href="#1-准备环境" class="headerlink" title="1. 准备环境"></a>1. 准备环境</h3><p>首先克隆项目并安装依赖：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/eppen/2026-work-calendar.git</span><br><span class="line"><span class="built_in">cd</span> 2026-work-calendar</span><br><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+
+<p>主要依赖库包括 <code>pdfplumber</code>（用于 PDF 解析）和 <code>ics</code>（用于生成日历文件）。</p>
+<h3 id="2-运行脚本"><a href="#2-运行脚本" class="headerlink" title="2. 运行脚本"></a>2. 运行脚本</h3><p>确保目录下包含源文件 <code>附件：2026年工作日历表.pdf</code>，然后运行主脚本：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python generate_calendar.py</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-导入日历"><a href="#3-导入日历" class="headerlink" title="3. 导入日历"></a>3. 导入日历</h3><p>运行成功后，会生成 <code>calendar_2026.ics</code> 文件。你可以：</p>
+<ul>
+<li><strong>Google Calendar</strong>: 设置 -&gt; 导入和导出 -&gt; 选择文件导入。</li>
+<li><strong>Apple Calendar &#x2F; Outlook</strong>: 直接双击 ICS 文件即可添加。</li>
+</ul>
+<h2 id="数据处理规则"><a href="#数据处理规则" class="headerlink" title="数据处理规则"></a>数据处理规则</h2><ul>
+<li><strong>休息日</strong>：PDF 中黄色高亮的日期。</li>
+<li><strong>周末工作日</strong>：周六或周日，但未被标记为黄色的日期。</li>
+<li><strong>正常工作日</strong>：周一至周五且无高亮的日期（不会在日历中特别标记）。</li>
+</ul>
+<p>如果你也需要处理 2026 年的排班日历，不妨试试这个工具！</p>
+]]></content>
+      <categories>
+        <category>产品介绍</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>Calendar</tag>
+        <tag>Automation</tag>
       </tags>
   </entry>
   <entry>
@@ -700,6 +700,152 @@
       </tags>
   </entry>
   <entry>
+    <title>classicical-chinese-translation-private-policy</title>
+    <url>/2025/06/23/classicical-chinese-translation-private-policy/</url>
+    <content><![CDATA[<img src="/2025/06/23/classicical-chinese-translation-private-policy/cover.svg" class="">
+
+<h1 id="文言文现代翻译助手-隐私权政策"><a href="#文言文现代翻译助手-隐私权政策" class="headerlink" title="文言文现代翻译助手 - 隐私权政策"></a>文言文现代翻译助手 - 隐私权政策</h1><p><strong>生效日期：</strong> 2024年12月19日</p>
+<p><strong>最后更新：</strong> 2024年12月19日</p>
+<h2 id="📋-政策概述"><a href="#📋-政策概述" class="headerlink" title="📋 政策概述"></a>📋 政策概述</h2><p>文言文现代翻译助手（以下简称”本插件”）致力于保护用户的隐私权。本隐私权政策详细说明了我们如何收集、使用、存储和保护您的信息。</p>
+<p><strong>重要声明：本插件不会收集、存储或传输任何个人身份信息。</strong></p>
+<h2 id="🔍-信息收集与使用"><a href="#🔍-信息收集与使用" class="headerlink" title="🔍 信息收集与使用"></a>🔍 信息收集与使用</h2><h3 id="我们收集什么信息"><a href="#我们收集什么信息" class="headerlink" title="我们收集什么信息"></a>我们收集什么信息</h3><h4 id="1-用户主动提供的信息"><a href="#1-用户主动提供的信息" class="headerlink" title="1. 用户主动提供的信息"></a>1. 用户主动提供的信息</h4><p>-<strong>API密钥</strong>：您输入的DeepSeek API密钥</p>
+<p>-<strong>设置偏好</strong>：插件启用&#x2F;禁用状态等功能设置</p>
+<h4 id="2-翻译内容"><a href="#2-翻译内容" class="headerlink" title="2. 翻译内容"></a>2. 翻译内容</h4><p>-<strong>待翻译文本</strong>：您选择翻译或页面中识别的文言文内容</p>
+<p>-<strong>翻译结果</strong>：从DeepSeek API返回的翻译结果</p>
+<h4 id="3-我们不收集的信息"><a href="#3-我们不收集的信息" class="headerlink" title="3. 我们不收集的信息"></a>3. 我们不收集的信息</h4><ul>
+<li>❌ 个人身份信息（姓名、邮箱、电话等）</li>
+<li>❌ 浏览历史记录</li>
+<li>❌ 网站登录信息</li>
+<li>❌ 其他网站的用户数据</li>
+<li>❌ 设备信息或位置信息</li>
+</ul>
+<h3 id="信息使用目的"><a href="#信息使用目的" class="headerlink" title="信息使用目的"></a>信息使用目的</h3><p>我们收集的信息仅用于以下目的：</p>
+<p>1.<strong>提供翻译服务</strong>：将文言文内容发送至DeepSeek API进行翻译</p>
+<p>2.<strong>保存用户设置</strong>：在您的设备上本地保存API密钥和功能偏好</p>
+<p>3.<strong>改善用户体验</strong>：确保插件功能正常运行</p>
+<h2 id="💾-数据存储与安全"><a href="#💾-数据存储与安全" class="headerlink" title="💾 数据存储与安全"></a>💾 数据存储与安全</h2><h3 id="本地存储"><a href="#本地存储" class="headerlink" title="本地存储"></a>本地存储</h3><p>-<strong>API密钥</strong>：使用Chrome扩展存储API在您的设备上本地保存</p>
+<p>-<strong>用户设置</strong>：本地存储，不会上传到任何服务器</p>
+<p>-<strong>存储位置</strong>：仅存储在您的浏览器中，其他人无法访问</p>
+<h3 id="第三方服务"><a href="#第三方服务" class="headerlink" title="第三方服务"></a>第三方服务</h3><p>-<strong>DeepSeek API</strong>：翻译请求会发送到DeepSeek的服务器</p>
+<p>-<strong>数据传输</strong>：仅传输待翻译的文本内容</p>
+<p>-<strong>加密传输</strong>：所有API请求均通过HTTPS加密传输</p>
+<h3 id="数据安全措施"><a href="#数据安全措施" class="headerlink" title="数据安全措施"></a>数据安全措施</h3><p>1.<strong>本地加密存储</strong>：敏感信息在本地加密保存</p>
+<p>2.<strong>HTTPS传输</strong>：所有网络请求使用SSL&#x2F;TLS加密</p>
+<p>3.<strong>最小权限原则</strong>：插件仅申请必要的浏览器权限</p>
+<p>4.<strong>无服务器存储</strong>：我们不运营任何服务器存储用户数据</p>
+<h2 id="🌐-第三方服务说明"><a href="#🌐-第三方服务说明" class="headerlink" title="🌐 第三方服务说明"></a>🌐 第三方服务说明</h2><h3 id="DeepSeek-API服务"><a href="#DeepSeek-API服务" class="headerlink" title="DeepSeek API服务"></a>DeepSeek API服务</h3><p>-<strong>服务提供商</strong>：DeepSeek (<a href="https://platform.deepseek.com/">https://platform.deepseek.com/</a>)</p>
+<p>-<strong>数据传输</strong>：仅传输您选择翻译的文言文内容</p>
+<p>-<strong>用途</strong>：获取现代汉语翻译结果</p>
+<p>-<strong>隐私政策</strong>：请查看DeepSeek的隐私政策了解其数据处理方式</p>
+<h3 id="不与其他第三方共享数据"><a href="#不与其他第三方共享数据" class="headerlink" title="不与其他第三方共享数据"></a>不与其他第三方共享数据</h3><ul>
+<li>除DeepSeek翻译服务外，我们不会与任何其他第三方共享您的数据</li>
+<li>我们不会出售、租赁或以其他方式提供您的信息给第三方</li>
+</ul>
+<h2 id="🔒-权限说明"><a href="#🔒-权限说明" class="headerlink" title="🔒 权限说明"></a>🔒 权限说明</h2><p>本插件申请的浏览器权限及其用途：</p>
+<h3 id="必需权限"><a href="#必需权限" class="headerlink" title="必需权限"></a>必需权限</h3><p>1.<strong>activeTab</strong></p>
+<p>   -<strong>用途</strong>：在当前网页中识别和翻译文言文内容</p>
+<p>   -<strong>范围</strong>：仅限当前活动标签页</p>
+<p>   -<strong>数据访问</strong>：仅读取页面中的文本内容用于翻译</p>
+<p>2.<strong>storage</strong></p>
+<p>   -<strong>用途</strong>：本地保存API密钥和用户设置</p>
+<p>   -<strong>范围</strong>：仅限本插件的存储空间</p>
+<p>   -<strong>数据类型</strong>：API密钥、启用状态等设置信息</p>
+<p>3.<strong>contextMenus</strong></p>
+<p>   -<strong>用途</strong>：提供右键菜单翻译功能</p>
+<p>   -<strong>数据访问</strong>：仅访问用户选中的文本内容</p>
+<p>4.<strong>notifications</strong></p>
+<p>   -<strong>用途</strong>：显示操作状态和错误提示</p>
+<p>   -<strong>数据传输</strong>：无，仅本地显示通知</p>
+<h3 id="主机权限"><a href="#主机权限" class="headerlink" title="主机权限"></a>主机权限</h3><p>1.<strong><a href="https://api.deepseek.com/">https://api.deepseek.com/</a></strong>*</p>
+<p>   -<strong>用途</strong>：访问DeepSeek翻译API服务</p>
+<p>   -<strong>数据传输</strong>：仅传输待翻译的文言文内容</p>
+<p>   -<strong>必要性</strong>：翻译功能的核心依赖</p>
+<h2 id="👤-用户控制权"><a href="#👤-用户控制权" class="headerlink" title="👤 用户控制权"></a>👤 用户控制权</h2><h3 id="您可以控制的内容"><a href="#您可以控制的内容" class="headerlink" title="您可以控制的内容"></a>您可以控制的内容</h3><p>1.<strong>API密钥管理</strong></p>
+<ul>
+<li>随时修改或删除您的API密钥</li>
+<li>停止使用插件将自动停止所有数据传输</li>
+</ul>
+<p>2.<strong>功能控制</strong></p>
+<ul>
+<li>随时启用或禁用翻译功能</li>
+<li>选择性翻译特定内容</li>
+</ul>
+<p>3.<strong>数据删除</strong></p>
+<ul>
+<li>卸载插件将自动删除所有本地存储的数据</li>
+<li>可以手动清除浏览器扩展数据</li>
+</ul>
+<h3 id="选择退出"><a href="#选择退出" class="headerlink" title="选择退出"></a>选择退出</h3><p>-<strong>完全停用</strong>：在扩展程序管理页面禁用或卸载插件</p>
+<p>-<strong>临时停用</strong>：在插件设置中关闭翻译功能</p>
+<p>-<strong>选择性使用</strong>：仅在需要时手动翻译选定内容</p>
+<h2 id="🔄-数据保留政策"><a href="#🔄-数据保留政策" class="headerlink" title="🔄 数据保留政策"></a>🔄 数据保留政策</h2><h3 id="本地数据"><a href="#本地数据" class="headerlink" title="本地数据"></a>本地数据</h3><p>-<strong>保留期限</strong>：直到您主动删除或卸载插件</p>
+<p>-<strong>自动清理</strong>：卸载插件时自动清除所有本地数据</p>
+<p>-<strong>用户控制</strong>：您可以随时清除存储的设置</p>
+<h3 id="传输数据"><a href="#传输数据" class="headerlink" title="传输数据"></a>传输数据</h3><p>-<strong>API请求</strong>：翻译请求发送后不在本地保留</p>
+<p>-<strong>翻译结果</strong>：仅在页面显示，不永久存储</p>
+<p>-<strong>会话数据</strong>：浏览器关闭后自动清除</p>
+<h2 id="👶-儿童隐私保护"><a href="#👶-儿童隐私保护" class="headerlink" title="👶 儿童隐私保护"></a>👶 儿童隐私保护</h2><ul>
+<li>本插件不专门面向13岁以下儿童设计</li>
+<li>我们不会故意收集儿童的个人信息</li>
+<li>如果发现意外收集了儿童信息，我们会立即删除</li>
+</ul>
+<h2 id="🌍-国际数据传输"><a href="#🌍-国际数据传输" class="headerlink" title="🌍 国际数据传输"></a>🌍 国际数据传输</h2><p>-<strong>数据传输</strong>：翻译请求可能涉及跨境数据传输（发送至DeepSeek服务器）</p>
+<p>-<strong>传输内容</strong>：仅限待翻译的文言文内容</p>
+<p>-<strong>保护措施</strong>：所有传输均通过加密通道进行</p>
+<h2 id="📧-联系我们"><a href="#📧-联系我们" class="headerlink" title="📧 联系我们"></a>📧 联系我们</h2><p>如果您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：</p>
+<p>-<strong>GitHub Issues</strong>：<a href="https://github.com/eppen/ClassicalChineseTranslation/issues">https://github.com/eppen/ClassicalChineseTranslation/issues</a></p>
+<p>-<strong>项目主页</strong>：<a href="https://github.com/eppen/ClassicalChineseTranslation">https://github.com/eppen/ClassicalChineseTranslation</a></p>
+<p>-<strong>邮箱联系</strong>：通过GitHub项目页面联系开发者</p>
+<h2 id="🔄-政策更新"><a href="#🔄-政策更新" class="headerlink" title="🔄 政策更新"></a>🔄 政策更新</h2><h3 id="更新通知"><a href="#更新通知" class="headerlink" title="更新通知"></a>更新通知</h3><ul>
+<li>我们可能会不定期更新本隐私政策</li>
+<li>重大变更将通过插件更新或GitHub通知用户</li>
+<li>建议定期查看最新版本的隐私政策</li>
+</ul>
+<h3 id="更新历史"><a href="#更新历史" class="headerlink" title="更新历史"></a>更新历史</h3><p>-<strong>2024年12月19日</strong>：初始版本发布</p>
+<h3 id="变更生效"><a href="#变更生效" class="headerlink" title="变更生效"></a>变更生效</h3><ul>
+<li>政策更新后继续使用插件即表示您接受新的隐私政策</li>
+<li>如不同意更新内容，请停止使用本插件</li>
+</ul>
+<h2 id="📜-法律依据"><a href="#📜-法律依据" class="headerlink" title="📜 法律依据"></a>📜 法律依据</h2><p>本隐私政策的制定基于：</p>
+<ul>
+<li>《中华人民共和国个人信息保护法》</li>
+<li>《欧盟通用数据保护条例》(GDPR)</li>
+<li>Chrome网上应用店隐私政策要求</li>
+<li>其他适用的隐私保护法律法规</li>
+</ul>
+<h2 id="✅-用户权利"><a href="#✅-用户权利" class="headerlink" title="✅ 用户权利"></a>✅ 用户权利</h2><p>根据适用的隐私法律，您享有以下权利：</p>
+<p>1.<strong>知情权</strong>：了解我们如何处理您的信息</p>
+<p>2.<strong>访问权</strong>：查看我们存储的关于您的信息</p>
+<p>3.<strong>更正权</strong>：修正不准确的个人信息</p>
+<p>4.<strong>删除权</strong>：要求删除您的个人信息</p>
+<p>5.<strong>限制处理权</strong>：限制我们处理您信息的方式</p>
+<p>6.<strong>数据可携权</strong>：获取您的数据副本</p>
+<p>7.<strong>反对权</strong>：反对某些类型的数据处理</p>
+<p><strong>行使权利</strong>：由于本插件不收集个人身份信息，大部分权利可通过卸载插件或清除浏览器数据来实现。</p>
+<h2 id="🛡️-安全事件响应"><a href="#🛡️-安全事件响应" class="headerlink" title="🛡️ 安全事件响应"></a>🛡️ 安全事件响应</h2><h3 id="安全措施"><a href="#安全措施" class="headerlink" title="安全措施"></a>安全措施</h3><ul>
+<li>我们采用行业标准的安全措施保护数据</li>
+<li>定期更新插件以修复安全漏洞</li>
+<li>监控潜在的安全威胁</li>
+</ul>
+<h3 id="事件响应"><a href="#事件响应" class="headerlink" title="事件响应"></a>事件响应</h3><ul>
+<li>如发现安全漏洞，我们将立即采取补救措施</li>
+<li>及时发布安全更新</li>
+<li>必要时通知受影响的用户</li>
+</ul>
+<h2 id="📊-数据最小化原则"><a href="#📊-数据最小化原则" class="headerlink" title="📊 数据最小化原则"></a>📊 数据最小化原则</h2><p>我们严格遵循数据最小化原则：</p>
+<p>-<strong>目的限制</strong>：仅收集实现功能所必需的数据</p>
+<p>-<strong>数量最小</strong>：收集的数据量保持在最低限度</p>
+<p>-<strong>时间最短</strong>：不会无限期保留数据</p>
+<p>-<strong>范围最窄</strong>：仅在必要范围内使用数据</p>
+<hr>
+<p><strong>本隐私政策是我们对用户隐私保护承诺的体现。我们将持续改进隐私保护措施，确保用户信息安全。</strong></p>
+<p><em>如有任何疑问，欢迎随时联系我们。感谢您对文言文现代翻译助手的信任与支持！</em></p>
+]]></content>
+      <categories>
+        <category>产品介绍</category>
+      </categories>
+  </entry>
+  <entry>
     <title>classical chinese translation</title>
     <url>/2025/06/23/classical-chinese-translation/</url>
     <content><![CDATA[<img src="/2025/06/23/classical-chinese-translation/cover.svg" class="">
@@ -850,152 +996,6 @@
 <p>-<strong>直接联系</strong>：通过邮件联系开发团队</p>
 <hr>
 <p><em>本文档将持续更新，反映插件的最新功能和改进。感谢您使用文言文现代翻译助手！</em></p>
-]]></content>
-      <categories>
-        <category>产品介绍</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>classicical-chinese-translation-private-policy</title>
-    <url>/2025/06/23/classicical-chinese-translation-private-policy/</url>
-    <content><![CDATA[<img src="/2025/06/23/classicical-chinese-translation-private-policy/cover.svg" class="">
-
-<h1 id="文言文现代翻译助手-隐私权政策"><a href="#文言文现代翻译助手-隐私权政策" class="headerlink" title="文言文现代翻译助手 - 隐私权政策"></a>文言文现代翻译助手 - 隐私权政策</h1><p><strong>生效日期：</strong> 2024年12月19日</p>
-<p><strong>最后更新：</strong> 2024年12月19日</p>
-<h2 id="📋-政策概述"><a href="#📋-政策概述" class="headerlink" title="📋 政策概述"></a>📋 政策概述</h2><p>文言文现代翻译助手（以下简称”本插件”）致力于保护用户的隐私权。本隐私权政策详细说明了我们如何收集、使用、存储和保护您的信息。</p>
-<p><strong>重要声明：本插件不会收集、存储或传输任何个人身份信息。</strong></p>
-<h2 id="🔍-信息收集与使用"><a href="#🔍-信息收集与使用" class="headerlink" title="🔍 信息收集与使用"></a>🔍 信息收集与使用</h2><h3 id="我们收集什么信息"><a href="#我们收集什么信息" class="headerlink" title="我们收集什么信息"></a>我们收集什么信息</h3><h4 id="1-用户主动提供的信息"><a href="#1-用户主动提供的信息" class="headerlink" title="1. 用户主动提供的信息"></a>1. 用户主动提供的信息</h4><p>-<strong>API密钥</strong>：您输入的DeepSeek API密钥</p>
-<p>-<strong>设置偏好</strong>：插件启用&#x2F;禁用状态等功能设置</p>
-<h4 id="2-翻译内容"><a href="#2-翻译内容" class="headerlink" title="2. 翻译内容"></a>2. 翻译内容</h4><p>-<strong>待翻译文本</strong>：您选择翻译或页面中识别的文言文内容</p>
-<p>-<strong>翻译结果</strong>：从DeepSeek API返回的翻译结果</p>
-<h4 id="3-我们不收集的信息"><a href="#3-我们不收集的信息" class="headerlink" title="3. 我们不收集的信息"></a>3. 我们不收集的信息</h4><ul>
-<li>❌ 个人身份信息（姓名、邮箱、电话等）</li>
-<li>❌ 浏览历史记录</li>
-<li>❌ 网站登录信息</li>
-<li>❌ 其他网站的用户数据</li>
-<li>❌ 设备信息或位置信息</li>
-</ul>
-<h3 id="信息使用目的"><a href="#信息使用目的" class="headerlink" title="信息使用目的"></a>信息使用目的</h3><p>我们收集的信息仅用于以下目的：</p>
-<p>1.<strong>提供翻译服务</strong>：将文言文内容发送至DeepSeek API进行翻译</p>
-<p>2.<strong>保存用户设置</strong>：在您的设备上本地保存API密钥和功能偏好</p>
-<p>3.<strong>改善用户体验</strong>：确保插件功能正常运行</p>
-<h2 id="💾-数据存储与安全"><a href="#💾-数据存储与安全" class="headerlink" title="💾 数据存储与安全"></a>💾 数据存储与安全</h2><h3 id="本地存储"><a href="#本地存储" class="headerlink" title="本地存储"></a>本地存储</h3><p>-<strong>API密钥</strong>：使用Chrome扩展存储API在您的设备上本地保存</p>
-<p>-<strong>用户设置</strong>：本地存储，不会上传到任何服务器</p>
-<p>-<strong>存储位置</strong>：仅存储在您的浏览器中，其他人无法访问</p>
-<h3 id="第三方服务"><a href="#第三方服务" class="headerlink" title="第三方服务"></a>第三方服务</h3><p>-<strong>DeepSeek API</strong>：翻译请求会发送到DeepSeek的服务器</p>
-<p>-<strong>数据传输</strong>：仅传输待翻译的文本内容</p>
-<p>-<strong>加密传输</strong>：所有API请求均通过HTTPS加密传输</p>
-<h3 id="数据安全措施"><a href="#数据安全措施" class="headerlink" title="数据安全措施"></a>数据安全措施</h3><p>1.<strong>本地加密存储</strong>：敏感信息在本地加密保存</p>
-<p>2.<strong>HTTPS传输</strong>：所有网络请求使用SSL&#x2F;TLS加密</p>
-<p>3.<strong>最小权限原则</strong>：插件仅申请必要的浏览器权限</p>
-<p>4.<strong>无服务器存储</strong>：我们不运营任何服务器存储用户数据</p>
-<h2 id="🌐-第三方服务说明"><a href="#🌐-第三方服务说明" class="headerlink" title="🌐 第三方服务说明"></a>🌐 第三方服务说明</h2><h3 id="DeepSeek-API服务"><a href="#DeepSeek-API服务" class="headerlink" title="DeepSeek API服务"></a>DeepSeek API服务</h3><p>-<strong>服务提供商</strong>：DeepSeek (<a href="https://platform.deepseek.com/">https://platform.deepseek.com/</a>)</p>
-<p>-<strong>数据传输</strong>：仅传输您选择翻译的文言文内容</p>
-<p>-<strong>用途</strong>：获取现代汉语翻译结果</p>
-<p>-<strong>隐私政策</strong>：请查看DeepSeek的隐私政策了解其数据处理方式</p>
-<h3 id="不与其他第三方共享数据"><a href="#不与其他第三方共享数据" class="headerlink" title="不与其他第三方共享数据"></a>不与其他第三方共享数据</h3><ul>
-<li>除DeepSeek翻译服务外，我们不会与任何其他第三方共享您的数据</li>
-<li>我们不会出售、租赁或以其他方式提供您的信息给第三方</li>
-</ul>
-<h2 id="🔒-权限说明"><a href="#🔒-权限说明" class="headerlink" title="🔒 权限说明"></a>🔒 权限说明</h2><p>本插件申请的浏览器权限及其用途：</p>
-<h3 id="必需权限"><a href="#必需权限" class="headerlink" title="必需权限"></a>必需权限</h3><p>1.<strong>activeTab</strong></p>
-<p>   -<strong>用途</strong>：在当前网页中识别和翻译文言文内容</p>
-<p>   -<strong>范围</strong>：仅限当前活动标签页</p>
-<p>   -<strong>数据访问</strong>：仅读取页面中的文本内容用于翻译</p>
-<p>2.<strong>storage</strong></p>
-<p>   -<strong>用途</strong>：本地保存API密钥和用户设置</p>
-<p>   -<strong>范围</strong>：仅限本插件的存储空间</p>
-<p>   -<strong>数据类型</strong>：API密钥、启用状态等设置信息</p>
-<p>3.<strong>contextMenus</strong></p>
-<p>   -<strong>用途</strong>：提供右键菜单翻译功能</p>
-<p>   -<strong>数据访问</strong>：仅访问用户选中的文本内容</p>
-<p>4.<strong>notifications</strong></p>
-<p>   -<strong>用途</strong>：显示操作状态和错误提示</p>
-<p>   -<strong>数据传输</strong>：无，仅本地显示通知</p>
-<h3 id="主机权限"><a href="#主机权限" class="headerlink" title="主机权限"></a>主机权限</h3><p>1.<strong><a href="https://api.deepseek.com/">https://api.deepseek.com/</a></strong>*</p>
-<p>   -<strong>用途</strong>：访问DeepSeek翻译API服务</p>
-<p>   -<strong>数据传输</strong>：仅传输待翻译的文言文内容</p>
-<p>   -<strong>必要性</strong>：翻译功能的核心依赖</p>
-<h2 id="👤-用户控制权"><a href="#👤-用户控制权" class="headerlink" title="👤 用户控制权"></a>👤 用户控制权</h2><h3 id="您可以控制的内容"><a href="#您可以控制的内容" class="headerlink" title="您可以控制的内容"></a>您可以控制的内容</h3><p>1.<strong>API密钥管理</strong></p>
-<ul>
-<li>随时修改或删除您的API密钥</li>
-<li>停止使用插件将自动停止所有数据传输</li>
-</ul>
-<p>2.<strong>功能控制</strong></p>
-<ul>
-<li>随时启用或禁用翻译功能</li>
-<li>选择性翻译特定内容</li>
-</ul>
-<p>3.<strong>数据删除</strong></p>
-<ul>
-<li>卸载插件将自动删除所有本地存储的数据</li>
-<li>可以手动清除浏览器扩展数据</li>
-</ul>
-<h3 id="选择退出"><a href="#选择退出" class="headerlink" title="选择退出"></a>选择退出</h3><p>-<strong>完全停用</strong>：在扩展程序管理页面禁用或卸载插件</p>
-<p>-<strong>临时停用</strong>：在插件设置中关闭翻译功能</p>
-<p>-<strong>选择性使用</strong>：仅在需要时手动翻译选定内容</p>
-<h2 id="🔄-数据保留政策"><a href="#🔄-数据保留政策" class="headerlink" title="🔄 数据保留政策"></a>🔄 数据保留政策</h2><h3 id="本地数据"><a href="#本地数据" class="headerlink" title="本地数据"></a>本地数据</h3><p>-<strong>保留期限</strong>：直到您主动删除或卸载插件</p>
-<p>-<strong>自动清理</strong>：卸载插件时自动清除所有本地数据</p>
-<p>-<strong>用户控制</strong>：您可以随时清除存储的设置</p>
-<h3 id="传输数据"><a href="#传输数据" class="headerlink" title="传输数据"></a>传输数据</h3><p>-<strong>API请求</strong>：翻译请求发送后不在本地保留</p>
-<p>-<strong>翻译结果</strong>：仅在页面显示，不永久存储</p>
-<p>-<strong>会话数据</strong>：浏览器关闭后自动清除</p>
-<h2 id="👶-儿童隐私保护"><a href="#👶-儿童隐私保护" class="headerlink" title="👶 儿童隐私保护"></a>👶 儿童隐私保护</h2><ul>
-<li>本插件不专门面向13岁以下儿童设计</li>
-<li>我们不会故意收集儿童的个人信息</li>
-<li>如果发现意外收集了儿童信息，我们会立即删除</li>
-</ul>
-<h2 id="🌍-国际数据传输"><a href="#🌍-国际数据传输" class="headerlink" title="🌍 国际数据传输"></a>🌍 国际数据传输</h2><p>-<strong>数据传输</strong>：翻译请求可能涉及跨境数据传输（发送至DeepSeek服务器）</p>
-<p>-<strong>传输内容</strong>：仅限待翻译的文言文内容</p>
-<p>-<strong>保护措施</strong>：所有传输均通过加密通道进行</p>
-<h2 id="📧-联系我们"><a href="#📧-联系我们" class="headerlink" title="📧 联系我们"></a>📧 联系我们</h2><p>如果您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：</p>
-<p>-<strong>GitHub Issues</strong>：<a href="https://github.com/eppen/ClassicalChineseTranslation/issues">https://github.com/eppen/ClassicalChineseTranslation/issues</a></p>
-<p>-<strong>项目主页</strong>：<a href="https://github.com/eppen/ClassicalChineseTranslation">https://github.com/eppen/ClassicalChineseTranslation</a></p>
-<p>-<strong>邮箱联系</strong>：通过GitHub项目页面联系开发者</p>
-<h2 id="🔄-政策更新"><a href="#🔄-政策更新" class="headerlink" title="🔄 政策更新"></a>🔄 政策更新</h2><h3 id="更新通知"><a href="#更新通知" class="headerlink" title="更新通知"></a>更新通知</h3><ul>
-<li>我们可能会不定期更新本隐私政策</li>
-<li>重大变更将通过插件更新或GitHub通知用户</li>
-<li>建议定期查看最新版本的隐私政策</li>
-</ul>
-<h3 id="更新历史"><a href="#更新历史" class="headerlink" title="更新历史"></a>更新历史</h3><p>-<strong>2024年12月19日</strong>：初始版本发布</p>
-<h3 id="变更生效"><a href="#变更生效" class="headerlink" title="变更生效"></a>变更生效</h3><ul>
-<li>政策更新后继续使用插件即表示您接受新的隐私政策</li>
-<li>如不同意更新内容，请停止使用本插件</li>
-</ul>
-<h2 id="📜-法律依据"><a href="#📜-法律依据" class="headerlink" title="📜 法律依据"></a>📜 法律依据</h2><p>本隐私政策的制定基于：</p>
-<ul>
-<li>《中华人民共和国个人信息保护法》</li>
-<li>《欧盟通用数据保护条例》(GDPR)</li>
-<li>Chrome网上应用店隐私政策要求</li>
-<li>其他适用的隐私保护法律法规</li>
-</ul>
-<h2 id="✅-用户权利"><a href="#✅-用户权利" class="headerlink" title="✅ 用户权利"></a>✅ 用户权利</h2><p>根据适用的隐私法律，您享有以下权利：</p>
-<p>1.<strong>知情权</strong>：了解我们如何处理您的信息</p>
-<p>2.<strong>访问权</strong>：查看我们存储的关于您的信息</p>
-<p>3.<strong>更正权</strong>：修正不准确的个人信息</p>
-<p>4.<strong>删除权</strong>：要求删除您的个人信息</p>
-<p>5.<strong>限制处理权</strong>：限制我们处理您信息的方式</p>
-<p>6.<strong>数据可携权</strong>：获取您的数据副本</p>
-<p>7.<strong>反对权</strong>：反对某些类型的数据处理</p>
-<p><strong>行使权利</strong>：由于本插件不收集个人身份信息，大部分权利可通过卸载插件或清除浏览器数据来实现。</p>
-<h2 id="🛡️-安全事件响应"><a href="#🛡️-安全事件响应" class="headerlink" title="🛡️ 安全事件响应"></a>🛡️ 安全事件响应</h2><h3 id="安全措施"><a href="#安全措施" class="headerlink" title="安全措施"></a>安全措施</h3><ul>
-<li>我们采用行业标准的安全措施保护数据</li>
-<li>定期更新插件以修复安全漏洞</li>
-<li>监控潜在的安全威胁</li>
-</ul>
-<h3 id="事件响应"><a href="#事件响应" class="headerlink" title="事件响应"></a>事件响应</h3><ul>
-<li>如发现安全漏洞，我们将立即采取补救措施</li>
-<li>及时发布安全更新</li>
-<li>必要时通知受影响的用户</li>
-</ul>
-<h2 id="📊-数据最小化原则"><a href="#📊-数据最小化原则" class="headerlink" title="📊 数据最小化原则"></a>📊 数据最小化原则</h2><p>我们严格遵循数据最小化原则：</p>
-<p>-<strong>目的限制</strong>：仅收集实现功能所必需的数据</p>
-<p>-<strong>数量最小</strong>：收集的数据量保持在最低限度</p>
-<p>-<strong>时间最短</strong>：不会无限期保留数据</p>
-<p>-<strong>范围最窄</strong>：仅在必要范围内使用数据</p>
-<hr>
-<p><strong>本隐私政策是我们对用户隐私保护承诺的体现。我们将持续改进隐私保护措施，确保用户信息安全。</strong></p>
-<p><em>如有任何疑问，欢迎随时联系我们。感谢您对文言文现代翻译助手的信任与支持！</em></p>
 ]]></content>
       <categories>
         <category>产品介绍</category>
@@ -2520,31 +2520,6 @@
       </tags>
   </entry>
   <entry>
-    <title>Hello World</title>
-    <url>/2026/10/30/hello-world/</url>
-    <content><![CDATA[<img src="/2026/10/30/hello-world/cover.svg" class="">
-
-<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><span id="more"></span>
-
-<h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-  </entry>
-  <entry>
     <title>health</title>
     <url>/2025/06/12/health/</url>
     <content><![CDATA[<img src="/2025/06/12/health/cover.svg" class="">
@@ -2635,6 +2610,31 @@
 <h2 id="查询数据库编码"><a href="#查询数据库编码" class="headerlink" title="查询数据库编码"></a>查询数据库编码</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">SELECT pg_encoding_to_char(encoding) FROM pg_database WHERE datname = &#x27;your_database_name&#x27;;</span><br></pre></td></tr></table></figure>
 
 <h2 id="对模式xx权限不够"><a href="#对模式xx权限不够" class="headerlink" title="对模式xx权限不够"></a>对模式xx权限不够</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Caused by: org.postgresql.util.PSQLException: ERROR: 对模式 cems 权限不够</span><br></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/2026/10/30/hello-world/</url>
+    <content><![CDATA[<img src="/2026/10/30/hello-world/cover.svg" class="">
+
+<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
+<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><span id="more"></span>
+
+<h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p>
+<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p>
+<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p>
+<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
 ]]></content>
       <categories>
         <category>技术</category>
@@ -3602,74 +3602,6 @@
       </tags>
   </entry>
   <entry>
-    <title>我把 AI 编码助手塞进了 VSCodium 侧边栏，还让它自己跑测试</title>
-    <url>/2026/11/14/luban-vscodium-sidebar-agent/</url>
-    <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent/cover.jpg" class="">
-
-<p>Luban 是 VS Code &#x2F; VSCodium 的一个扩展，把编码 agent 放在侧边栏里：它读写工作区里的文件、跑命令，会用 <code>browser</code> 看页面、<code>computer</code> 动桌面自己验证，最后汇总给你。</p>
-<p>这篇是《<a href="/2026/11/05/luban-vscodium-coding-agent/">认识 Luban：嵌在 VSCodium 侧边栏里的编码 Agent</a>》的更新版——那篇写了它是什么、我在 MES 项目里怎么用它；这段时间补上来的三档模式、<code>browser</code> &#x2F; <code>computer</code> 两个工具、插件系统，值得单独讲一遍。命令行那副面孔另有一篇《<a href="/2026/11/07/luban-cli-headless-agent/">认识 Luban CLI：把编码 Agent 搬进终端</a>》。</p>
-<span id="more"></span>
-
-<h2 id="一、支持本地模型"><a href="#一、支持本地模型" class="headerlink" title="一、支持本地模型"></a>一、支持本地模型</h2><p>大多数 AI 编码工具走第三方 API key，请求要在厂商服务器中转。这对本地模型有两个不同的问题：一是网络路径不通，<code>localhost</code> 上的 Ollama &#x2F; llama.cpp &#x2F; vLLM 根本打不通，只能靠隧道把服务暴露成公网——代码照样出网；二是 token 预算不够，小窗口模型（4k &#x2F; 8k）即使连上了也跑不动 agent，固定开销先把窗口吃完了——系统提示加工具定义动辄 3k+ token，第一轮就没地方放代码。</p>
-<p>Luban 在这两件事上都按本地模型来设计。</p>
-<p><strong>连得上。</strong> 请求由扩展进程直接发出，不经过任何中间服务，也不带遥测。配置里写 <code>http://127.0.0.1:11434/v1</code> 就行，回环地址连 key 都不用填。要换模型就换一段 JSON，任何 OpenAI 兼容端点都能接：云端的 DeepSeek，本地的 Ollama、llama.cpp、vLLM。API key 存在编辑器的 SecretStorage 里，不落盘。</p>
-<p><strong>跑得动。</strong> 为省固定开销做了几件具体的事：</p>
-<ul>
-<li>工具层按窗口分档，窗口小于 16k 时进入「小窗口档」，工具从 20 个收到 17 个，固定开销从 3.8k 降到约 2.2k token；</li>
-<li>消息排布对齐前缀缓存，第二轮起通常能拿到 95%+ 的缓存命中；</li>
-<li>每轮回答下面直接显示输入 &#x2F; 输出 &#x2F; 缓存命中 &#x2F; 上下文占用 &#x2F; 请求数；</li>
-<li>工具循环的主约束是上下文窗口和墙钟，加了死循环检测，轮数上限只当安全阀（默认 200，可配）；四十多项配置都能改，另有一份本地账本和用量看板。</li>
-</ul>
-<h2 id="二、三种模式：Plan-Agent-Chat"><a href="#二、三种模式：Plan-Agent-Chat" class="headerlink" title="二、三种模式：Plan &#x2F; Agent &#x2F; Chat"></a>二、三种模式：Plan &#x2F; Agent &#x2F; Chat</h2><p>面板底部的下拉框切三个模式，快捷键 <code>Shift+Tab</code> 在三个模式间循环切换。</p>
-<ul>
-<li><strong>Plan（制定计划）</strong>：写文件的工具<strong>根本没有注册</strong>——不是靠提示词劝它别写，是它调不到；<code>run_command</code> 还要再过一道逐段只读校验。调研结果落成一份 Markdown 计划（目标 &#x2F; 现状 &#x2F; 步骤 &#x2F; 验证方式 &#x2F; 风险）并自动打开，你改完点「执行这个计划」，它就按你改后的版本走。</li>
-<li><strong>Agent（修改文件）</strong>：全套工具。读写文件、跑命令自己验证、长测用 start &#x2F; poll 不堵住循环、多步任务用 <code>todo_write</code> 跟踪、遇到真正需要人拍板的分叉就用 <code>ask_question</code> 给你几个可点选项。</li>
-<li><strong>Chat（只是聊天）</strong>：一个工具都不给，纯问答，不发出一条工具调用。「这段代码什么意思」「这个报错什么原因」用它，消息里带 <code>@web</code> 会先搜再答。</li>
-</ul>
-<h2 id="三、审阅在编辑器里"><a href="#三、审阅在编辑器里" class="headerlink" title="三、审阅在编辑器里"></a>三、审阅在编辑器里</h2><p>写完一个文件，Luban 直接在编辑器里开原生 diff，标题栏是「全部保留 &#x2F; 全部撤销」，两侧有逐块 CodeLens 让你对每个 hunk 单独决定，聊天区只留一行摘要。修改走「读原文 → 精确局部替换」。</p>
-<h2 id="四、一个内核，多访问入口"><a href="#四、一个内核，多访问入口" class="headerlink" title="四、一个内核，多访问入口"></a>四、一个内核，多访问入口</h2><p>同一套工具循环还能被别处驱动：</p>
-<ul>
-<li><strong>CLI</strong>：<code>npm i -g @luban-code/luban-code</code>，<code>luban --plan &quot;调研 src/ 目录结构&quot;</code>，<code>luban --agent --apply &quot;新建 utils.js 并写测试&quot;</code>，落盘前逐次给 unified diff 确认；</li>
-<li><strong>ACP</strong>：Zed &#x2F; JetBrains 里把 Luban 当自己的 agent 用，正文、思考、工具卡片都是原生渲染；</li>
-<li><strong>MCP &#x2F; 插件 &#x2F; 技能</strong>：本地 stdio MCP server 的工具并进同一个工具循环（<code>mcp__&lt;server&gt;__&lt;tool&gt;</code>），本地插件用 <code>pl__</code> 前缀进同一个循环，<code>~/.claude/skills</code>、<code>~/.cursor/skills</code> 里的 SKILL.md 也能被读。</li>
-</ul>
-<p>顺带还有几个小功能：自己写的 Markdown 预览（代码高亮、本地图片按相对路径显示、跟着编辑器滚动），以及状态栏一行 <code>(o.o) run_command npm test</code> —— 小木匠「班班」的脸加当前状态，挂机久了它自己变成 <code>-_-</code>。</p>
-<h2 id="五、两只手：browser-use，computer-use"><a href="#五、两只手：browser-use，computer-use" class="headerlink" title="五、两只手：browser use，computer use"></a>五、两只手：browser use，computer use</h2><p>两个工具默认都关着，所以很多人装完没发现有这两个工具。</p>
-<ul>
-<li><strong><code>browser</code>（看页面）</strong>：用本机 Chrome &#x2F; Edge 起无头实例，<code>open</code> → <code>snapshot</code>（取可访问性树大纲，比裸 HTML 省一大截 token）→ <code>screenshot</code> &#x2F; <code>console</code> &#x2F; <code>network</code>。Agent 模式下还能 <code>click</code> &#x2F; <code>type</code> &#x2F; <code>scroll</code> 真去点。没引 Playwright，CDP 是手写的极简 WebSocket，零新增依赖；临时 profile，不带你的登录态；也没有「执行任意 JS」的入口，三个交互动作走固定通道。可以开个预览面板，每秒看一张 agent 正在操作的页面截图——同一个实例，不是另开一个。</li>
-<li><strong><code>computer</code>（动桌面）</strong>：截屏、读屏上文字、列窗口，以及点击 &#x2F; 双击 &#x2F; 拖动 &#x2F; 滚动 &#x2F; 输入 &#x2F; 组合键。macOS 走 <code>screencapture</code> + <code>CGEvent</code> + Vision，Windows 走内嵌的 C# helper，一样没有第三方依赖；Linux 也有一套，靠系统的 <code>xdotool</code> 与 <code>ffmpeg</code>，OCR 用 <code>tesseract-ocr</code>，Wayland 会话下只能操作 XWayland 应用。坐标是「屏幕逻辑点」，图被压过会回报倍率，也可以传 <code>imageCoords</code> 让工具换算。第一次动鼠标键盘前问你一次。</li>
-</ul>
-<p>两条边界写在代码里，不在提示词里：<code>computer</code> 在 Plan 模式下整支不给，<code>browser</code> 的只读动作能用、交互动作不给——点击和输入会改外部状态，不能因为其中几个动作只读就整支放行。成本上也得克制：一张全屏桌面截图约 3000 token，能用 <code>run_command</code> 和 <code>browser</code> 解决的就别动桌面。</p>
-<p>读写文件、跑命令、看页面、动桌面，这些都是扩展自己在做。再往外扩一层，才是插件。</p>
-<h2 id="六、插件"><a href="#六、插件" class="headerlink" title="六、插件"></a>六、插件</h2><p>现在支持三类：</p>
-<ul>
-<li><strong>工具插件</strong>：示例插件 <code>demo</code> 的功能：<code>now</code> 报本机时间和时区，<code>disk_free</code> 报磁盘剩余空间。</li>
-<li><strong>主题插件</strong>：装完在面板里选配色。现成有 <code>theme-midnight</code>、<code>theme-sakura</code>。</li>
-<li><strong>技能</strong>：一份 <code>SKILL.md</code> 说明书，模型读了照着做。</li>
-</ul>
-<p><strong>插件仓库：<a href="https://github.com/eppen/luban-plugins">eppen&#x2F;luban-plugins</a>。</strong> 可以参考已有插件、主题制作自己的插件、主题。</p>
-<p>安装位置：全局 <code>~/.luban/plugins/</code> 或 <code>&lt;工作区&gt;/.luban/plugins/</code>（同名时项目级覆盖全局），也可以 <code>luban plugin add &lt;名字&gt;</code> 从索引里装。</p>
-<p>提醒：工具插件跑的是代码，所以默认关着（<code>luban.plugins.enabled</code>），首次加载和目录内容变化各问一次；主题插件不执行任何东西，不受这个开关影响。</p>
-<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><ul>
-<li>VS Code 市场 &#x2F; Open VSX 扩展面板搜 <code>Luban</code></li>
-<li>VSIX 从 GitHub Releases 下载，扩展面板 <code>⋯</code> → Install from VSIX</li>
-</ul>
-<p>前置条件：VS Code &#x2F; VSCodium 1.104+，并在 <code>~/.luban/providers.json</code> 里配好一个 provider。</p>
-<p>想试的话建议第一个任务，提示词：<br><code>新建 utils.js，导出 debounce(fn, ms) 和 throttle(fn, ms)，然后用 node 测一下两者行为</code>。</p>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>AI</tag>
-        <tag>编码助手</tag>
-        <tag>Agent</tag>
-        <tag>Luban</tag>
-        <tag>VSCodium</tag>
-        <tag>本地模型</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>《侣行》第三季到底走的哪条线？我把张昕宇、梁红那段路画成了一张图</title>
     <url>/2026/11/19/lvxing-season3-route-map/</url>
     <content><![CDATA[<h2 id="先回答问题：是罗布泊"><a href="#先回答问题：是罗布泊" class="headerlink" title="先回答问题：是罗布泊"></a>先回答问题：是罗布泊</h2><p>被问到「他们横穿的是罗布泊吗」，答案很简单：<strong>是</strong>。动手查了一下这两人的资料，才发现值得单独记一笔——第三季那段路，前半段是自然风险，后半段是人身风险，两种危险性质完全不同。</p>
@@ -3765,6 +3697,159 @@
         <tag>罗布泊</tag>
         <tag>中东</tag>
         <tag>地图</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>我把 AI 编码助手塞进了 VSCodium 侧边栏，还让它自己跑测试</title>
+    <url>/2026/11/14/luban-vscodium-sidebar-agent/</url>
+    <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent/cover.jpg" class="">
+
+<p>Luban 是 VS Code &#x2F; VSCodium 的一个扩展，把编码 agent 放在侧边栏里：它读写工作区里的文件、跑命令，会用 <code>browser</code> 看页面、<code>computer</code> 动桌面自己验证，最后汇总给你。</p>
+<p>这篇是《<a href="/2026/11/05/luban-vscodium-coding-agent/">认识 Luban：嵌在 VSCodium 侧边栏里的编码 Agent</a>》的更新版——那篇写了它是什么、我在 MES 项目里怎么用它；这段时间补上来的三档模式、<code>browser</code> &#x2F; <code>computer</code> 两个工具、插件系统，值得单独讲一遍。命令行那副面孔另有一篇《<a href="/2026/11/07/luban-cli-headless-agent/">认识 Luban CLI：把编码 Agent 搬进终端</a>》。</p>
+<span id="more"></span>
+
+<h2 id="一、支持本地模型"><a href="#一、支持本地模型" class="headerlink" title="一、支持本地模型"></a>一、支持本地模型</h2><p>大多数 AI 编码工具走第三方 API key，请求要在厂商服务器中转。这对本地模型有两个不同的问题：一是网络路径不通，<code>localhost</code> 上的 Ollama &#x2F; llama.cpp &#x2F; vLLM 根本打不通，只能靠隧道把服务暴露成公网——代码照样出网；二是 token 预算不够，小窗口模型（4k &#x2F; 8k）即使连上了也跑不动 agent，固定开销先把窗口吃完了——系统提示加工具定义动辄 3k+ token，第一轮就没地方放代码。</p>
+<p>Luban 在这两件事上都按本地模型来设计。</p>
+<p><strong>连得上。</strong> 请求由扩展进程直接发出，不经过任何中间服务，也不带遥测。配置里写 <code>http://127.0.0.1:11434/v1</code> 就行，回环地址连 key 都不用填。要换模型就换一段 JSON，任何 OpenAI 兼容端点都能接：云端的 DeepSeek，本地的 Ollama、llama.cpp、vLLM。API key 存在编辑器的 SecretStorage 里，不落盘。</p>
+<p><strong>跑得动。</strong> 为省固定开销做了几件具体的事：</p>
+<ul>
+<li>工具层按窗口分档，窗口小于 16k 时进入「小窗口档」，工具从 20 个收到 17 个，固定开销从 3.8k 降到约 2.2k token；</li>
+<li>消息排布对齐前缀缓存，第二轮起通常能拿到 95%+ 的缓存命中；</li>
+<li>每轮回答下面直接显示输入 &#x2F; 输出 &#x2F; 缓存命中 &#x2F; 上下文占用 &#x2F; 请求数；</li>
+<li>工具循环的主约束是上下文窗口和墙钟，加了死循环检测，轮数上限只当安全阀（默认 200，可配）；四十多项配置都能改，另有一份本地账本和用量看板。</li>
+</ul>
+<h2 id="二、三种模式：Plan-Agent-Chat"><a href="#二、三种模式：Plan-Agent-Chat" class="headerlink" title="二、三种模式：Plan &#x2F; Agent &#x2F; Chat"></a>二、三种模式：Plan &#x2F; Agent &#x2F; Chat</h2><p>面板底部的下拉框切三个模式，快捷键 <code>Shift+Tab</code> 在三个模式间循环切换。</p>
+<ul>
+<li><strong>Plan（制定计划）</strong>：写文件的工具<strong>根本没有注册</strong>——不是靠提示词劝它别写，是它调不到；<code>run_command</code> 还要再过一道逐段只读校验。调研结果落成一份 Markdown 计划（目标 &#x2F; 现状 &#x2F; 步骤 &#x2F; 验证方式 &#x2F; 风险）并自动打开，你改完点「执行这个计划」，它就按你改后的版本走。</li>
+<li><strong>Agent（修改文件）</strong>：全套工具。读写文件、跑命令自己验证、长测用 start &#x2F; poll 不堵住循环、多步任务用 <code>todo_write</code> 跟踪、遇到真正需要人拍板的分叉就用 <code>ask_question</code> 给你几个可点选项。</li>
+<li><strong>Chat（只是聊天）</strong>：一个工具都不给，纯问答，不发出一条工具调用。「这段代码什么意思」「这个报错什么原因」用它，消息里带 <code>@web</code> 会先搜再答。</li>
+</ul>
+<h2 id="三、审阅在编辑器里"><a href="#三、审阅在编辑器里" class="headerlink" title="三、审阅在编辑器里"></a>三、审阅在编辑器里</h2><p>写完一个文件，Luban 直接在编辑器里开原生 diff，标题栏是「全部保留 &#x2F; 全部撤销」，两侧有逐块 CodeLens 让你对每个 hunk 单独决定，聊天区只留一行摘要。修改走「读原文 → 精确局部替换」。</p>
+<h2 id="四、一个内核，多访问入口"><a href="#四、一个内核，多访问入口" class="headerlink" title="四、一个内核，多访问入口"></a>四、一个内核，多访问入口</h2><p>同一套工具循环还能被别处驱动：</p>
+<ul>
+<li><strong>CLI</strong>：<code>npm i -g @luban-code/luban-code</code>，<code>luban --plan &quot;调研 src/ 目录结构&quot;</code>，<code>luban --agent --apply &quot;新建 utils.js 并写测试&quot;</code>，落盘前逐次给 unified diff 确认；</li>
+<li><strong>ACP</strong>：Zed &#x2F; JetBrains 里把 Luban 当自己的 agent 用，正文、思考、工具卡片都是原生渲染；</li>
+<li><strong>MCP &#x2F; 插件 &#x2F; 技能</strong>：本地 stdio MCP server 的工具并进同一个工具循环（<code>mcp__&lt;server&gt;__&lt;tool&gt;</code>），本地插件用 <code>pl__</code> 前缀进同一个循环，<code>~/.claude/skills</code>、<code>~/.cursor/skills</code> 里的 SKILL.md 也能被读。</li>
+</ul>
+<p>顺带还有几个小功能：自己写的 Markdown 预览（代码高亮、本地图片按相对路径显示、跟着编辑器滚动），以及状态栏一行 <code>(o.o) run_command npm test</code> —— 小木匠「班班」的脸加当前状态，挂机久了它自己变成 <code>-_-</code>。</p>
+<h2 id="五、两只手：browser-use，computer-use"><a href="#五、两只手：browser-use，computer-use" class="headerlink" title="五、两只手：browser use，computer use"></a>五、两只手：browser use，computer use</h2><p>两个工具默认都关着，所以很多人装完没发现有这两个工具。</p>
+<ul>
+<li><strong><code>browser</code>（看页面）</strong>：用本机 Chrome &#x2F; Edge 起无头实例，<code>open</code> → <code>snapshot</code>（取可访问性树大纲，比裸 HTML 省一大截 token）→ <code>screenshot</code> &#x2F; <code>console</code> &#x2F; <code>network</code>。Agent 模式下还能 <code>click</code> &#x2F; <code>type</code> &#x2F; <code>scroll</code> 真去点。没引 Playwright，CDP 是手写的极简 WebSocket，零新增依赖；临时 profile，不带你的登录态；也没有「执行任意 JS」的入口，三个交互动作走固定通道。可以开个预览面板，每秒看一张 agent 正在操作的页面截图——同一个实例，不是另开一个。</li>
+<li><strong><code>computer</code>（动桌面）</strong>：截屏、读屏上文字、列窗口，以及点击 &#x2F; 双击 &#x2F; 拖动 &#x2F; 滚动 &#x2F; 输入 &#x2F; 组合键。macOS 走 <code>screencapture</code> + <code>CGEvent</code> + Vision，Windows 走内嵌的 C# helper，一样没有第三方依赖；Linux 也有一套，靠系统的 <code>xdotool</code> 与 <code>ffmpeg</code>，OCR 用 <code>tesseract-ocr</code>，Wayland 会话下只能操作 XWayland 应用。坐标是「屏幕逻辑点」，图被压过会回报倍率，也可以传 <code>imageCoords</code> 让工具换算。第一次动鼠标键盘前问你一次。</li>
+</ul>
+<p>两条边界写在代码里，不在提示词里：<code>computer</code> 在 Plan 模式下整支不给，<code>browser</code> 的只读动作能用、交互动作不给——点击和输入会改外部状态，不能因为其中几个动作只读就整支放行。成本上也得克制：一张全屏桌面截图约 3000 token，能用 <code>run_command</code> 和 <code>browser</code> 解决的就别动桌面。</p>
+<p>读写文件、跑命令、看页面、动桌面，这些都是扩展自己在做。再往外扩一层，才是插件。</p>
+<h2 id="六、插件"><a href="#六、插件" class="headerlink" title="六、插件"></a>六、插件</h2><p>现在支持三类：</p>
+<ul>
+<li><strong>工具插件</strong>：示例插件 <code>demo</code> 的功能：<code>now</code> 报本机时间和时区，<code>disk_free</code> 报磁盘剩余空间。</li>
+<li><strong>主题插件</strong>：装完在面板里选配色。现成有 <code>theme-midnight</code>、<code>theme-sakura</code>。</li>
+<li><strong>技能</strong>：一份 <code>SKILL.md</code> 说明书，模型读了照着做。</li>
+</ul>
+<p><strong>插件仓库：<a href="https://github.com/eppen/luban-plugins">eppen&#x2F;luban-plugins</a>。</strong> 可以参考已有插件、主题制作自己的插件、主题。</p>
+<p>安装位置：全局 <code>~/.luban/plugins/</code> 或 <code>&lt;工作区&gt;/.luban/plugins/</code>（同名时项目级覆盖全局），也可以 <code>luban plugin add &lt;名字&gt;</code> 从索引里装。</p>
+<p>提醒：工具插件跑的是代码，所以默认关着（<code>luban.plugins.enabled</code>），首次加载和目录内容变化各问一次；主题插件不执行任何东西，不受这个开关影响。</p>
+<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><ul>
+<li>VS Code 市场 &#x2F; Open VSX 扩展面板搜 <code>Luban</code></li>
+<li>VSIX 从 GitHub Releases 下载，扩展面板 <code>⋯</code> → Install from VSIX</li>
+</ul>
+<p>前置条件：VS Code &#x2F; VSCodium 1.104+，并在 <code>~/.luban/providers.json</code> 里配好一个 provider。</p>
+<p>想试的话建议第一个任务，提示词：<br><code>新建 utils.js，导出 debounce(fn, ms) 和 throttle(fn, ms)，然后用 node 测一下两者行为</code>。</p>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>AI</tag>
+        <tag>编码助手</tag>
+        <tag>Agent</tag>
+        <tag>Luban</tag>
+        <tag>VSCodium</tag>
+        <tag>本地模型</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>macOS 终端连接 Windows SSH 后崩溃</title>
+    <url>/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/</url>
+    <content><![CDATA[<img src="/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/cover.svg" class="">
+
+<p>从 Mac 用系统自带「终端」执行 <code>ssh liuhualiang@192.168.3.9</code> 后，Terminal.app 在同一天崩溃了 5 次。崩溃的是 macOS 终端本身，不是本机 <code>ssh</code>，也不是 Windows 上的 OpenSSH 服务。</p>
+<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>进程已运行</th>
+<th>异常</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>13:42</td>
+<td>约 26 分钟</td>
+<td><code>EXC_BAD_ACCESS</code> &#x2F; <code>SIGSEGV</code>，Swift Observation</td>
+</tr>
+<tr>
+<td>15:44</td>
+<td>约 2 小时</td>
+<td><code>EXC_BREAKPOINT</code> &#x2F; <code>SIGTRAP</code>，CoreGraphics 分配阴影样式时 malloc 元数据损坏</td>
+</tr>
+<tr>
+<td>19:18</td>
+<td>约 3.5 小时</td>
+<td><code>EXC_BAD_ACCESS</code>，画屏时 <code>__CFStringCreateImmutableFunnel3</code></td>
+</tr>
+<tr>
+<td>19:31</td>
+<td>约 13 分钟</td>
+<td><code>SIGBUS</code>，Terminal 内部同一函数无限递归，栈被打穿</td>
+</tr>
+<tr>
+<td>19:44</td>
+<td>约 12 分钟</td>
+<td><code>EXC_BAD_ACCESS</code> &#x2F; PAC，同样死在画屏创建字符串；坏指针里带有空格字节 <code>0x20</code></td>
+</tr>
+</tbody></table>
+<p>进程都是 <code>/System/Applications/Utilities/Terminal.app</code>（2.15，build 488），系统是 macOS 27.0.1。会话不是握手失败立刻断开，而是连上之后跑了一段时间，在重绘窗口时崩溃。</p>
+<h2 id="对端"><a href="#对端" class="headerlink" title="对端"></a>对端</h2><p>本机客户端是 OpenSSH 10.3。对端横幅是 <code>OpenSSH_for_Windows_9.5</code>。Windows OpenSSH 用 ConPTY 把控制台输出转成 VT 转义序列，这些序列进入 Terminal.app 的解析和绘制路径。</p>
+<p>19:31 那次同一栈帧反复出现，是转义序列解析递归没有出口。19:18 和 19:44 两次则是画文字时字符串内存已经被写坏。</p>
+<h2 id="社区里有没有同样的报告"><a href="#社区里有没有同样的报告" class="headerlink" title="社区里有没有同样的报告"></a>社区里有没有同样的报告</h2><p>没有一份公开报告和这组签名完全一致：macOS 27 的 Terminal 2.15，连 <code>OpenSSH_for_Windows_9.5</code>，死在 <code>CFStringCreateImmutableFunnel3</code> 或 Terminal 内部递归。</p>
+<p>相近的记录：</p>
+<ul>
+<li><a href="https://github.com/openai/codex/issues/39265">openai&#x2F;codex#39265</a>：Terminal.app 在 SSH 里跑较重的终端界面时反复崩溃，签名包括 <code>EXC_BAD_ACCESS</code>、堆损坏和 CoreText。远程是 Linux。</li>
+<li><a href="https://note.chiilabo.jp/2026-06/terminal-savedstate-crash-macos-ssh-codex/">SSH 会话把 Terminal 的 savedState 写坏</a>：画屏时内存损坏，窗口状态被写进 savedState，下次启动接着崩。文中建议改用 iTerm2、Ghostty 或 WezTerm。</li>
+</ul>
+<p>Windows 侧另有一类相反的问题：客户端把鼠标上报序列发回 ConPTY，把 <code>conhost</code> 打崩，SSH 会话一起被拆掉（<a href="https://github.com/psmux/psmux/issues/457">psmux#457</a>）。那是 Windows 进程崩溃，对不上这次的 Terminal.app 报告。</p>
+<h2 id="可以换的终端"><a href="#可以换的终端" class="headerlink" title="可以换的终端"></a>可以换的终端</h2><p>这台 Mac 上当时只有系统自带终端。下面几个都走自己的模拟器，仍然用本机 <code>ssh</code>：</p>
+<table>
+<thead>
+<tr>
+<th>终端</th>
+<th>安装</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>iTerm2</td>
+<td><code>brew install --cask iterm2</code></td>
+</tr>
+<tr>
+<td>Ghostty</td>
+<td><code>brew install --cask ghostty</code></td>
+</tr>
+<tr>
+<td>WezTerm</td>
+<td><code>brew install --cask wezterm</code></td>
+</tr>
+</tbody></table>
+<p>Cursor 的集成终端也是另一套实现，不会走 Terminal.app 这条绘制路径。</p>
+<p>如果暂时还用系统终端，可以把终端类型收窄后再连：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">TERM=xterm ssh liuhualiang@192.168.3.9</span><br></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>macOS</tag>
+        <tag>Windows</tag>
+        <tag>Terminal</tag>
+        <tag>SSH</tag>
       </tags>
   </entry>
   <entry>
@@ -3949,91 +4034,6 @@
       </tags>
   </entry>
   <entry>
-    <title>macOS 终端连接 Windows SSH 后崩溃</title>
-    <url>/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/</url>
-    <content><![CDATA[<img src="/2026/10/17/macOS%E7%BB%88%E7%AB%AF%E8%BF%9E%E6%8E%A5Windows-SSH%E5%90%8E%E5%B4%A9%E6%BA%83/cover.svg" class="">
-
-<p>从 Mac 用系统自带「终端」执行 <code>ssh liuhualiang@192.168.3.9</code> 后，Terminal.app 在同一天崩溃了 5 次。崩溃的是 macOS 终端本身，不是本机 <code>ssh</code>，也不是 Windows 上的 OpenSSH 服务。</p>
-<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><table>
-<thead>
-<tr>
-<th>时间</th>
-<th>进程已运行</th>
-<th>异常</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>13:42</td>
-<td>约 26 分钟</td>
-<td><code>EXC_BAD_ACCESS</code> &#x2F; <code>SIGSEGV</code>，Swift Observation</td>
-</tr>
-<tr>
-<td>15:44</td>
-<td>约 2 小时</td>
-<td><code>EXC_BREAKPOINT</code> &#x2F; <code>SIGTRAP</code>，CoreGraphics 分配阴影样式时 malloc 元数据损坏</td>
-</tr>
-<tr>
-<td>19:18</td>
-<td>约 3.5 小时</td>
-<td><code>EXC_BAD_ACCESS</code>，画屏时 <code>__CFStringCreateImmutableFunnel3</code></td>
-</tr>
-<tr>
-<td>19:31</td>
-<td>约 13 分钟</td>
-<td><code>SIGBUS</code>，Terminal 内部同一函数无限递归，栈被打穿</td>
-</tr>
-<tr>
-<td>19:44</td>
-<td>约 12 分钟</td>
-<td><code>EXC_BAD_ACCESS</code> &#x2F; PAC，同样死在画屏创建字符串；坏指针里带有空格字节 <code>0x20</code></td>
-</tr>
-</tbody></table>
-<p>进程都是 <code>/System/Applications/Utilities/Terminal.app</code>（2.15，build 488），系统是 macOS 27.0.1。会话不是握手失败立刻断开，而是连上之后跑了一段时间，在重绘窗口时崩溃。</p>
-<h2 id="对端"><a href="#对端" class="headerlink" title="对端"></a>对端</h2><p>本机客户端是 OpenSSH 10.3。对端横幅是 <code>OpenSSH_for_Windows_9.5</code>。Windows OpenSSH 用 ConPTY 把控制台输出转成 VT 转义序列，这些序列进入 Terminal.app 的解析和绘制路径。</p>
-<p>19:31 那次同一栈帧反复出现，是转义序列解析递归没有出口。19:18 和 19:44 两次则是画文字时字符串内存已经被写坏。</p>
-<h2 id="社区里有没有同样的报告"><a href="#社区里有没有同样的报告" class="headerlink" title="社区里有没有同样的报告"></a>社区里有没有同样的报告</h2><p>没有一份公开报告和这组签名完全一致：macOS 27 的 Terminal 2.15，连 <code>OpenSSH_for_Windows_9.5</code>，死在 <code>CFStringCreateImmutableFunnel3</code> 或 Terminal 内部递归。</p>
-<p>相近的记录：</p>
-<ul>
-<li><a href="https://github.com/openai/codex/issues/39265">openai&#x2F;codex#39265</a>：Terminal.app 在 SSH 里跑较重的终端界面时反复崩溃，签名包括 <code>EXC_BAD_ACCESS</code>、堆损坏和 CoreText。远程是 Linux。</li>
-<li><a href="https://note.chiilabo.jp/2026-06/terminal-savedstate-crash-macos-ssh-codex/">SSH 会话把 Terminal 的 savedState 写坏</a>：画屏时内存损坏，窗口状态被写进 savedState，下次启动接着崩。文中建议改用 iTerm2、Ghostty 或 WezTerm。</li>
-</ul>
-<p>Windows 侧另有一类相反的问题：客户端把鼠标上报序列发回 ConPTY，把 <code>conhost</code> 打崩，SSH 会话一起被拆掉（<a href="https://github.com/psmux/psmux/issues/457">psmux#457</a>）。那是 Windows 进程崩溃，对不上这次的 Terminal.app 报告。</p>
-<h2 id="可以换的终端"><a href="#可以换的终端" class="headerlink" title="可以换的终端"></a>可以换的终端</h2><p>这台 Mac 上当时只有系统自带终端。下面几个都走自己的模拟器，仍然用本机 <code>ssh</code>：</p>
-<table>
-<thead>
-<tr>
-<th>终端</th>
-<th>安装</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>iTerm2</td>
-<td><code>brew install --cask iterm2</code></td>
-</tr>
-<tr>
-<td>Ghostty</td>
-<td><code>brew install --cask ghostty</code></td>
-</tr>
-<tr>
-<td>WezTerm</td>
-<td><code>brew install --cask wezterm</code></td>
-</tr>
-</tbody></table>
-<p>Cursor 的集成终端也是另一套实现，不会走 Terminal.app 这条绘制路径。</p>
-<p>如果暂时还用系统终端，可以把终端类型收窄后再连：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">TERM=xterm ssh liuhualiang@192.168.3.9</span><br></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>macOS</tag>
-        <tag>Windows</tag>
-        <tag>Terminal</tag>
-        <tag>SSH</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 计划范围文档：Excel 绿色区块解析核心</title>
     <url>/2026/09/10/mes-jhfwdoc-excel-green-import/</url>
     <content><![CDATA[<img src="/2026/09/10/mes-jhfwdoc-excel-green-import/cover.png" class="">
@@ -4111,6 +4111,68 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年 7 月工作小结</title>
+    <url>/2026/08/01/mes-monthly-2026-07/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-07/cover.png" class="">
+
+<p>7 月（约 <strong>400+ 次提交</strong>、合并 PR <strong>#312–#367</strong>）主线是把 <strong>mes-ai</strong> 从可用原型推进到能耗&#x2F;生产运行可落地，并顺带补齐权限、调度、图表与安全。改动最集中的模块是 <code>mes-ai</code>，其次 <code>mes-web</code> &#x2F; <code>mes-security</code> &#x2F; <code>mes-chart</code>。</p>
+<h2 id="一、MES-AI-平台能力（全月主线）"><a href="#一、MES-AI-平台能力（全月主线）" class="headerlink" title="一、MES-AI 平台能力（全月主线）"></a>一、MES-AI 平台能力（全月主线）</h2><ul>
+<li><strong>多 Agent &#x2F; 路由</strong>：协作 MVP、首页浮动助手接入 <code>mes_router</code>、窗口最大化、会话与统计增强。</li>
+<li><strong>工具调用（FC&#x2F;ReAct）</strong>：空工具调用恢复与 nudge、互斥意图、few-shot &#x2F; <code>handler_config</code> 常见错误提示、同参重复调用治理、运行日志可观测与重试。</li>
+<li><strong>SQL 工具链</strong>：参数槽位抽取、日期区间（含半月）、列标签&#x2F;排序、存储过程工具、结果图表与表格渲染（列组、着色、汇总行、<code>excludeFromUiTable</code>）。</li>
+<li><strong>模型与配置</strong>：thinking 模式、采样参数、工具业务分类、硬编码治理（默认模型可配置等）。</li>
+<li><strong>管理端</strong>：工具&#x2F;Agent 列表与编辑、级联删除、聊天停止、用户改消息、反馈&#x2F;复测标记、页面规范（按钮&#x2F;<code>msg</code>）。</li>
+</ul>
+<h2 id="二、业务智能体落地"><a href="#二、业务智能体落地" class="headerlink" title="二、业务智能体落地"></a>二、业务智能体落地</h2><ul>
+<li><strong>能耗分析</strong>：同比环比、日表多装置查询、<code>Z_View_NHFX_*</code>、列显隐与意图策略、图表双轴等多轮打磨。</li>
+<li><strong>生产运行 &#x2F; 工程师日志</strong>：填报状态意图与工具互斥、工程师&#x2F;部门长问题频次与运行日志查询工具；月末落地 <strong>Eos 工程师日志</strong> 定时提交模块（#366）。</li>
+<li><strong>生产运行 FC 智能体</strong>（#324）及相关 SQL&#x2F;提示持续迭代。</li>
+</ul>
+<h2 id="三、权限与安全"><a href="#三、权限与安全" class="headerlink" title="三、权限与安全"></a>三、权限与安全</h2><ul>
+<li>Eos 角色对象权限、单权限替换模式、eosrole 一次完成 EOS+MES 用户授权。</li>
+<li>JSON 请求加密、XSS 过滤与 AI&#x2F;Chart 定点抽检。</li>
+<li>mes-chart 安全与可维护性改造。</li>
+</ul>
+<h2 id="四、基础设施与其它业务"><a href="#四、基础设施与其它业务" class="headerlink" title="四、基础设施与其它业务"></a>四、基础设施与其它业务</h2><ul>
+<li><strong>Quartz</strong>：P0&#x2F;P1&#x2F;P2 工程化、超时控制、失败告警、任务日志状态。</li>
+<li><strong>工作台</strong> P0–P2（#327）。</li>
+<li><strong>船舶</strong>：<code>vesselOperationDynamicId</code> 终端强制&#x2F;校验。</li>
+<li>Excel&#x2F;JXLS、用户导出、在线消息详情、jqGrid 全局错误处理、本地 LLM profile 等。</li>
+</ul>
+<h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上旬</td>
+<td>Eos 权限、本地 LLM、AI 管理端基础、聊天停止、生产运行 FC</td>
+</tr>
+<tr>
+<td>中旬</td>
+<td>运行可观测、意图互斥、槽位抽取、加密&#x2F;XSS、协作与图表</td>
+</tr>
+<tr>
+<td>下旬</td>
+<td>多 Agent 路由入口、Quartz、能耗 SQL&#x2F;表格体系、工程师日志模块、硬编码治理</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：7 月把 MES-AI 做成「能路由、能调工具、能出表&#x2F;图、能追日志」的平台，并在能耗分析与生产运行上形成可演示的业务闭环；权限、调度、图表安全同步加固。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>月报</tag>
+        <tag>mes-ai</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年 6 月工作小结</title>
     <url>/2026/08/01/mes-monthly-2026-06/</url>
     <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-06/cover.png" class="">
@@ -4173,68 +4235,6 @@
         <tag>mes-ai</tag>
         <tag>mes-energy</tag>
         <tag>mes-chart</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年 7 月工作小结</title>
-    <url>/2026/08/01/mes-monthly-2026-07/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-07/cover.png" class="">
-
-<p>7 月（约 <strong>400+ 次提交</strong>、合并 PR <strong>#312–#367</strong>）主线是把 <strong>mes-ai</strong> 从可用原型推进到能耗&#x2F;生产运行可落地，并顺带补齐权限、调度、图表与安全。改动最集中的模块是 <code>mes-ai</code>，其次 <code>mes-web</code> &#x2F; <code>mes-security</code> &#x2F; <code>mes-chart</code>。</p>
-<h2 id="一、MES-AI-平台能力（全月主线）"><a href="#一、MES-AI-平台能力（全月主线）" class="headerlink" title="一、MES-AI 平台能力（全月主线）"></a>一、MES-AI 平台能力（全月主线）</h2><ul>
-<li><strong>多 Agent &#x2F; 路由</strong>：协作 MVP、首页浮动助手接入 <code>mes_router</code>、窗口最大化、会话与统计增强。</li>
-<li><strong>工具调用（FC&#x2F;ReAct）</strong>：空工具调用恢复与 nudge、互斥意图、few-shot &#x2F; <code>handler_config</code> 常见错误提示、同参重复调用治理、运行日志可观测与重试。</li>
-<li><strong>SQL 工具链</strong>：参数槽位抽取、日期区间（含半月）、列标签&#x2F;排序、存储过程工具、结果图表与表格渲染（列组、着色、汇总行、<code>excludeFromUiTable</code>）。</li>
-<li><strong>模型与配置</strong>：thinking 模式、采样参数、工具业务分类、硬编码治理（默认模型可配置等）。</li>
-<li><strong>管理端</strong>：工具&#x2F;Agent 列表与编辑、级联删除、聊天停止、用户改消息、反馈&#x2F;复测标记、页面规范（按钮&#x2F;<code>msg</code>）。</li>
-</ul>
-<h2 id="二、业务智能体落地"><a href="#二、业务智能体落地" class="headerlink" title="二、业务智能体落地"></a>二、业务智能体落地</h2><ul>
-<li><strong>能耗分析</strong>：同比环比、日表多装置查询、<code>Z_View_NHFX_*</code>、列显隐与意图策略、图表双轴等多轮打磨。</li>
-<li><strong>生产运行 &#x2F; 工程师日志</strong>：填报状态意图与工具互斥、工程师&#x2F;部门长问题频次与运行日志查询工具；月末落地 <strong>Eos 工程师日志</strong> 定时提交模块（#366）。</li>
-<li><strong>生产运行 FC 智能体</strong>（#324）及相关 SQL&#x2F;提示持续迭代。</li>
-</ul>
-<h2 id="三、权限与安全"><a href="#三、权限与安全" class="headerlink" title="三、权限与安全"></a>三、权限与安全</h2><ul>
-<li>Eos 角色对象权限、单权限替换模式、eosrole 一次完成 EOS+MES 用户授权。</li>
-<li>JSON 请求加密、XSS 过滤与 AI&#x2F;Chart 定点抽检。</li>
-<li>mes-chart 安全与可维护性改造。</li>
-</ul>
-<h2 id="四、基础设施与其它业务"><a href="#四、基础设施与其它业务" class="headerlink" title="四、基础设施与其它业务"></a>四、基础设施与其它业务</h2><ul>
-<li><strong>Quartz</strong>：P0&#x2F;P1&#x2F;P2 工程化、超时控制、失败告警、任务日志状态。</li>
-<li><strong>工作台</strong> P0–P2（#327）。</li>
-<li><strong>船舶</strong>：<code>vesselOperationDynamicId</code> 终端强制&#x2F;校验。</li>
-<li>Excel&#x2F;JXLS、用户导出、在线消息详情、jqGrid 全局错误处理、本地 LLM profile 等。</li>
-</ul>
-<h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>重点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>上旬</td>
-<td>Eos 权限、本地 LLM、AI 管理端基础、聊天停止、生产运行 FC</td>
-</tr>
-<tr>
-<td>中旬</td>
-<td>运行可观测、意图互斥、槽位抽取、加密&#x2F;XSS、协作与图表</td>
-</tr>
-<tr>
-<td>下旬</td>
-<td>多 Agent 路由入口、Quartz、能耗 SQL&#x2F;表格体系、工程师日志模块、硬编码治理</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>一句话</strong>：7 月把 MES-AI 做成「能路由、能调工具、能出表&#x2F;图、能追日志」的平台，并在能耗分析与生产运行上形成可演示的业务闭环；权限、调度、图表安全同步加固。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>月报</tag>
-        <tag>mes-ai</tag>
       </tags>
   </entry>
   <entry>
@@ -4559,6 +4559,51 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 本周工作小结（2026-07-28 ~ 08-01）</title>
+    <url>/2026/08/01/mes-weekly-2026-w31/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-weekly-2026-w31/cover.png" class="">
+
+<p>本周（7&#x2F;28–8&#x2F;1）工作以 <strong>MES-AI 能耗分析与对话表格展示</strong> 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。</p>
+<h2 id="一、MES-AI-能耗智能体（主线）"><a href="#一、MES-AI-能耗智能体（主线）" class="headerlink" title="一、MES-AI 能耗智能体（主线）"></a>一、MES-AI 能耗智能体（主线）</h2><ul>
+<li><strong>SQL 工具与参数</strong>：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。</li>
+<li><strong>日表查询</strong>：新增 <code>energy_nhfx_day</code> &#x2F; <code>Z_View_NHFX_TABLE</code> 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。</li>
+<li><strong>表格与图表</strong>：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、<code>excludeFromUiTable</code> 隐藏辅助结果（#365）。</li>
+<li><strong>稳定性</strong>：<code>StoredProcToolHandler</code> 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。</li>
+<li><strong>硬编码治理</strong>：默认模型可配置、Embedding base-url 清理等 P0 项合入（#367）。</li>
+</ul>
+<h2 id="二、AI-管理端与规范"><a href="#二、AI-管理端与规范" class="headerlink" title="二、AI 管理端与规范"></a>二、AI 管理端与规范</h2><ul>
+<li>AI 列表&#x2F;编辑页统一按钮样式、导航、成功提示改用 <code>msg</code>（#364）。</li>
+<li>Cursor 规则与页面约定对齐（成功&#x2F;失败提示、按钮风格）。</li>
+</ul>
+<h2 id="三、Eos-安全任务"><a href="#三、Eos-安全任务" class="headerlink" title="三、Eos &#x2F; 安全任务"></a>三、Eos &#x2F; 安全任务</h2><ul>
+<li>新增 <strong>Eos 工程师日志</strong> 模块（OpenService 客户端、定时任务、装置配置、测试）（#366）。</li>
+<li>日常用 skill&#x2F;脚本按 token 批量生成各装置工程师日志。</li>
+<li>补充&#x2F;更新 EOS 角色-菜单、角色树 nodeId&#x2F;objectId 文档。</li>
+</ul>
+<h2 id="四、船舶作业"><a href="#四、船舶作业" class="headerlink" title="四、船舶作业"></a>四、船舶作业</h2><ul>
+<li>终端侧强制&#x2F;校验 <code>vesselOperationDynamicId</code>（#362）。</li>
+<li>完善到离港接口与 <code>mes-measure-vessel</code> ↔ <code>mes-vessel-operation</code> 调用说明文档。</li>
+</ul>
+<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a>五、其他</h2><ul>
+<li>mesdata 存储过程&#x2F;函数梳理、能耗模型数据核对、日志错误报告更新。</li>
+<li>README 与若干 AI&#x2F;业务 PDF 文档整理。</li>
+</ul>
+<h2 id="六、周末进行中"><a href="#六、周末进行中" class="headerlink" title="六、周末进行中"></a>六、周末进行中</h2><p>本地仍有未合入改动：<code>ai-chat-render.js</code>、若干 AI HTML，以及 <code>index.html</code> &#x2F; <code>main.css</code>（偏首页&#x2F;样式微调）。</p>
+<hr>
+<p><strong>一句话</strong>：本周把能耗 AI 从「能查」推进到「表格好看、图表可用、结果可控、配置可治理」，并完成工程师日志自动化与船舶动态 ID 校验。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>能耗分析</tag>
+        <tag>Eos</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年第 32 周工作小结</title>
     <url>/2026/08/06/mes-weekly-2026-w32/</url>
     <content><![CDATA[<img src="/2026/08/06/mes-weekly-2026-w32/cover.png" class="">
@@ -4609,51 +4654,6 @@
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
         <tag>周报</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 本周工作小结（2026-07-28 ~ 08-01）</title>
-    <url>/2026/08/01/mes-weekly-2026-w31/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-weekly-2026-w31/cover.png" class="">
-
-<p>本周（7&#x2F;28–8&#x2F;1）工作以 <strong>MES-AI 能耗分析与对话表格展示</strong> 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。</p>
-<h2 id="一、MES-AI-能耗智能体（主线）"><a href="#一、MES-AI-能耗智能体（主线）" class="headerlink" title="一、MES-AI 能耗智能体（主线）"></a>一、MES-AI 能耗智能体（主线）</h2><ul>
-<li><strong>SQL 工具与参数</strong>：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。</li>
-<li><strong>日表查询</strong>：新增 <code>energy_nhfx_day</code> &#x2F; <code>Z_View_NHFX_TABLE</code> 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。</li>
-<li><strong>表格与图表</strong>：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、<code>excludeFromUiTable</code> 隐藏辅助结果（#365）。</li>
-<li><strong>稳定性</strong>：<code>StoredProcToolHandler</code> 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。</li>
-<li><strong>硬编码治理</strong>：默认模型可配置、Embedding base-url 清理等 P0 项合入（#367）。</li>
-</ul>
-<h2 id="二、AI-管理端与规范"><a href="#二、AI-管理端与规范" class="headerlink" title="二、AI 管理端与规范"></a>二、AI 管理端与规范</h2><ul>
-<li>AI 列表&#x2F;编辑页统一按钮样式、导航、成功提示改用 <code>msg</code>（#364）。</li>
-<li>Cursor 规则与页面约定对齐（成功&#x2F;失败提示、按钮风格）。</li>
-</ul>
-<h2 id="三、Eos-安全任务"><a href="#三、Eos-安全任务" class="headerlink" title="三、Eos &#x2F; 安全任务"></a>三、Eos &#x2F; 安全任务</h2><ul>
-<li>新增 <strong>Eos 工程师日志</strong> 模块（OpenService 客户端、定时任务、装置配置、测试）（#366）。</li>
-<li>日常用 skill&#x2F;脚本按 token 批量生成各装置工程师日志。</li>
-<li>补充&#x2F;更新 EOS 角色-菜单、角色树 nodeId&#x2F;objectId 文档。</li>
-</ul>
-<h2 id="四、船舶作业"><a href="#四、船舶作业" class="headerlink" title="四、船舶作业"></a>四、船舶作业</h2><ul>
-<li>终端侧强制&#x2F;校验 <code>vesselOperationDynamicId</code>（#362）。</li>
-<li>完善到离港接口与 <code>mes-measure-vessel</code> ↔ <code>mes-vessel-operation</code> 调用说明文档。</li>
-</ul>
-<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a>五、其他</h2><ul>
-<li>mesdata 存储过程&#x2F;函数梳理、能耗模型数据核对、日志错误报告更新。</li>
-<li>README 与若干 AI&#x2F;业务 PDF 文档整理。</li>
-</ul>
-<h2 id="六、周末进行中"><a href="#六、周末进行中" class="headerlink" title="六、周末进行中"></a>六、周末进行中</h2><p>本地仍有未合入改动：<code>ai-chat-render.js</code>、若干 AI HTML，以及 <code>index.html</code> &#x2F; <code>main.css</code>（偏首页&#x2F;样式微调）。</p>
-<hr>
-<p><strong>一句话</strong>：本周把能耗 AI 从「能查」推进到「表格好看、图表可用、结果可控、配置可治理」，并完成工程师日志自动化与船舶动态 ID 校验。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>能耗分析</tag>
-        <tag>Eos</tag>
       </tags>
   </entry>
   <entry>
@@ -4756,6 +4756,88 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年第 36 周工作小结</title>
+    <url>/2026/09/04/mes-weekly-2026-w36/</url>
+    <content><![CDATA[<img src="/2026/09/04/mes-weekly-2026-w36/cover.png" class="">
+
+<p>本周（8&#x2F;31–9&#x2F;4，约 <strong>74 次提交</strong>，合并 PR <strong>#384</strong> 等）主线在 <strong>计量器具台账</strong>（导入导出、附件、权限与列表体验）与 <strong>看板能力增强</strong>（书签 URL、筛选联动、透视、虚拟滚动、导出与 SQL 安全）。主力模块 <code>mes-measure</code> &#x2F; <code>mes-chart</code>，另有 <code>mes-ai</code>、<code>mes-utils</code>。</p>
+<h2 id="一、计量器具台账（mes-measure）"><a href="#一、计量器具台账（mes-measure）" class="headerlink" title="一、计量器具台账（mes-measure）"></a>一、计量器具台账（mes-measure）</h2><ul>
+<li><strong>导入</strong>：已有设备编码增强、备注字段、导入进度与新增&#x2F;更新计数</li>
+<li><strong>导出</strong>：Excel 样式重构、状态转换、日期处理、进度条；底座导出能力同步增强</li>
+<li><strong>台账编辑</strong>：附件上传（<code>sys_attach</code>）、详情按钮、表单字段行为</li>
+<li><strong>字典</strong>：条目复制、批量取字典（<code>sys-dict</code>）</li>
+<li><strong>列表与权限</strong>：列宽动态调整、菜单权限与单位选择 UI、jqGrid 行数与布局细节</li>
+</ul>
+<h2 id="二、看板-Chart（-384）"><a href="#二、看板-Chart（-384）" class="headerlink" title="二、看板 &#x2F; Chart（#384）"></a>二、看板 &#x2F; Chart（#384）</h2><ul>
+<li><strong>能力</strong>：书签 URL、筛选联动、透视、虚拟滚动、DBMON 缓存</li>
+<li><strong>导出</strong>：看板导出与数值导出；表头渲染增强</li>
+<li><strong>安全</strong>：SQL 校验由 JSqlParser 切到 Druid；前导分号校验</li>
+<li><strong>Demo</strong>：<code>DEMO_CAPABILITY_BOARD</code> 演示新能力；组件高度与布局微调</li>
+</ul>
+<h2 id="三、AI-与装置开停工（mes-ai）"><a href="#三、AI-与装置开停工（mes-ai）" class="headerlink" title="三、AI 与装置开停工（mes-ai）"></a>三、AI 与装置开停工（mes-ai）</h2><ul>
+<li>装置开停工区间表与年份日期解析</li>
+<li>Agent 绑定 SQL&#x2F;Java 调整；联锁使用汇总查询优化</li>
+<li>能耗图 SQL 去掉冗余能源类型过滤</li>
+</ul>
+<h2 id="四、运行监控、配置与位号"><a href="#四、运行监控、配置与位号" class="headerlink" title="四、运行监控、配置与位号"></a>四、运行监控、配置与位号</h2><ul>
+<li>Tomcat 运行状态监控与可视化增强（<code>mes-utils-runtime-monitor</code>）</li>
+<li>系统配置变更事件发布与资源管理重构</li>
+<li>位号（fm）数据源筛选与 UI；调度页操作栏布局</li>
+</ul>
+<h2 id="五、其它平台项"><a href="#五、其它平台项" class="headerlink" title="五、其它平台项"></a>五、其它平台项</h2><ul>
+<li>容器作业 &#x2F; 报表模板：jqGrid 默认页大小统一为 30；UI 与提示方式调整</li>
+<li>菜单与 EOS Tree 同步；文档侧更新 2026 H2 计划与 Spring Boot 3 迁移计划</li>
+</ul>
+<h3 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h3><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>提交约数</th>
+<th>重心</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>08-31</td>
+<td>7</td>
+<td>计量导入&#x2F;导出&#x2F;附件起步</td>
+</tr>
+<tr>
+<td>09-01</td>
+<td>27</td>
+<td>计量台账集中交付</td>
+</tr>
+<tr>
+<td>09-02</td>
+<td>12</td>
+<td>运行监控、配置、位号</td>
+</tr>
+<tr>
+<td>09-03</td>
+<td>10</td>
+<td>AI 开停工、列表分页统一</td>
+</tr>
+<tr>
+<td>09-04</td>
+<td>18</td>
+<td>Chart 看板能力合入</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：本周前半段夯实计量台账导入导出与编辑体验，后半段合入看板书签&#x2F;联动&#x2F;透视&#x2F;虚拟滚动与导出安全，并补齐装置开停工与运行监控。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-chart</tag>
+        <tag>mes-measure</tag>
+        <tag>周报</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年第 37 周工作小结</title>
     <url>/2026/09/12/mes-weekly-2026-w37/</url>
     <content><![CDATA[<img src="/2026/09/12/mes-weekly-2026-w37/cover.png" class="">
@@ -4842,88 +4924,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 36 周工作小结</title>
-    <url>/2026/09/04/mes-weekly-2026-w36/</url>
-    <content><![CDATA[<img src="/2026/09/04/mes-weekly-2026-w36/cover.png" class="">
-
-<p>本周（8&#x2F;31–9&#x2F;4，约 <strong>74 次提交</strong>，合并 PR <strong>#384</strong> 等）主线在 <strong>计量器具台账</strong>（导入导出、附件、权限与列表体验）与 <strong>看板能力增强</strong>（书签 URL、筛选联动、透视、虚拟滚动、导出与 SQL 安全）。主力模块 <code>mes-measure</code> &#x2F; <code>mes-chart</code>，另有 <code>mes-ai</code>、<code>mes-utils</code>。</p>
-<h2 id="一、计量器具台账（mes-measure）"><a href="#一、计量器具台账（mes-measure）" class="headerlink" title="一、计量器具台账（mes-measure）"></a>一、计量器具台账（mes-measure）</h2><ul>
-<li><strong>导入</strong>：已有设备编码增强、备注字段、导入进度与新增&#x2F;更新计数</li>
-<li><strong>导出</strong>：Excel 样式重构、状态转换、日期处理、进度条；底座导出能力同步增强</li>
-<li><strong>台账编辑</strong>：附件上传（<code>sys_attach</code>）、详情按钮、表单字段行为</li>
-<li><strong>字典</strong>：条目复制、批量取字典（<code>sys-dict</code>）</li>
-<li><strong>列表与权限</strong>：列宽动态调整、菜单权限与单位选择 UI、jqGrid 行数与布局细节</li>
-</ul>
-<h2 id="二、看板-Chart（-384）"><a href="#二、看板-Chart（-384）" class="headerlink" title="二、看板 &#x2F; Chart（#384）"></a>二、看板 &#x2F; Chart（#384）</h2><ul>
-<li><strong>能力</strong>：书签 URL、筛选联动、透视、虚拟滚动、DBMON 缓存</li>
-<li><strong>导出</strong>：看板导出与数值导出；表头渲染增强</li>
-<li><strong>安全</strong>：SQL 校验由 JSqlParser 切到 Druid；前导分号校验</li>
-<li><strong>Demo</strong>：<code>DEMO_CAPABILITY_BOARD</code> 演示新能力；组件高度与布局微调</li>
-</ul>
-<h2 id="三、AI-与装置开停工（mes-ai）"><a href="#三、AI-与装置开停工（mes-ai）" class="headerlink" title="三、AI 与装置开停工（mes-ai）"></a>三、AI 与装置开停工（mes-ai）</h2><ul>
-<li>装置开停工区间表与年份日期解析</li>
-<li>Agent 绑定 SQL&#x2F;Java 调整；联锁使用汇总查询优化</li>
-<li>能耗图 SQL 去掉冗余能源类型过滤</li>
-</ul>
-<h2 id="四、运行监控、配置与位号"><a href="#四、运行监控、配置与位号" class="headerlink" title="四、运行监控、配置与位号"></a>四、运行监控、配置与位号</h2><ul>
-<li>Tomcat 运行状态监控与可视化增强（<code>mes-utils-runtime-monitor</code>）</li>
-<li>系统配置变更事件发布与资源管理重构</li>
-<li>位号（fm）数据源筛选与 UI；调度页操作栏布局</li>
-</ul>
-<h2 id="五、其它平台项"><a href="#五、其它平台项" class="headerlink" title="五、其它平台项"></a>五、其它平台项</h2><ul>
-<li>容器作业 &#x2F; 报表模板：jqGrid 默认页大小统一为 30；UI 与提示方式调整</li>
-<li>菜单与 EOS Tree 同步；文档侧更新 2026 H2 计划与 Spring Boot 3 迁移计划</li>
-</ul>
-<h3 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h3><table>
-<thead>
-<tr>
-<th>日期</th>
-<th>提交约数</th>
-<th>重心</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>08-31</td>
-<td>7</td>
-<td>计量导入&#x2F;导出&#x2F;附件起步</td>
-</tr>
-<tr>
-<td>09-01</td>
-<td>27</td>
-<td>计量台账集中交付</td>
-</tr>
-<tr>
-<td>09-02</td>
-<td>12</td>
-<td>运行监控、配置、位号</td>
-</tr>
-<tr>
-<td>09-03</td>
-<td>10</td>
-<td>AI 开停工、列表分页统一</td>
-</tr>
-<tr>
-<td>09-04</td>
-<td>18</td>
-<td>Chart 看板能力合入</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>一句话</strong>：本周前半段夯实计量台账导入导出与编辑体验，后半段合入看板书签&#x2F;联动&#x2F;透视&#x2F;虚拟滚动与导出安全，并补齐装置开停工与运行监控。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>mes-chart</tag>
-        <tag>mes-measure</tag>
-        <tag>周报</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 2026 年第 38 周工作小结</title>
     <url>/2026/09/18/mes-weekly-2026-w38/</url>
     <content><![CDATA[<img src="/2026/09/18/mes-weekly-2026-w38/cover.png" class="">
@@ -5002,67 +5002,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 39 周工作小结</title>
-    <url>/2026/09/24/mes-weekly-2026-w39/</url>
-    <content><![CDATA[<img src="/2026/09/24/mes-weekly-2026-w39/cover.png" class="">
-
-<p>本周（9&#x2F;21–9&#x2F;24，约 <strong>47 次提交</strong>、<strong>22 次合入</strong>）主线是 <strong>计量器具 Excel 模板链路</strong>（<code>.xlsm</code> &#x2F; VLOOKUP &#x2F; zip 一键准备），辅以 <strong>TSDB 连接稳定性</strong> 与 <strong>报表调度体验</strong>。合入分支主要包括：<code>spike/msr-template-xlsm-datepicker</code>、<code>feature/msr-template-unit-lookup</code>、<code>feature/msr-template-depart-unit-filter</code>、<code>feature/msr-xlsm-vba-sign</code>、<code>feat/tsdb-client-pool</code>、<code>feat/tsdb-rt-hd-split-lock</code>、<code>feat/rpt-report-schedule</code>、<code>feat/menu-eos-refresh-vessel-monthly</code>。主力模块 <code>mes-measure</code>、<code>mes-rtdb</code>、<code>mes-core</code> &#x2F; <code>mes-chart</code>。</p>
-<h2 id="一、计量器具模板（mes-measure）"><a href="#一、计量器具模板（mes-measure）" class="headerlink" title="一、计量器具模板（mes-measure）"></a>一、计量器具模板（mes-measure）</h2><ul>
-<li>支持 <strong><code>.xlsm</code></strong> 导入与模板下载；日期控件 spike、VBA 签名相关合入</li>
-<li>模板增强：<strong>VLOOKUP 装置查找</strong>；运行部下载预填部门，并按管理部门筛装置</li>
-<li>导入改为 <strong>zip 包 + 本机一键准备</strong>；出厂日期展示与日期转换（<code>/</code>、<code>.</code>、Excel 数值日期）修复</li>
-<li>修公式缓存显示 <code>0</code>、空装置编号默认 <code>0</code>；按选项加宽装置名称列</li>
-<li>重新生成计量器具操作手册 docx</li>
-</ul>
-<h2 id="二、实时库与监控（mes-rtdb-mes-chart）"><a href="#二、实时库与监控（mes-rtdb-mes-chart）" class="headerlink" title="二、实时库与监控（mes-rtdb &#x2F; mes-chart）"></a>二、实时库与监控（mes-rtdb &#x2F; mes-chart）</h2><ul>
-<li>TSDB <strong>实时 &#x2F; 历史 client 分锁</strong>，并改为 <strong>固定连接池</strong></li>
-<li>ISYS SDK 监控页挂到平台菜单</li>
-<li>数据库监控看板：<strong>阻塞数报警</strong>，并可跳转解锁页</li>
-</ul>
-<h2 id="三、报表调度（mes-quartz-mes-report）"><a href="#三、报表调度（mes-quartz-mes-report）" class="headerlink" title="三、报表调度（mes-quartz &#x2F; mes-report）"></a>三、报表调度（mes-quartz &#x2F; mes-report）</h2><ul>
-<li>报表调度筛选、任务卡片布局与样式</li>
-<li>展示上次执行结果、下次执行时间；状态展示更清晰</li>
-</ul>
-<h2 id="四、菜单、装置选择与其它"><a href="#四、菜单、装置选择与其它" class="headerlink" title="四、菜单、装置选择与其它"></a>四、菜单、装置选择与其它</h2><ul>
-<li>菜单：EOS 菜单 URL 刷新；容器月度运行数据查询与 widget</li>
-<li>装置选择页展示 URL 传入的管理部门条件</li>
-<li>Maven Surefire 插件配置，便于测试执行</li>
-</ul>
-<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
-<thead>
-<tr>
-<th>时段</th>
-<th>侧重</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>周一</td>
-<td>报表调度 UI &#x2F; 任务卡片</td>
-</tr>
-<tr>
-<td>周二</td>
-<td>Excel 日期转换、<code>.xlsm</code> 导入、菜单同步</td>
-</tr>
-<tr>
-<td>周三～周四</td>
-<td>msr 模板 VLOOKUP &#x2F; 部门筛选 &#x2F; zip 包；TSDB 分锁与连接池</td>
-</tr>
-</tbody></table>
-<p>一句话：模板从「能下能导」推进到「带宏、可查找、可打包准备」；实时库侧把并发访问收成固定池与分锁，调度页则把执行信息补齐到卡片上。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-measure</tag>
-        <tag>mes-rtdb</tag>
-        <tag>周报</tag>
-        <tag>mes-quartz</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 2026 年第 40 周工作小结</title>
     <url>/2026/09/30/mes-weekly-2026-w40/</url>
     <content><![CDATA[<img src="/2026/09/30/mes-weekly-2026-w40/cover.png" class="">
@@ -5122,6 +5061,67 @@
         <tag>周报</tag>
         <tag>mes-web</tag>
         <tag>mes-security</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 39 周工作小结</title>
+    <url>/2026/09/24/mes-weekly-2026-w39/</url>
+    <content><![CDATA[<img src="/2026/09/24/mes-weekly-2026-w39/cover.png" class="">
+
+<p>本周（9&#x2F;21–9&#x2F;24，约 <strong>47 次提交</strong>、<strong>22 次合入</strong>）主线是 <strong>计量器具 Excel 模板链路</strong>（<code>.xlsm</code> &#x2F; VLOOKUP &#x2F; zip 一键准备），辅以 <strong>TSDB 连接稳定性</strong> 与 <strong>报表调度体验</strong>。合入分支主要包括：<code>spike/msr-template-xlsm-datepicker</code>、<code>feature/msr-template-unit-lookup</code>、<code>feature/msr-template-depart-unit-filter</code>、<code>feature/msr-xlsm-vba-sign</code>、<code>feat/tsdb-client-pool</code>、<code>feat/tsdb-rt-hd-split-lock</code>、<code>feat/rpt-report-schedule</code>、<code>feat/menu-eos-refresh-vessel-monthly</code>。主力模块 <code>mes-measure</code>、<code>mes-rtdb</code>、<code>mes-core</code> &#x2F; <code>mes-chart</code>。</p>
+<h2 id="一、计量器具模板（mes-measure）"><a href="#一、计量器具模板（mes-measure）" class="headerlink" title="一、计量器具模板（mes-measure）"></a>一、计量器具模板（mes-measure）</h2><ul>
+<li>支持 <strong><code>.xlsm</code></strong> 导入与模板下载；日期控件 spike、VBA 签名相关合入</li>
+<li>模板增强：<strong>VLOOKUP 装置查找</strong>；运行部下载预填部门，并按管理部门筛装置</li>
+<li>导入改为 <strong>zip 包 + 本机一键准备</strong>；出厂日期展示与日期转换（<code>/</code>、<code>.</code>、Excel 数值日期）修复</li>
+<li>修公式缓存显示 <code>0</code>、空装置编号默认 <code>0</code>；按选项加宽装置名称列</li>
+<li>重新生成计量器具操作手册 docx</li>
+</ul>
+<h2 id="二、实时库与监控（mes-rtdb-mes-chart）"><a href="#二、实时库与监控（mes-rtdb-mes-chart）" class="headerlink" title="二、实时库与监控（mes-rtdb &#x2F; mes-chart）"></a>二、实时库与监控（mes-rtdb &#x2F; mes-chart）</h2><ul>
+<li>TSDB <strong>实时 &#x2F; 历史 client 分锁</strong>，并改为 <strong>固定连接池</strong></li>
+<li>ISYS SDK 监控页挂到平台菜单</li>
+<li>数据库监控看板：<strong>阻塞数报警</strong>，并可跳转解锁页</li>
+</ul>
+<h2 id="三、报表调度（mes-quartz-mes-report）"><a href="#三、报表调度（mes-quartz-mes-report）" class="headerlink" title="三、报表调度（mes-quartz &#x2F; mes-report）"></a>三、报表调度（mes-quartz &#x2F; mes-report）</h2><ul>
+<li>报表调度筛选、任务卡片布局与样式</li>
+<li>展示上次执行结果、下次执行时间；状态展示更清晰</li>
+</ul>
+<h2 id="四、菜单、装置选择与其它"><a href="#四、菜单、装置选择与其它" class="headerlink" title="四、菜单、装置选择与其它"></a>四、菜单、装置选择与其它</h2><ul>
+<li>菜单：EOS 菜单 URL 刷新；容器月度运行数据查询与 widget</li>
+<li>装置选择页展示 URL 传入的管理部门条件</li>
+<li>Maven Surefire 插件配置，便于测试执行</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>侧重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>周一</td>
+<td>报表调度 UI &#x2F; 任务卡片</td>
+</tr>
+<tr>
+<td>周二</td>
+<td>Excel 日期转换、<code>.xlsm</code> 导入、菜单同步</td>
+</tr>
+<tr>
+<td>周三～周四</td>
+<td>msr 模板 VLOOKUP &#x2F; 部门筛选 &#x2F; zip 包；TSDB 分锁与连接池</td>
+</tr>
+</tbody></table>
+<p>一句话：模板从「能下能导」推进到「带宏、可查找、可打包准备」；实时库侧把并发访问收成固定池与分锁，调度页则把执行信息补齐到卡片上。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-measure</tag>
+        <tag>mes-rtdb</tag>
+        <tag>周报</tag>
+        <tag>mes-quartz</tag>
       </tags>
   </entry>
   <entry>
@@ -5324,6 +5324,88 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年第 43 周工作小结</title>
+    <url>/2026/10/24/mes-weekly-2026-w43/</url>
+    <content><![CDATA[<img src="/2026/10/24/mes-weekly-2026-w43/cover.png" class="">
+
+<p>本周（10&#x2F;19–10&#x2F;24，合入 master 的非合并提交 <strong>77</strong> 条，非快进合并 <strong>1</strong> 次）主线是把 EOS 流程设计器做到「和 EOS 一致」，并让流程在上线前可模拟自测：周一到周六，<code>mes-nwf</code> 的设计器模型、XML 导出、表达式向导、模拟器轮番推进，周四合入 <code>feature/eos-nwf-setup-wizard</code>。文件改动集中在 <code>mes-workflow</code>（<code>mes-nwf</code> 311 个、<code>eos-nwf-web</code> 58 个），其次是 <code>mes-security</code>、<code>mes-core</code>、<code>mes-process-interlock</code>、<code>mes-quartz</code>、<code>mes-process-card</code>。</p>
+<h2 id="一、NWF-XML-对齐-EOS"><a href="#一、NWF-XML-对齐-EOS" class="headerlink" title="一、NWF XML 对齐 EOS"></a>一、NWF XML 对齐 EOS</h2><p>设计器产出的流程定义要和 EOS 客户端生成的一致，本周把差异一条条收掉了：</p>
+<ul>
+<li><code>CustomizedBtns</code> 输出位置对齐 EOS，置于 <code>MultiWorkItemSet</code> 之后、<code>InformSetting</code> 之前</li>
+<li><code>EnableTerminate=false</code> 时不再写出 <code>TerminateConditionC</code> &#x2F; <code>TerminateConditionE</code>；<code>AllowRollBack=false</code> 时不再写出 <code>RbRemarksC</code> &#x2F; <code>RbRemarksE</code> &#x2F; <code>RollBackTrigEvent</code></li>
+<li>保存时保留 <code>ProcParams</code> 参数列表，避免存储过程参数丢失；版本比对也不再输出空白参与者属性</li>
+<li>去掉列表容器样板 <code>Description</code>，但保留 <code>ProcessViewerList</code></li>
+<li>修正换行解析与序列化，处理表达式转义时丢失 EOS 表名分区后缀的问题</li>
+<li>发布版本号改为「同名流程最大版本 +1」，并把版本状态判断与文案统一到一处</li>
+</ul>
+<h2 id="二、流程模拟器（本周从零到可用）"><a href="#二、流程模拟器（本周从零到可用）" class="headerlink" title="二、流程模拟器（本周从零到可用）"></a>二、流程模拟器（本周从零到可用）</h2><p>周三起新增流程模拟测试页，随后几天几乎每天补一层：</p>
+<ul>
+<li>单据字段可预填生成单据定义，也能直接从业务表头数据填充；录入时同步中英字段别名，同一条传递线上的中英同义字段自动合并</li>
+<li>表达式求值覆盖 <code>iif</code> &#x2F; <code>runsql</code> &#x2F; <code>GetXm</code> &#x2F; <code>GetXmValueArray</code> &#x2F; <code>djicount</code>，并支持 <code>DjDy</code> 中文解析；修掉了 Pascal 字符串拼接（<code>+</code> 与 <code>&amp;</code>）求值错误</li>
+<li>审批人校验会展开角色成员、判断审批人是否可取；左侧展示传递线判定并可折叠</li>
+<li>分支对齐 <code>splitMode=or</code> 多路分支；排除审批人视图中 <code>dbo.uf_*</code> 被误抽为业务字段</li>
+<li>回退能力增强：动态显示终止活动与回退轨迹、支持终止其它待办实例、审批结果处理</li>
+<li>有版本管理与模拟器按钮图标；页面高度随窗口自适应</li>
+<li>去掉模拟外层事务，避免异常被吞导致提交失败；加载单据字段时改为挂起外层事务</li>
+</ul>
+<h2 id="三、表达式向导与审批人配置"><a href="#三、表达式向导与审批人配置" class="headerlink" title="三、表达式向导与审批人配置"></a>三、表达式向导与审批人配置</h2><ul>
+<li>向导窗口放大并支持函数搜索，自定义函数可维护、可加载多示例；业务实例描述与业务详细描述接入向导</li>
+<li>支持选择其它 EOS 单据字段，并可自动生成英文表达式</li>
+<li>审批人改为配置表驱动的 <code>uf_*</code> 函数并配套维护页，补充采购付款申请节点的审批人函数与映射</li>
+<li>测试单据&#x2F;模拟填单排除审批人视图与其他表字段</li>
+</ul>
+<h2 id="四、EOS-安装向导与独立前端"><a href="#四、EOS-安装向导与独立前端" class="headerlink" title="四、EOS 安装向导与独立前端"></a>四、EOS 安装向导与独立前端</h2><ul>
+<li>新增安装向导与角色权限初始化；支持配置系统库&#x2F;用户库并把映射落盘到 <code>schema.properties</code></li>
+<li>周四合入后立刻修了配置覆盖、库映射与安全问题</li>
+<li>新增 <code>eos-nwf-web</code>：以 EOS public token 作为身份，映射到 MES 角色权限，流程设计器有了独立入口</li>
+</ul>
+<h2 id="五、权限与系统"><a href="#五、权限与系统" class="headerlink" title="五、权限与系统"></a>五、权限与系统</h2><ul>
+<li>用户详情的数据权限改为按「被查看用户的实际授权」返回，不再按当前登录人</li>
+<li>用户详情的工作组信息改为展示该用户拥有权限的工作组；补充用户组查询接口与页面联动</li>
+<li>EOS 单据设计器：单据字段类型对齐 EOS 项目类型；生成单据必须先选目录；支持拖动单据到目录调整分类</li>
+</ul>
+<h2 id="六、支线与现场问题"><a href="#六、支线与现场问题" class="headerlink" title="六、支线与现场问题"></a>六、支线与现场问题</h2><ul>
+<li><code>mes-process-interlock</code>：<code>CardSteadyRateService</code> 新增 <code>calculateStabilityMetrics</code>（装置三率），补了 08:00 时间窗的单元测试；另补充动力站综合指标计算公式文档</li>
+<li><code>mes-process-card</code>：正式环境指标变更定时器持续报 <code>NonUniqueResultException</code>——<code>PROCESS_CARDB</code> 中同一 <code>SOURCE_ID</code> 同时对应公司级&#x2F;部门级两行，而 <code>findBySourceId</code> 返回单实体。改为按「来源 + 指标等级」精确定位，新增分支做幂等，0&#x2F;多条时记录明细并保留变更单状态，顺带增强任务异常日志；已出热补丁包</li>
+<li><code>mes-quartz</code>：定时任务日志跨应用读取改造，修复平台查看日志时提示文件不存在</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>10&#x2F;19 一</th>
+<th>10&#x2F;20 二</th>
+<th>10&#x2F;21 三</th>
+<th>10&#x2F;22 四</th>
+<th>10&#x2F;23 五</th>
+<th>10&#x2F;24 六</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧重</td>
+<td>单据字段预填、EOS 单据目录与字段类型</td>
+<td>模拟求值 <code>iif</code>&#x2F;<code>runsql</code>&#x2F;<code>GetXm</code>、表达式向导</td>
+<td>模拟器回退轨迹、多工作项集、<code>eos-nwf-web</code></td>
+<td>安装向导合入、表达式向导选它单字段、用户组权限</td>
+<td>XML 对齐 EOS 细节、分区后缀</td>
+<td>指标变更 <code>NonUniqueResultException</code>、任务日志</td>
+</tr>
+</tbody></table>
+<p>一句话：设计器先把「写出来的 XML 要像 EOS 写的」这件事做完，再给设计师一个能自己跑流程的模拟器，流程上线前的验证不再只靠人肉推演。</p>
+<p>下周待办：继续收口模拟器的边界场景（多工作项集、动态回退），把 NWF 遗留分支（转场属性、备注、单据定义）逐个合入并回归。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-nwf</tag>
+        <tag>周报</tag>
+        <tag>mes-workflow</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年第 45 周工作小结</title>
     <url>/2026/11/07/mes-weekly-2026-w45/</url>
     <content><![CDATA[<img src="/2026/11/07/mes-weekly-2026-w45/cover.png" class="">
@@ -5407,85 +5489,99 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 43 周工作小结</title>
-    <url>/2026/10/24/mes-weekly-2026-w43/</url>
-    <content><![CDATA[<img src="/2026/10/24/mes-weekly-2026-w43/cover.png" class="">
+    <title>MES 2026 年第 47 周工作小结</title>
+    <url>/2026/11/21/mes-weekly-2026-w47/</url>
+    <content><![CDATA[<img src="/2026/11/21/mes-weekly-2026-w47/cover.png" class="">
 
-<p>本周（10&#x2F;19–10&#x2F;24，合入 master 的非合并提交 <strong>77</strong> 条，非快进合并 <strong>1</strong> 次）主线是把 EOS 流程设计器做到「和 EOS 一致」，并让流程在上线前可模拟自测：周一到周六，<code>mes-nwf</code> 的设计器模型、XML 导出、表达式向导、模拟器轮番推进，周四合入 <code>feature/eos-nwf-setup-wizard</code>。文件改动集中在 <code>mes-workflow</code>（<code>mes-nwf</code> 311 个、<code>eos-nwf-web</code> 58 个），其次是 <code>mes-security</code>、<code>mes-core</code>、<code>mes-process-interlock</code>、<code>mes-quartz</code>、<code>mes-process-card</code>。</p>
-<h2 id="一、NWF-XML-对齐-EOS"><a href="#一、NWF-XML-对齐-EOS" class="headerlink" title="一、NWF XML 对齐 EOS"></a>一、NWF XML 对齐 EOS</h2><p>设计器产出的流程定义要和 EOS 客户端生成的一致，本周把差异一条条收掉了：</p>
+<p>本周（11&#x2F;16–11&#x2F;21，共 <strong>44</strong> 条提交：<code>master</code> 24 条、<code>feature/dispatching-eos-workflow</code> 分支 20 条尚未合入）触达 240 个文件、约 +1.46 万 &#x2F; -1.2 千行。主线只有一条——<strong>把调度指令真正接进 EOS 原生工作流</strong>，围绕它铺开的是审批人表达式、审批进度组件、审批组独立模块；其余是 EOS 工作流设计器合入 master、跨应用错误汇总、交接班 Word 导出细修和 POI 5 升级。改动集中在 <code>mes-dispatching</code>（78 个文件）、<code>mes-workflow</code>（57）、<code>mes-operation</code>（22）、<code>mes-security</code>（17）。</p>
+<h2 id="一、调度指令接入-EOS-原生工作流（主线，仍在分支）"><a href="#一、调度指令接入-EOS-原生工作流（主线，仍在分支）" class="headerlink" title="一、调度指令接入 EOS 原生工作流（主线，仍在分支）"></a>一、调度指令接入 EOS 原生工作流（主线，仍在分支）</h2><p>这一块占了本周近一半工作量，从「单据怎么拆」一路做到「审批进度怎么显示」：</p>
 <ul>
-<li><code>CustomizedBtns</code> 输出位置对齐 EOS，置于 <code>MultiWorkItemSet</code> 之后、<code>InformSetting</code> 之前</li>
-<li><code>EnableTerminate=false</code> 时不再写出 <code>TerminateConditionC</code> &#x2F; <code>TerminateConditionE</code>；<code>AllowRollBack=false</code> 时不再写出 <code>RbRemarksC</code> &#x2F; <code>RbRemarksE</code> &#x2F; <code>RollBackTrigEvent</code></li>
-<li>保存时保留 <code>ProcParams</code> 参数列表，避免存储过程参数丢失；版本比对也不再输出空白参与者属性</li>
-<li>去掉列表容器样板 <code>Description</code>，但保留 <code>ProcessViewerList</code></li>
-<li>修正换行解析与序列化，处理表达式转义时丢失 EOS 表名分区后缀的问题</li>
-<li>发布版本号改为「同名流程最大版本 +1」，并把版本状态判断与文案统一到一处</li>
+<li><strong>单据拆分</strong>：事业部指令 &#x2F; 计划调度部指令拆成两个 EOS 单据，MES 侧实体回退到原来的旧三表；配套脚本一并入库——<code>eos_dispatching_instruction_split_views.sql</code>、<code>split_djdy</code> &#x2F; <code>split_xmdy</code> 视图、<code>add_eos_columns</code>，外加 <code>no_ddl_plan.md</code> 与 <code>view_gate_check.md</code> 两份方案&#x2F;核验说明，先保证「不动 DDL 也能切」</li>
+<li><strong>引擎切换</strong>：调度工作流改用 EOS nwf，开关置为 <code>enabled: true</code>；旧版 Flowable 定义同时留档作对照，方便回退</li>
+<li><strong>审批人表达式</strong>：<code>runsql</code> + <code>uf_get_wf_spyh</code> 两级取人落地，SQL 放在 <code>mes-nwf/doc/nwf_uf_wf_spyh.sql</code>、<code>nwf_uf_wf_spyh_expr_func.sql</code>；两份 BPMN（事业部指令审批、计划调度部指令审批）与 <code>nwf_processtype_dispatching.sql</code> 注册脚本入库</li>
+<li><strong>审批进度组件</strong>：新增 <code>NwfFlowProgressService</code> &#x2F; <code>Impl</code> 与通用前端组件 <code>nwf-flow-progress.js</code>（337 行）&#x2F; <code>.css</code>（141 行），六个调度单据页面（事业部&#x2F;计划调度部 × 编辑、待审批、已完成）统一接入，顺手删掉原来各页面重复的 132 行状态拼装逻辑</li>
+<li><strong>列表体验</strong>：待审批状态下拉补「提交中」，状态筛选真正生效；待审批 &#x2F; 已完成列表默认按 ID 倒序，新数据不再被挤到末页</li>
 </ul>
-<h2 id="二、流程模拟器（本周从零到可用）"><a href="#二、流程模拟器（本周从零到可用）" class="headerlink" title="二、流程模拟器（本周从零到可用）"></a>二、流程模拟器（本周从零到可用）</h2><p>周三起新增流程模拟测试页，随后几天几乎每天补一层：</p>
+<h2 id="二、EOS-工作流设计器增强并合入-master"><a href="#二、EOS-工作流设计器增强并合入-master" class="headerlink" title="二、EOS 工作流设计器增强并合入 master"></a>二、EOS 工作流设计器增强并合入 master</h2><p><code>feature/eos-nwf-graph-design</code> 周五合入 master（+1300 行量级）：</p>
 <ul>
-<li>单据字段可预填生成单据定义，也能直接从业务表头数据填充；录入时同步中英字段别名，同一条传递线上的中英同义字段自动合并</li>
-<li>表达式求值覆盖 <code>iif</code> &#x2F; <code>runsql</code> &#x2F; <code>GetXm</code> &#x2F; <code>GetXmValueArray</code> &#x2F; <code>djicount</code>，并支持 <code>DjDy</code> 中文解析；修掉了 Pascal 字符串拼接（<code>+</code> 与 <code>&amp;</code>）求值错误</li>
-<li>审批人校验会展开角色成员、判断审批人是否可取；左侧展示传递线判定并可折叠</li>
-<li>分支对齐 <code>splitMode=or</code> 多路分支；排除审批人视图中 <code>dbo.uf_*</code> 被误抽为业务字段</li>
-<li>回退能力增强：动态显示终止活动与回退轨迹、支持终止其它待办实例、审批结果处理</li>
-<li>有版本管理与模拟器按钮图标；页面高度随窗口自适应</li>
-<li>去掉模拟外层事务，避免异常被吞导致提交失败；加载单据字段时改为挂起外层事务</li>
+<li><strong>AI 增量改图协议</strong>：设计器与 AI 之间改成按 ops 增量提交，不再整图覆盖，落盘走新写的 <code>NwfGraphOpsApplier</code>，配单测兜底</li>
+<li><strong>拓扑编辑增强</strong>：拓扑变化后自动清理失效诊断（stale diagnostics pruning），画布不会残留已经对不上的提示</li>
+<li>打包 xml 同步修正，避免新增类没进包</li>
 </ul>
-<h2 id="三、表达式向导与审批人配置"><a href="#三、表达式向导与审批人配置" class="headerlink" title="三、表达式向导与审批人配置"></a>三、表达式向导与审批人配置</h2><ul>
-<li>向导窗口放大并支持函数搜索，自定义函数可维护、可加载多示例；业务实例描述与业务详细描述接入向导</li>
-<li>支持选择其它 EOS 单据字段，并可自动生成英文表达式</li>
-<li>审批人改为配置表驱动的 <code>uf_*</code> 函数并配套维护页，补充采购付款申请节点的审批人函数与映射</li>
-<li>测试单据&#x2F;模拟填单排除审批人视图与其他表字段</li>
+<h2 id="三、审批组独立成模块（mes-workflow-approval）"><a href="#三、审批组独立成模块（mes-workflow-approval）" class="headerlink" title="三、审批组独立成模块（mes-workflow-approval）"></a>三、审批组独立成模块（mes-workflow-approval）</h2><p>从流程节点里的零散配置，抽成独立模块，39 个文件 +4000 行量级：</p>
+<ul>
+<li><strong>三层结构</strong>：审批组类型 &#x2F; 审批组 &#x2F; 审批组成员，controller–dao–entity–service 齐套，配 4 个页面与对应 JS（含类型选择弹层）</li>
+<li><strong>唯一键调整</strong>：审批组编码从全局唯一改为「部门 + 编码」，并给出 <code>wf_approval_group_uk_migrate.sql</code> 迁移脚本</li>
+<li><strong>脚本齐备</strong>：表结构、菜单、种子数据三份 SQL（<code>wf_approval_group_tables</code> &#x2F; <code>_menu</code> &#x2F; <code>_seed</code>）与 README 一并入库</li>
+<li><strong>顺手一处体验修正</strong>：角色&#x2F;用户分组树改为同层按拼音排序、未分组置顶（<code>CategoryTreeSortUtils</code> + 单测）</li>
 </ul>
-<h2 id="四、EOS-安装向导与独立前端"><a href="#四、EOS-安装向导与独立前端" class="headerlink" title="四、EOS 安装向导与独立前端"></a>四、EOS 安装向导与独立前端</h2><ul>
-<li>新增安装向导与角色权限初始化；支持配置系统库&#x2F;用户库并把映射落盘到 <code>schema.properties</code></li>
-<li>周四合入后立刻修了配置覆盖、库映射与安全问题</li>
-<li>新增 <code>eos-nwf-web</code>：以 EOS public token 作为身份，映射到 MES 角色权限，流程设计器有了独立入口</li>
+<h2 id="四、EOS-菜单树节点详情（mes-security-eos）"><a href="#四、EOS-菜单树节点详情（mes-security-eos）" class="headerlink" title="四、EOS 菜单树节点详情（mes-security-eos）"></a>四、EOS 菜单树节点详情（mes-security-eos）</h2><ul>
+<li>树节点选中后可看详情：EOS 侧角色、用户授权（含授权来源）+ 该节点关联的 MES 菜单授权</li>
+<li>新增 <code>EosTreeNodeDetailService</code> &#x2F; <code>Impl</code> 与三个 DTO，11 个文件 +1418 行，含单测</li>
+<li><code>eostree.js</code> 同时补了「打开方式」选项，节点可以按不同入口打开</li>
 </ul>
-<h2 id="五、权限与系统"><a href="#五、权限与系统" class="headerlink" title="五、权限与系统"></a>五、权限与系统</h2><ul>
-<li>用户详情的数据权限改为按「被查看用户的实际授权」返回，不再按当前登录人</li>
-<li>用户详情的工作组信息改为展示该用户拥有权限的工作组；补充用户组查询接口与页面联动</li>
-<li>EOS 单据设计器：单据字段类型对齐 EOS 项目类型；生成单据必须先选目录；支持拖动单据到目录调整分类</li>
+<h2 id="五、日志管理：跨应用错误汇总（errorSummary）"><a href="#五、日志管理：跨应用错误汇总（errorSummary）" class="headerlink" title="五、日志管理：跨应用错误汇总（errorSummary）"></a>五、日志管理：跨应用错误汇总（errorSummary）</h2><ul>
+<li><code>mes-core</code> 定义 SPI <code>JobFailureLogProvider</code>，<code>mes-quartz</code> 侧用 <code>QuartzJobFailureLogProvider</code> 实现，定时任务失败能被统一收集</li>
+<li>日志管理页新增跨应用错误汇总视图，<code>SysLogFileServiceImpl</code> 主体 +543 行，前后端与使用说明同步补齐</li>
+<li>两侧都带单测（206 行 &#x2F; 118 行），后续其它应用接新 provider 即可扩展</li>
 </ul>
-<h2 id="六、支线与现场问题"><a href="#六、支线与现场问题" class="headerlink" title="六、支线与现场问题"></a>六、支线与现场问题</h2><ul>
-<li><code>mes-process-interlock</code>：<code>CardSteadyRateService</code> 新增 <code>calculateStabilityMetrics</code>（装置三率），补了 08:00 时间窗的单元测试；另补充动力站综合指标计算公式文档</li>
-<li><code>mes-process-card</code>：正式环境指标变更定时器持续报 <code>NonUniqueResultException</code>——<code>PROCESS_CARDB</code> 中同一 <code>SOURCE_ID</code> 同时对应公司级&#x2F;部门级两行，而 <code>findBySourceId</code> 返回单实体。改为按「来源 + 指标等级」精确定位，新增分支做幂等，0&#x2F;多条时记录明细并保留变更单状态，顺带增强任务异常日志；已出热补丁包</li>
-<li><code>mes-quartz</code>：定时任务日志跨应用读取改造，修复平台查看日志时提示文件不存在</li>
+<h2 id="六、交接班与-Word-导出（mes-operation）"><a href="#六、交接班与-Word-导出（mes-operation）" class="headerlink" title="六、交接班与 Word 导出（mes-operation）"></a>六、交接班与 Word 导出（mes-operation）</h2><ul>
+<li><strong>班次时间</strong>：Word 导出按班次计算班次时间起止时段，展示格式统一为 <code>yyyy年MM月dd日HH:mm — yyyy年MM月dd日HH:mm</code>，占位符一并补齐</li>
+<li><strong>单元格边距</strong>：新增 <code>DocxTableCellMarginUtil</code>（含单测），给导出表格补最小上下边距，多行内容不再贴着上下边框；页面上下边距统一 112 dxa</li>
+<li><strong>填报列表</strong>：新增日志模版树，默认按「日志日期 + id」倒排</li>
+<li><strong>页面</strong>：编辑页限制最大宽度，宽屏下不再拉满</li>
+</ul>
+<h2 id="七、报表与基础设施"><a href="#七、报表与基础设施" class="headerlink" title="七、报表与基础设施"></a>七、报表与基础设施</h2><ul>
+<li><strong>报表定时</strong>：新增「下载模版」动作，配权限 SQL <code>rptschedule_download_perm.sql</code> 与菜单项；模板处理与日期选择一并增强</li>
+<li><strong>POI 升级</strong>：4.1.2 → 5.2.5（<code>feature/poi-5-upgrade</code> 合入 master，19 个文件），父 POM 统一版本，<code>mes-core</code> &#x2F; <code>mes-plan</code> &#x2F; <code>mes-report</code> 三处适配，实施方案另存 <code>doc/POI-5.2.5升级实施方案.md</code></li>
+<li><strong>构建与仓库</strong>：修正打包 xml；<code>.gitignore</code> 忽略本地临时 SQL 导出、SQL 方言脚本与 <code>jqgrid-fork</code> 产物目录</li>
+</ul>
+<h2 id="八、事业部指令区域选择弹层"><a href="#八、事业部指令区域选择弹层" class="headerlink" title="八、事业部指令区域选择弹层"></a>八、事业部指令区域选择弹层</h2><ul>
+<li><code>areaselect</code> 页面从 <code>mes-web</code> 移到 <code>mes-factory</code>，修掉弹层 404，并修复双击选行</li>
+<li>事业部下拉列表无数据：在 <code>mes-factory</code> 侧新增本模块事业部接口，不再跨模块取数</li>
 </ul>
 <h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
 <thead>
 <tr>
 <th>日期</th>
-<th>10&#x2F;19 一</th>
-<th>10&#x2F;20 二</th>
-<th>10&#x2F;21 三</th>
-<th>10&#x2F;22 四</th>
-<th>10&#x2F;23 五</th>
-<th>10&#x2F;24 六</th>
+<th>11&#x2F;16 一</th>
+<th>11&#x2F;17 二</th>
+<th>11&#x2F;18 三</th>
+<th>11&#x2F;19 四</th>
+<th>11&#x2F;20 五</th>
+<th>11&#x2F;21 六</th>
 </tr>
 </thead>
 <tbody><tr>
+<td>提交</td>
+<td>1</td>
+<td>8</td>
+<td>6</td>
+<td>5</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr>
 <td>侧重</td>
-<td>单据字段预填、EOS 单据目录与字段类型</td>
-<td>模拟求值 <code>iif</code>&#x2F;<code>runsql</code>&#x2F;<code>GetXm</code>、表达式向导</td>
-<td>模拟器回退轨迹、多工作项集、<code>eos-nwf-web</code></td>
-<td>安装向导合入、表达式向导选它单字段、用户组权限</td>
-<td>XML 对齐 EOS 细节、分区后缀</td>
-<td>指标变更 <code>NonUniqueResultException</code>、任务日志</td>
+<td>指令单据拆分 EOS 化、MES 实体回退旧三表</td>
+<td>调度工作流切 nwf、审批人表达式、审批组模块落地</td>
+<td>交接班 Word 班次时段、报表定时下载模版</td>
+<td>POI 5 升级合入、分组树拼音排序、EOS 节点详情</td>
+<td>交接班模版树、错误汇总 errorSummary、Word 边距</td>
+<td>设计器增量改图合入 master、审批进度组件、弹层 404 收尾</td>
 </tr>
 </tbody></table>
-<p>一句话：设计器先把「写出来的 XML 要像 EOS 写的」这件事做完，再给设计师一个能自己跑流程的模拟器，流程上线前的验证不再只靠人肉推演。</p>
-<p>下周待办：继续收口模拟器的边界场景（多工作项集、动态回退），把 NWF 遗留分支（转场属性、备注、单据定义）逐个合入并回归。</p>
+<p>一句话：本周把「调度指令走 EOS 工作流」从单据拆分一路推到审批进度可视化，设计器侧完成 AI 增量改图协议并合入；大量工作花在脚本、方案文档和组件复用上，而不是页面本身。</p>
+<p>下周待办：<code>feature/dispatching-eos-workflow</code> 合入 master 并在现场跑一轮完整审批；审批进度组件推广到其余单据类型；POI 5 升级后交接班 &#x2F; 计划导出模板现场核对；错误汇总按应用继续接 provider。</p>
 ]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>mes-nwf</tag>
+        <tag>eos-nwf</tag>
         <tag>周报</tag>
-        <tag>mes-workflow</tag>
+        <tag>mes-dispatching</tag>
+        <tag>mes-workflow-approval</tag>
+        <tag>poi-5</tag>
       </tags>
   </entry>
   <entry>
@@ -6291,6 +6387,17 @@
       </categories>
   </entry>
   <entry>
+    <title>浙石化序</title>
+    <url>/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/</url>
+    <content><![CDATA[<img src="/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/cover.svg" class="">
+
+<p>浙东形胜，三衢古郡，舟山新府。襟东海而带杭湾，控岛链而引巨舶。物华天宝，原油映碧海之光;人杰地灵，工匠聚寰宇之智。雄州雾列，塔器参天;货积云屯，管道织地。时维仲夏，序属清和，掌舵人邀宾朋于鱼山，展宏图于海隅。群贤毕至，少长成集，观此化工新城，敢竭鄙诚，恭疏短引。<br>若夫巨浸茫茫，沧波浩荡。昔者荒礁寂寥，渔火零星;今朝钢构峥，银灯璀璨。削峰填壑，六载功成;跨海连洲，百里势就。银罐如林，贮寰球之黑金;铁轨似弦，奏工业之强音。裂解装置耸若剑阁，催化高塔峻比雷峰。火炬凌雪，夜燃不灭之<br>炬;码头枕浪，朝发万吨之舟。<br>至若生产之盛，则见管道蟠空，银蛇舞壑;仪表星罗，明眸察微。中央控室，决胜千里之外;智能系统，运筹方寸之间。<br>原油分馏，轻质化而为汽柴;分子重构，烯烃聚而成塑胶。芳烃织锦衣之梦，PX解化纤之渴。硫黄变废为宝，尾气点石成金。<br>节能减排，树绿色标杆;循环利用，开生态新篇。若乃创新之道，院十工作站藏龙卧虎，博十后基地起凤腾蛟。专利千项，破外邦之垄断;标准百家，立行业之丰泉。纳米催化，巧夺造化;智能炼厂，智领未来。校企联姻，产学研一体;中外合作，技贸融三通。斯诚东海之硅谷，实乃化工之殿<br>早:嗟乎!石化兴衰，关乎国运。昔闻大庆精神，铁人泣血;今见浙石气象，海匠呕心。老牌炼厂，困陈规而式微;新兴基地，乘东风而崛起。屈子求索，路漫漫其修远;愚公移山，志巍巍而不改。岂效守成之辈，坐享其成?敢为天下先，方兄英雄色。<br>掌舵人，精神抖擞，壮志凌云。掌千亿之资，立百年之业。创新驱动，布新局如弈棋;安全为本，守红线若履冰。绿色低碳，岂止合规达标?数字智能，更求行业引领。呜呯!碧海蓝天，岂与黑烟共存?金山银山，终须绿水相伴。所赖转型及时，未雨绸缪。<br>敢竭鄙怀，恭疏短引。一言均赋，四韵俱成:鱼山螺岛起宏图，钢构连云海气殊。裂解千钧轻似羽，合成万象妙如珠。智能已破重洋术，绿色新开双碳途。莫道化工皆浊物，今看白舞银炉。</p>
+]]></content>
+      <categories>
+        <category>生活</category>
+      </categories>
+  </entry>
+  <entry>
     <title>查看电脑的电池状态</title>
     <url>/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/</url>
     <content><![CDATA[<p>没有特殊软件的情况下，使用powershell命令生成电池使用情况报告</p>
@@ -6310,15 +6417,76 @@
       </categories>
   </entry>
   <entry>
-    <title>浙石化序</title>
-    <url>/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/</url>
-    <content><![CDATA[<img src="/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/cover.svg" class="">
+    <title>瘦身密码（一）：中国式发福图鉴——14亿人的体重失控现场</title>
+    <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/</url>
+    <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/cover.svg" class="">
 
-<p>浙东形胜，三衢古郡，舟山新府。襟东海而带杭湾，控岛链而引巨舶。物华天宝，原油映碧海之光;人杰地灵，工匠聚寰宇之智。雄州雾列，塔器参天;货积云屯，管道织地。时维仲夏，序属清和，掌舵人邀宾朋于鱼山，展宏图于海隅。群贤毕至，少长成集，观此化工新城，敢竭鄙诚，恭疏短引。<br>若夫巨浸茫茫，沧波浩荡。昔者荒礁寂寥，渔火零星;今朝钢构峥，银灯璀璨。削峰填壑，六载功成;跨海连洲，百里势就。银罐如林，贮寰球之黑金;铁轨似弦，奏工业之强音。裂解装置耸若剑阁，催化高塔峻比雷峰。火炬凌雪，夜燃不灭之<br>炬;码头枕浪，朝发万吨之舟。<br>至若生产之盛，则见管道蟠空，银蛇舞壑;仪表星罗，明眸察微。中央控室，决胜千里之外;智能系统，运筹方寸之间。<br>原油分馏，轻质化而为汽柴;分子重构，烯烃聚而成塑胶。芳烃织锦衣之梦，PX解化纤之渴。硫黄变废为宝，尾气点石成金。<br>节能减排，树绿色标杆;循环利用，开生态新篇。若乃创新之道，院十工作站藏龙卧虎，博十后基地起凤腾蛟。专利千项，破外邦之垄断;标准百家，立行业之丰泉。纳米催化，巧夺造化;智能炼厂，智领未来。校企联姻，产学研一体;中外合作，技贸融三通。斯诚东海之硅谷，实乃化工之殿<br>早:嗟乎!石化兴衰，关乎国运。昔闻大庆精神，铁人泣血;今见浙石气象，海匠呕心。老牌炼厂，困陈规而式微;新兴基地，乘东风而崛起。屈子求索，路漫漫其修远;愚公移山，志巍巍而不改。岂效守成之辈，坐享其成?敢为天下先，方兄英雄色。<br>掌舵人，精神抖擞，壮志凌云。掌千亿之资，立百年之业。创新驱动，布新局如弈棋;安全为本，守红线若履冰。绿色低碳，岂止合规达标?数字智能，更求行业引领。呜呯!碧海蓝天，岂与黑烟共存?金山银山，终须绿水相伴。所赖转型及时，未雨绸缪。<br>敢竭鄙怀，恭疏短引。一言均赋，四韵俱成:鱼山螺岛起宏图，钢构连云海气殊。裂解千钧轻似羽，合成万象妙如珠。智能已破重洋术，绿色新开双碳途。莫道化工皆浊物，今看白舞银炉。</p>
+<p>近三十年，中国人以惊人速度「胖」了起来。据《中国居民营养与慢性病状况报告（2020）》，成年居民超重率 34.3%、肥胖率 16.4%——<strong>每 2 个成年人就有 1 人面临超重&#x2F;肥胖威胁</strong>。</p>
+<p>更令人警醒的是增速：1989 年中国超重人口约 1.67 亿，2009 年增至 5.29 亿，20 年间每天约增加 4.9 万人，年均增长率 10.8%，超过同期 GDP 增速。《柳叶刀》估算，2021 年全球超重&#x2F;肥胖成年人 21.1 亿，中国以 4.02 亿居首；预计到 2050 年，全球将有超过一半成年人超重&#x2F;肥胖。</p>
+<p>若以腰围衡量腹型肥胖，2009 年中国腹型肥胖人口约 6.7 亿，超过欧美总和。李新华等团队在《柳叶刀》发表的研究显示，2004～2018 年间，18～69 岁人群标准化平均 BMI 从 22.7 升至 24.4 kg&#x2F;m²，肥胖患病率（BMI≥30）从 3.1% 升至 8.1%。2018 年肥胖人数约 8500 万，是 2004 年的三倍。</p>
+<h2 id="谁更容易发胖？"><a href="#谁更容易发胖？" class="headerlink" title="谁更容易发胖？"></a>谁更容易发胖？</h2><p>肥胖增长并非均匀分布，城乡、性别、年龄各有特点：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>主要趋势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>城乡</strong></td>
+<td>2010 年前城市高于农村；此后农村女性 BMI 增速快于城市，2018 年农村女性已超过城市</td>
+</tr>
+<tr>
+<td><strong>性别</strong></td>
+<td>2004 年男性低于女性，2018 年完全逆转，男性增速更快</td>
+</tr>
+<tr>
+<td><strong>年龄</strong></td>
+<td>女性随年龄升高至 50 岁；男性 30～49 岁为高峰</td>
+</tr>
+<tr>
+<td><strong>儿童</strong></td>
+<td>与 1985 年比，2014 年 7～18 岁学生肥胖患病率增长 54.8 倍</td>
+</tr>
+<tr>
+<td><strong>老年人</strong></td>
+<td>2011～2015 年超重率 29.2%→33.2%，中心性肥胖 58.3%→63.9%</td>
+</tr>
+</tbody></table>
+<h2 id="肥胖正在吃掉你的存款"><a href="#肥胖正在吃掉你的存款" class="headerlink" title="肥胖正在吃掉你的存款"></a>肥胖正在吃掉你的存款</h2><p>肥胖已从个人问题演变为国家危机。2024 年 6 月，国家卫生健康委联合 16 部门启动「体重管理年」活动，推动慢病防治关口前移。</p>
+<p><strong>健康代价：</strong></p>
+<ul>
+<li>近 20 年高血压患病率 19%→28%，糖尿病约 3%→13%</li>
+<li>2018 年糖尿病及前期患病率合计约 51%，知晓率、治疗率、控制率均偏低</li>
+<li>预测 2030 年成人超重&#x2F;肥胖率或达 70.5%</li>
+</ul>
+<p><strong>经济代价：</strong></p>
+<ul>
+<li>2030 年归因于超重&#x2F;肥胖的医疗费用预计约 4180 亿元，约占全国医疗费用 22%</li>
+<li>超重&#x2F;肥胖对全球经济影响占 GDP 2.4%，2035 年预计升至更高</li>
+<li>肥胖还带来间接损失：工作效率下降、请假增多、就业机会受影响（「体型歧视」）</li>
+</ul>
+<p>研究还发现，肥胖与收入的关系并非线性——<strong>中等收入人群肥胖风险反而最高</strong>；农村高收入男性、高教育男性肥胖关联更强，而女性高教育与肥胖呈负相关。</p>
+<h2 id="腰围比体重更值得警惕"><a href="#腰围比体重更值得警惕" class="headerlink" title="腰围比体重更值得警惕"></a>腰围比体重更值得警惕</h2><p>BMI 虽常用，但有盲区：不区分肌肉与脂肪、不反映脂肪分布。腹型肥胖（苹果型）风险远高于梨型：</p>
+<ul>
+<li>男性腰围 ≥90 cm、女性 ≥85 cm，即存在腹型肥胖风险</li>
+<li>内脏脂肪升高甘油三酯、胆固醇，促动脉粥样硬化</li>
+<li>干扰胰岛素作用，显著增加 2 型糖尿病风险</li>
+<li>与结直肠癌、子宫内膜癌等多种癌症相关</li>
+<li>压迫横膈膜，引发睡眠呼吸暂停；加重关节负担</li>
+</ul>
+<p><strong>建议：</strong> 除定期测 BMI 外，务必关注腰围和腰臀比（亚洲男性上限 0.9，女性 0.8）。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>肥胖威胁的不只是外形，更是心血管、代谢、呼吸、骨骼乃至心理的全方位健康。2024 年「体重管理年」与「九体医学健康中国计划」的推进，标志着体重管理正从「一刀切节食」走向<strong>个体化、科学化、中西医协同</strong>的新阶段。</p>
+<p>下一篇，我们将拆解「脂肪工厂」——脂肪从何而来，以及什么才是科学的减肥马拉松。</p>
 ]]></content>
       <categories>
         <category>生活</category>
       </categories>
+      <tags>
+        <tag>健康</tag>
+        <tag>体重管理</tag>
+        <tag>九体医学</tag>
+      </tags>
   </entry>
   <entry>
     <title>瘦身密码（三）：九体医学入门——解锁你的体质密码</title>
@@ -6425,78 +6593,6 @@
         <tag>健康</tag>
         <tag>九体医学</tag>
         <tag>中医体质</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>瘦身密码（一）：中国式发福图鉴——14亿人的体重失控现场</title>
-    <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/</url>
-    <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/cover.svg" class="">
-
-<p>近三十年，中国人以惊人速度「胖」了起来。据《中国居民营养与慢性病状况报告（2020）》，成年居民超重率 34.3%、肥胖率 16.4%——<strong>每 2 个成年人就有 1 人面临超重&#x2F;肥胖威胁</strong>。</p>
-<p>更令人警醒的是增速：1989 年中国超重人口约 1.67 亿，2009 年增至 5.29 亿，20 年间每天约增加 4.9 万人，年均增长率 10.8%，超过同期 GDP 增速。《柳叶刀》估算，2021 年全球超重&#x2F;肥胖成年人 21.1 亿，中国以 4.02 亿居首；预计到 2050 年，全球将有超过一半成年人超重&#x2F;肥胖。</p>
-<p>若以腰围衡量腹型肥胖，2009 年中国腹型肥胖人口约 6.7 亿，超过欧美总和。李新华等团队在《柳叶刀》发表的研究显示，2004～2018 年间，18～69 岁人群标准化平均 BMI 从 22.7 升至 24.4 kg&#x2F;m²，肥胖患病率（BMI≥30）从 3.1% 升至 8.1%。2018 年肥胖人数约 8500 万，是 2004 年的三倍。</p>
-<h2 id="谁更容易发胖？"><a href="#谁更容易发胖？" class="headerlink" title="谁更容易发胖？"></a>谁更容易发胖？</h2><p>肥胖增长并非均匀分布，城乡、性别、年龄各有特点：</p>
-<table>
-<thead>
-<tr>
-<th>维度</th>
-<th>主要趋势</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>城乡</strong></td>
-<td>2010 年前城市高于农村；此后农村女性 BMI 增速快于城市，2018 年农村女性已超过城市</td>
-</tr>
-<tr>
-<td><strong>性别</strong></td>
-<td>2004 年男性低于女性，2018 年完全逆转，男性增速更快</td>
-</tr>
-<tr>
-<td><strong>年龄</strong></td>
-<td>女性随年龄升高至 50 岁；男性 30～49 岁为高峰</td>
-</tr>
-<tr>
-<td><strong>儿童</strong></td>
-<td>与 1985 年比，2014 年 7～18 岁学生肥胖患病率增长 54.8 倍</td>
-</tr>
-<tr>
-<td><strong>老年人</strong></td>
-<td>2011～2015 年超重率 29.2%→33.2%，中心性肥胖 58.3%→63.9%</td>
-</tr>
-</tbody></table>
-<h2 id="肥胖正在吃掉你的存款"><a href="#肥胖正在吃掉你的存款" class="headerlink" title="肥胖正在吃掉你的存款"></a>肥胖正在吃掉你的存款</h2><p>肥胖已从个人问题演变为国家危机。2024 年 6 月，国家卫生健康委联合 16 部门启动「体重管理年」活动，推动慢病防治关口前移。</p>
-<p><strong>健康代价：</strong></p>
-<ul>
-<li>近 20 年高血压患病率 19%→28%，糖尿病约 3%→13%</li>
-<li>2018 年糖尿病及前期患病率合计约 51%，知晓率、治疗率、控制率均偏低</li>
-<li>预测 2030 年成人超重&#x2F;肥胖率或达 70.5%</li>
-</ul>
-<p><strong>经济代价：</strong></p>
-<ul>
-<li>2030 年归因于超重&#x2F;肥胖的医疗费用预计约 4180 亿元，约占全国医疗费用 22%</li>
-<li>超重&#x2F;肥胖对全球经济影响占 GDP 2.4%，2035 年预计升至更高</li>
-<li>肥胖还带来间接损失：工作效率下降、请假增多、就业机会受影响（「体型歧视」）</li>
-</ul>
-<p>研究还发现，肥胖与收入的关系并非线性——<strong>中等收入人群肥胖风险反而最高</strong>；农村高收入男性、高教育男性肥胖关联更强，而女性高教育与肥胖呈负相关。</p>
-<h2 id="腰围比体重更值得警惕"><a href="#腰围比体重更值得警惕" class="headerlink" title="腰围比体重更值得警惕"></a>腰围比体重更值得警惕</h2><p>BMI 虽常用，但有盲区：不区分肌肉与脂肪、不反映脂肪分布。腹型肥胖（苹果型）风险远高于梨型：</p>
-<ul>
-<li>男性腰围 ≥90 cm、女性 ≥85 cm，即存在腹型肥胖风险</li>
-<li>内脏脂肪升高甘油三酯、胆固醇，促动脉粥样硬化</li>
-<li>干扰胰岛素作用，显著增加 2 型糖尿病风险</li>
-<li>与结直肠癌、子宫内膜癌等多种癌症相关</li>
-<li>压迫横膈膜，引发睡眠呼吸暂停；加重关节负担</li>
-</ul>
-<p><strong>建议：</strong> 除定期测 BMI 外，务必关注腰围和腰臀比（亚洲男性上限 0.9，女性 0.8）。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>肥胖威胁的不只是外形，更是心血管、代谢、呼吸、骨骼乃至心理的全方位健康。2024 年「体重管理年」与「九体医学健康中国计划」的推进，标志着体重管理正从「一刀切节食」走向<strong>个体化、科学化、中西医协同</strong>的新阶段。</p>
-<p>下一篇，我们将拆解「脂肪工厂」——脂肪从何而来，以及什么才是科学的减肥马拉松。</p>
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
-      <tags>
-        <tag>健康</tag>
-        <tag>九体医学</tag>
-        <tag>体重管理</tag>
       </tags>
   </entry>
   <entry>
