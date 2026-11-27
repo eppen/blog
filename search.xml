@@ -205,6 +205,101 @@
       </tags>
   </entry>
   <entry>
+    <title>本周工作小结（2026-11-21 ~ 2026-11-27）</title>
+    <url>/2026/11/27/2026-11-27-weekly-work-summary/</url>
+    <content><![CDATA[<img src="/2026/11/27/2026-11-27-weekly-work-summary/cover.svg" class="">
+
+<p>本周（11&#x2F;21–11&#x2F;27）Luban 项目共提交 <strong>74 个 commit</strong>，触达 150 个文件、约 +2.6 万 &#x2F; -6 千行，版本从 <code>1.125.3</code> 一路推进到 <code>1.146.0</code>。主线只有一条——<strong>把「一个 agent 干活」升级成「一组 agent 协作」</strong>，围绕它铺开的是 worktree 交付、只读角色、强制审查与并行可写；其余是 MCP &#x2F; 插件按需加载、Orca 本地插件、CLI 可写一步到位，以及一批面板与渲染修复。</p>
+<h2 id="1-纵深多-agent：worktree-交付（主线）"><a href="#1-纵深多-agent：worktree-交付（主线）" class="headerlink" title="1. 纵深多 agent：worktree 交付（主线）"></a>1. 纵深多 agent：worktree 交付（主线）</h2><p>这是本周最大的一块，把「并行开多个 agent、互不踩脚」从想法落到了可用：</p>
+<ul>
+<li><strong>并行可写委托</strong>：多个 <code>delegate</code> 之间文件集互不重叠即可并行跑，各自在独立 worktree 里改代码，互不干扰</li>
+<li><strong>交付卡</strong>：worktree 干完后给出一张交付卡，带「打开分支 diff」（baseSha↔分支 tip 的原生 diff）和「合并到当前分支」按钮——显式 merge，不自动，避免意外覆盖</li>
+<li><strong>只读角色 + 强制审查</strong>：调研类任务交给只读子代理，写完代码强制走一轮 review，防止「派完就当完成」</li>
+<li><strong>端到端验证</strong>：新增真实 git 的 <code>verify-worktree-e2e</code> 脚本，把 worktree 从创建到合并整条链路跑一遍</li>
+<li><strong>配置外露</strong>：<code>luban.agent.worktreeDeliver</code> 暴露到 General &gt; Agent，交付说明随选项联动</li>
+</ul>
+<h2 id="2-MCP-插件按需加载"><a href="#2-MCP-插件按需加载" class="headerlink" title="2. MCP &#x2F; 插件按需加载"></a>2. MCP &#x2F; 插件按需加载</h2><p>工具 schema 不再一次性全量灌进上下文：</p>
+<ul>
+<li>MCP 与插件工具的 schema 改为<strong>按需加载</strong>，先给一个工具目录块，用到哪个再展开哪个，省 token 也省启动时间</li>
+<li>worktree 场景补齐配置继承：继承主仓配置、读取 <code>.cursor/mcp.json</code>、支持 <code>envFile</code>，主仓 envFile 兜底</li>
+<li>识别 remote url 型 server；Windows 下 <code>npx/pnpm/uvx</code> 改走 <code>ComSpec</code> 启动，并补了 <code>tools/call</code> 回归</li>
+<li>工具失败结果带上<strong>稳定错误码</strong>，方便上层判断重试还是上报</li>
+</ul>
+<h2 id="3-Orca-本地插件"><a href="#3-Orca-本地插件" class="headerlink" title="3. Orca 本地插件"></a>3. Orca 本地插件</h2><p>把 Luban 塞进 Orca 的右侧栏原生面板（ACP 驱动）：</p>
+<ul>
+<li>新增 Orca 本地插件，右侧栏原生面板跑 Luban</li>
+<li>CLI 侧配套调整：<code>--agent</code> 一步到位可写，<code>--apply</code> 降级为兼容参数；新增 <code>--yolo</code> 别名（等价 <code>--agent --yes</code>）；<code>LUBAN_REPL</code> 可覆盖 REPL 判定</li>
+<li>按 Orca <code>1.4.273</code> 实测重写接入文档，更正了「确认菜单会自愈」的错判——没人按键就一直停着</li>
+<li>插件随后移出为独立仓库 <code>eppen/luban-orca-plugin</code></li>
+</ul>
+<h2 id="4-CLI-ACP"><a href="#4-CLI-ACP" class="headerlink" title="4. CLI &#x2F; ACP"></a>4. CLI &#x2F; ACP</h2><ul>
+<li><strong>ACP</strong>：session 级 MCP override、首轮 MCP 提示、JetBrains registry helper，并提交 ACP registry</li>
+<li><strong>Plan 模式</strong>：把「被 Plan 拦」与「连不上」两种失败说清楚，不再混为一谈</li>
+<li><strong>VS Code Agents 窗口</strong>：Luban 可以加载进 VS Code 的 Agents 窗口</li>
+<li><strong>会话存储</strong>：修复多实例并发下的 index 竞争</li>
+</ul>
+<h2 id="5-面板与渲染"><a href="#5-面板与渲染" class="headerlink" title="5. 面板与渲染"></a>5. 面板与渲染</h2><ul>
+<li><strong>任务线抽屉</strong>：新增 agent 任务时间线抽屉，排队 prompt 支持上下箭头重排</li>
+<li><strong>进程指标</strong>：侧栏 header 显示扩展宿主进程的 RSS &#x2F; CPU 指示</li>
+<li><strong>数学公式</strong>：Markdown 渲染接入内置 KaTeX，CLI 侧降级为文本</li>
+<li><strong>模型可见</strong>：会话历史与会话气泡显示所用模型</li>
+<li><strong>修复</strong>：新建会话切标签后自动聚焦输入框、气泡编辑器恢复 Cmd&#x2F;Ctrl+C&#x2F;V、每轮都有思考时复读答案被画两遍、worktree 合并按钮卡在 merging、插件市场安装失败内联提示等</li>
+</ul>
+<h2 id="6-工程与文档"><a href="#6-工程与文档" class="headerlink" title="6. 工程与文档"></a>6. 工程与文档</h2><ul>
+<li><strong>重构</strong>：从单文件里陆续抽出 <code>remote.js</code> &#x2F; <code>live.js</code> &#x2F; <code>selftest-tools</code> &#x2F; <code>tool-match</code> &#x2F; <code>tool-args</code> &#x2F; <code>tool-lazy</code> &#x2F; <code>web-parse</code> &#x2F; <code>tools-def</code> &#x2F; <code>ctx-usage</code> &#x2F; <code>ref-expand</code> &#x2F; <code>agent-meta</code> &#x2F; <code>delegate-path</code>，并加结构守护脚本 <code>test:layout</code></li>
+<li><strong>性能</strong>：<code>grep</code> &#x2F; <code>glob</code> &#x2F; <code>search_code</code> 搬进 worker 线程，主线程不再被遍历与索引阻塞</li>
+<li><strong>对齐 VS Code 1.143</strong>：回放分片、回合回滚、诊断口径三件事</li>
+<li><strong>文档</strong>：目录按用途分组（design &#x2F; guides &#x2F; research &#x2F; announcements），插件 config 声明并入 <code>guides/tools.md</code>，发布掘金介绍与推荐文章</li>
+<li><strong>包体</strong>：VSIX 排除 orca-plugin 与嵌套 node_modules，包体 8.12 MB → 1.97 MB</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>11&#x2F;21 六</th>
+<th>11&#x2F;22 日</th>
+<th>11&#x2F;23 一</th>
+<th>11&#x2F;24 二</th>
+<th>11&#x2F;25 三</th>
+<th>11&#x2F;26 四</th>
+<th>11&#x2F;27 五</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提交</td>
+<td>7</td>
+<td>3</td>
+<td>8</td>
+<td>21</td>
+<td>3</td>
+<td>22</td>
+<td>10</td>
+</tr>
+<tr>
+<td>侧重</td>
+<td>会话存储并发修复、排队重排、吉祥物头像开关</td>
+<td>工具错误码、任务线抽屉、MCP 按需加载</td>
+<td>worktree 配置继承、VS Code Agents 窗口、Windows MCP 修复</td>
+<td>Orca 插件 + CLI 可写一步到位（密集发版 1.137.4→1.137.10）</td>
+<td>KaTeX 公式、noWrite 催办去重</td>
+<td>纵深多 agent v1.143.0、search 搬 worker、大重构、文档分组</td>
+<td>进程指标、i18n 提醒、聚焦输入框（1.146.0）</td>
+</tr>
+</tbody></table>
+<p>一句话：本周把 Luban 从「单个 agent 帮我改代码」推向「一组 agent 在隔离 worktree 里并行干活、交付时再显式合并」，同时把工具加载、CLI 可写、Orca 集成这几条体验线一并收拢；大量精力花在并发安全、错误口径和重构守护上，而不是堆功能。</p>
+<p>下周待办：worktree 交付在真实多任务场景跑一轮并打磨交付卡交互；按需加载覆盖到更多工具类型；Orca 插件独立仓库走一轮完整发布；继续拆分大文件并补结构守护。</p>
+]]></content>
+      <categories>
+        <category>工作小结</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>周报</tag>
+        <tag>Luban</tag>
+        <tag>AI Coding</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>本周工作小结（2026-11-07 ~ 2026-11-13）</title>
     <url>/2026/11/13/2026-11-13-weekly-work-summary/</url>
     <content><![CDATA[<img src="/2026/11/13/2026-11-13-weekly-work-summary/cover.svg" class="">
@@ -457,105 +552,6 @@
       </tags>
   </entry>
   <entry>
-    <title>AI Daily · 2026年5月21日 · MES 工作区简报</title>
-    <url>/2026/09/10/ai-daily-mes-brief-2026-05-21/</url>
-    <content><![CDATA[<img src="/2026/09/10/ai-daily-mes-brief-2026-05-21/cover.png" class="">
-
-<blockquote>
-<p>编码 Agent 产品层加速成熟；Harness（脚手架）仍是能力放大器；检索&#x2F;MCP 成为企业代码库 Agent 的基础设施。</p>
-</blockquote>
-<h2 id="核心摘要"><a href="#核心摘要" class="headerlink" title="核心摘要"></a>核心摘要</h2><ul>
-<li><strong>Harness 决定上限</strong>：同一模型在不同 Harness 下表现可差近一倍（如 Gemini 3.1 Pro 17.7→31.4），说明 Cursor&#x2F;规则&#x2F;子 Agent 配置值得持续投入，而非只换模型。</li>
-<li><strong>编码 Agent 从 IDE 走向跨设备运维</strong>：Codex 支持手机远程操作已锁屏 Mac、Appshots 抓取应用上下文，预示「长期在线操作员」形态，与 MES 7×24 运维场景有类比价值。</li>
-<li><strong>Agent 架构建议先单 Agent</strong>：工具&#x2F;提示膨胀后再拆 Manager&#x2F;子 Agent；与当前 <code>.cursor/rules</code> + 按需 <code>Task</code> 子代理的模式一致。</li>
-<li><strong>代码库检索 + MCP 一体化</strong>：Weaviate 内置 MCP、LangChain 沙箱 Auth Proxy 与 typed streaming，指向「大单体 Java 多模块仓库」的安全 RAG 方向。</li>
-<li><strong>开源编码模型竞争加剧</strong>：Qwen3.7-Max 在 SWE-bench 等榜单靠前，社区期待 27B&#x2F;35B 开放权重；对本地&#x2F;私有化辅助编码有参考意义。</li>
-</ul>
-<h2 id="与-mes-parent-直接相关"><a href="#与-mes-parent-直接相关" class="headerlink" title="与 mes-parent 直接相关"></a>与 mes-parent 直接相关</h2><h3 id="1-继续投资「Harness」，而不是只追新模型"><a href="#1-继续投资「Harness」，而不是只追新模型" class="headerlink" title="1. 继续投资「Harness」，而不是只追新模型"></a>1. 继续投资「Harness」，而不是只追新模型</h3><ul>
-<li>本仓库已有 <code>.cursor/rules</code>、<code>copilot-instructions.md</code>、HTML&#x2F;JS 版本规范等，本质上就是 <strong>Harness</strong>。</li>
-<li><strong>建议</strong>：把反复出现的坑（如 <code>var vm</code> 勿包在 <code>$(function()&#123;&#125;)</code>、<code>@Transactional</code> 默认 rollback、<code>html</code> 改 JS 必 bump 版本）沉淀进规则，效果往往大于换模型。</li>
-</ul>
-<h3 id="2-子-Agent-用在「模块边界清晰」的任务"><a href="#2-子-Agent-用在「模块边界清晰」的任务" class="headerlink" title="2. 子 Agent 用在「模块边界清晰」的任务"></a>2. 子 Agent 用在「模块边界清晰」的任务</h3><ul>
-<li>行业共识：先单 Agent，再在工具&#x2F;提示失控时拆子 Agent。</li>
-<li><strong>适合 mes-parent</strong>：按模块并行（如 <code>mes-plan</code> 页面规范对齐、<code>mes-document</code> 接口排查），避免一个 Agent 同时改十几个 <code>pom.xml</code>。</li>
-<li><strong>不适合</strong>：跨模块大重构且无明确回滚点——应先拆计划 + 小步提交。</li>
-</ul>
-<h3 id="3-MCP-与大型-Java-单体仓库"><a href="#3-MCP-与大型-Java-单体仓库" class="headerlink" title="3. MCP 与大型 Java 单体仓库"></a>3. MCP 与大型 Java 单体仓库</h3><ul>
-<li>Weaviate 内置 MCP + 混合检索（BM25 + 向量）说明：<strong>Agent 读全仓</strong> 时检索层是产品差异化点。</li>
-<li>本工作区已启用 MySQL&#x2F;MSSQL 等 MCP，可扩展模式：<ul>
-<li><strong>只读 Schema&#x2F;样例查询</strong> 辅助写 Mapper&#x2F;XML</li>
-<li><strong>禁止</strong> Agent 直接执行破坏性 SQL（配合二次确认，与现有删除按钮规范一致）</li>
-</ul>
-</li>
-</ul>
-<h3 id="4-编码-Agent-工作流（可借鉴到侧项目-脚本）"><a href="#4-编码-Agent-工作流（可借鉴到侧项目-脚本）" class="headerlink" title="4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）"></a>4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）</h3><p>Reddit 高赞「十年工程师手机 Vibe Coding」要点，经筛选后适用于 <strong>非核心生产路径</strong> 的实验性开发：</p>
-<table>
-<thead>
-<tr>
-<th>实践</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>计划模式先行</td>
-<td>先出计划、人工收窄范围，再自动改代码</td>
-</tr>
-<tr>
-<td>任务粒度</td>
-<td>计划须能「装在脑子里」；过大则拆</td>
-</tr>
-<tr>
-<td>每步 git commit</td>
-<td>与 MES 多模块协作时的回滚习惯一致</td>
-</tr>
-<tr>
-<td>测试与 E2E</td>
-<td>要求 Agent 生成测试；复杂变更加安全&#x2F;测试审查子步骤</td>
-</tr>
-<tr>
-<td>明确非目标</td>
-<td>提示中写清「不要动」的模块&#x2F;文件</td>
-</tr>
-</tbody></table>
-<h3 id="5-培训资源（团队-upskill）"><a href="#5-培训资源（团队-upskill）" class="headerlink" title="5. 培训资源（团队 upskill）"></a>5. 培训资源（团队 upskill）</h3><ul>
-<li>Anthropic 官方免费课程含 <strong>MCP、Claude Code、Plan Mode</strong>（<a href="https://www.anthropic.com/learn">anthropic.com&#x2F;learn</a>）。</li>
-<li><strong>建议</strong>：前端&#x2F;全栈同事优先 MCP + Agent 课；后端可侧重 Claude API + 企业部署路径。</li>
-</ul>
-<h2 id="工具与产品动态（节选）"><a href="#工具与产品动态（节选）" class="headerlink" title="工具与产品动态（节选）"></a>工具与产品动态（节选）</h2><h3 id="Codex-产品层"><a href="#Codex-产品层" class="headerlink" title="Codex 产品层"></a>Codex 产品层</h3><ul>
-<li><strong>Appshots</strong>：Mac 应用窗口截图+文本，丰富上下文。</li>
-<li><strong>远程 Mac 操作</strong>：手机可在 Mac 锁屏时安全调用应用——长期驻场 Agent 的形态信号。</li>
-<li><strong>团队插件共享、组织分析</strong>：企业落地编码 Agent 时的治理需求。</li>
-</ul>
-<h3 id="LangChain"><a href="#LangChain" class="headerlink" title="LangChain"></a>LangChain</h3><ul>
-<li><strong>Sandbox Auth Proxy</strong>：控制 Agent 与外界边界。</li>
-<li><strong>Typed streaming</strong>：工具&#x2F;子 Agent&#x2F;中断作为一等公民，而非纯 token 流——利于做「MES 操作进度 UI」类投影（若未来做内部 Agent 控制台）。</li>
-</ul>
-<h3 id="其他信号"><a href="#其他信号" class="headerlink" title="其他信号"></a>其他信号</h3><ul>
-<li><strong>mini-swe-agent</strong> 适配 ProgramBench：软件工程 Agent 的 Harness 创新仍在快速迭代。</li>
-<li><strong>turbopuffer</strong> 达 $100M ARR（检索基础设施）：上下文检索是 Agent 产品的核心战场。</li>
-</ul>
-<h2 id="模型与开源生态（节选）"><a href="#模型与开源生态（节选）" class="headerlink" title="模型与开源生态（节选）"></a>模型与开源生态（节选）</h2><ul>
-<li><strong>Qwen3.7-Max</strong>：多项编码&#x2F;Agent 基准靠前；开放权重 27B&#x2F;35B 仍待观望。</li>
-<li>**Cohere Command A+**：Apache 2.0 MoE，面向企业 Agent；社区关注 GGUF 本地部署。</li>
-<li><strong>Meta 向 Heretic 发函</strong>：Llama 衍生权重合规风险上升，选型需注意许可证链。</li>
-</ul>
-<h2 id="关键词"><a href="#关键词" class="headerlink" title="关键词"></a>关键词</h2><p>#CodingAgent #MCP #Harness #Cursor #LangChain #Qwen #Java #MES #检索 #子Agent</p>
-<hr>
-<p>数据来源: <a href="https://news.smol.ai/issues/26-05-21-not-much/">smol.ai · 2026-05-21</a><br>生成时间: 2026-05-23（由 ai-daily 插件拉取并针对 mes-parent 裁剪）</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>MES</tag>
-        <tag>AI Daily</tag>
-        <tag>CodingAgent</tag>
-        <tag>MCP</tag>
-        <tag>Harness</tag>
-        <tag>Cursor</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>AI 的发展历程与最终愿景</title>
     <url>/2026/07/30/ai-development-history-and-vision/</url>
     <content><![CDATA[<img src="/2026/07/30/ai-development-history-and-vision/cover.png" class="">
@@ -690,6 +686,105 @@
         <tag>AI</tag>
         <tag>学习</tag>
         <tag>效率</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>AI Daily · 2026年5月21日 · MES 工作区简报</title>
+    <url>/2026/09/10/ai-daily-mes-brief-2026-05-21/</url>
+    <content><![CDATA[<img src="/2026/09/10/ai-daily-mes-brief-2026-05-21/cover.png" class="">
+
+<blockquote>
+<p>编码 Agent 产品层加速成熟；Harness（脚手架）仍是能力放大器；检索&#x2F;MCP 成为企业代码库 Agent 的基础设施。</p>
+</blockquote>
+<h2 id="核心摘要"><a href="#核心摘要" class="headerlink" title="核心摘要"></a>核心摘要</h2><ul>
+<li><strong>Harness 决定上限</strong>：同一模型在不同 Harness 下表现可差近一倍（如 Gemini 3.1 Pro 17.7→31.4），说明 Cursor&#x2F;规则&#x2F;子 Agent 配置值得持续投入，而非只换模型。</li>
+<li><strong>编码 Agent 从 IDE 走向跨设备运维</strong>：Codex 支持手机远程操作已锁屏 Mac、Appshots 抓取应用上下文，预示「长期在线操作员」形态，与 MES 7×24 运维场景有类比价值。</li>
+<li><strong>Agent 架构建议先单 Agent</strong>：工具&#x2F;提示膨胀后再拆 Manager&#x2F;子 Agent；与当前 <code>.cursor/rules</code> + 按需 <code>Task</code> 子代理的模式一致。</li>
+<li><strong>代码库检索 + MCP 一体化</strong>：Weaviate 内置 MCP、LangChain 沙箱 Auth Proxy 与 typed streaming，指向「大单体 Java 多模块仓库」的安全 RAG 方向。</li>
+<li><strong>开源编码模型竞争加剧</strong>：Qwen3.7-Max 在 SWE-bench 等榜单靠前，社区期待 27B&#x2F;35B 开放权重；对本地&#x2F;私有化辅助编码有参考意义。</li>
+</ul>
+<h2 id="与-mes-parent-直接相关"><a href="#与-mes-parent-直接相关" class="headerlink" title="与 mes-parent 直接相关"></a>与 mes-parent 直接相关</h2><h3 id="1-继续投资「Harness」，而不是只追新模型"><a href="#1-继续投资「Harness」，而不是只追新模型" class="headerlink" title="1. 继续投资「Harness」，而不是只追新模型"></a>1. 继续投资「Harness」，而不是只追新模型</h3><ul>
+<li>本仓库已有 <code>.cursor/rules</code>、<code>copilot-instructions.md</code>、HTML&#x2F;JS 版本规范等，本质上就是 <strong>Harness</strong>。</li>
+<li><strong>建议</strong>：把反复出现的坑（如 <code>var vm</code> 勿包在 <code>$(function()&#123;&#125;)</code>、<code>@Transactional</code> 默认 rollback、<code>html</code> 改 JS 必 bump 版本）沉淀进规则，效果往往大于换模型。</li>
+</ul>
+<h3 id="2-子-Agent-用在「模块边界清晰」的任务"><a href="#2-子-Agent-用在「模块边界清晰」的任务" class="headerlink" title="2. 子 Agent 用在「模块边界清晰」的任务"></a>2. 子 Agent 用在「模块边界清晰」的任务</h3><ul>
+<li>行业共识：先单 Agent，再在工具&#x2F;提示失控时拆子 Agent。</li>
+<li><strong>适合 mes-parent</strong>：按模块并行（如 <code>mes-plan</code> 页面规范对齐、<code>mes-document</code> 接口排查），避免一个 Agent 同时改十几个 <code>pom.xml</code>。</li>
+<li><strong>不适合</strong>：跨模块大重构且无明确回滚点——应先拆计划 + 小步提交。</li>
+</ul>
+<h3 id="3-MCP-与大型-Java-单体仓库"><a href="#3-MCP-与大型-Java-单体仓库" class="headerlink" title="3. MCP 与大型 Java 单体仓库"></a>3. MCP 与大型 Java 单体仓库</h3><ul>
+<li>Weaviate 内置 MCP + 混合检索（BM25 + 向量）说明：<strong>Agent 读全仓</strong> 时检索层是产品差异化点。</li>
+<li>本工作区已启用 MySQL&#x2F;MSSQL 等 MCP，可扩展模式：<ul>
+<li><strong>只读 Schema&#x2F;样例查询</strong> 辅助写 Mapper&#x2F;XML</li>
+<li><strong>禁止</strong> Agent 直接执行破坏性 SQL（配合二次确认，与现有删除按钮规范一致）</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-编码-Agent-工作流（可借鉴到侧项目-脚本）"><a href="#4-编码-Agent-工作流（可借鉴到侧项目-脚本）" class="headerlink" title="4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）"></a>4. 编码 Agent 工作流（可借鉴到侧项目&#x2F;脚本）</h3><p>Reddit 高赞「十年工程师手机 Vibe Coding」要点，经筛选后适用于 <strong>非核心生产路径</strong> 的实验性开发：</p>
+<table>
+<thead>
+<tr>
+<th>实践</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>计划模式先行</td>
+<td>先出计划、人工收窄范围，再自动改代码</td>
+</tr>
+<tr>
+<td>任务粒度</td>
+<td>计划须能「装在脑子里」；过大则拆</td>
+</tr>
+<tr>
+<td>每步 git commit</td>
+<td>与 MES 多模块协作时的回滚习惯一致</td>
+</tr>
+<tr>
+<td>测试与 E2E</td>
+<td>要求 Agent 生成测试；复杂变更加安全&#x2F;测试审查子步骤</td>
+</tr>
+<tr>
+<td>明确非目标</td>
+<td>提示中写清「不要动」的模块&#x2F;文件</td>
+</tr>
+</tbody></table>
+<h3 id="5-培训资源（团队-upskill）"><a href="#5-培训资源（团队-upskill）" class="headerlink" title="5. 培训资源（团队 upskill）"></a>5. 培训资源（团队 upskill）</h3><ul>
+<li>Anthropic 官方免费课程含 <strong>MCP、Claude Code、Plan Mode</strong>（<a href="https://www.anthropic.com/learn">anthropic.com&#x2F;learn</a>）。</li>
+<li><strong>建议</strong>：前端&#x2F;全栈同事优先 MCP + Agent 课；后端可侧重 Claude API + 企业部署路径。</li>
+</ul>
+<h2 id="工具与产品动态（节选）"><a href="#工具与产品动态（节选）" class="headerlink" title="工具与产品动态（节选）"></a>工具与产品动态（节选）</h2><h3 id="Codex-产品层"><a href="#Codex-产品层" class="headerlink" title="Codex 产品层"></a>Codex 产品层</h3><ul>
+<li><strong>Appshots</strong>：Mac 应用窗口截图+文本，丰富上下文。</li>
+<li><strong>远程 Mac 操作</strong>：手机可在 Mac 锁屏时安全调用应用——长期驻场 Agent 的形态信号。</li>
+<li><strong>团队插件共享、组织分析</strong>：企业落地编码 Agent 时的治理需求。</li>
+</ul>
+<h3 id="LangChain"><a href="#LangChain" class="headerlink" title="LangChain"></a>LangChain</h3><ul>
+<li><strong>Sandbox Auth Proxy</strong>：控制 Agent 与外界边界。</li>
+<li><strong>Typed streaming</strong>：工具&#x2F;子 Agent&#x2F;中断作为一等公民，而非纯 token 流——利于做「MES 操作进度 UI」类投影（若未来做内部 Agent 控制台）。</li>
+</ul>
+<h3 id="其他信号"><a href="#其他信号" class="headerlink" title="其他信号"></a>其他信号</h3><ul>
+<li><strong>mini-swe-agent</strong> 适配 ProgramBench：软件工程 Agent 的 Harness 创新仍在快速迭代。</li>
+<li><strong>turbopuffer</strong> 达 $100M ARR（检索基础设施）：上下文检索是 Agent 产品的核心战场。</li>
+</ul>
+<h2 id="模型与开源生态（节选）"><a href="#模型与开源生态（节选）" class="headerlink" title="模型与开源生态（节选）"></a>模型与开源生态（节选）</h2><ul>
+<li><strong>Qwen3.7-Max</strong>：多项编码&#x2F;Agent 基准靠前；开放权重 27B&#x2F;35B 仍待观望。</li>
+<li>**Cohere Command A+**：Apache 2.0 MoE，面向企业 Agent；社区关注 GGUF 本地部署。</li>
+<li><strong>Meta 向 Heretic 发函</strong>：Llama 衍生权重合规风险上升，选型需注意许可证链。</li>
+</ul>
+<h2 id="关键词"><a href="#关键词" class="headerlink" title="关键词"></a>关键词</h2><p>#CodingAgent #MCP #Harness #Cursor #LangChain #Qwen #Java #MES #检索 #子Agent</p>
+<hr>
+<p>数据来源: <a href="https://news.smol.ai/issues/26-05-21-not-much/">smol.ai · 2026-05-21</a><br>生成时间: 2026-05-23（由 ai-daily 插件拉取并针对 mes-parent 裁剪）</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>MES</tag>
+        <tag>AI Daily</tag>
+        <tag>CodingAgent</tag>
+        <tag>MCP</tag>
+        <tag>Harness</tag>
+        <tag>Cursor</tag>
       </tags>
   </entry>
   <entry>
@@ -1125,113 +1220,6 @@
       <categories>
         <category>产品介绍</category>
       </categories>
-  </entry>
-  <entry>
-    <title>Cursor Agent CLI 报错 No version directories found 的排查与修复</title>
-    <url>/2026/06/19/cursor-agent-no-version-directories-fix/</url>
-    <content><![CDATA[<img src="/2026/06/19/cursor-agent-no-version-directories-fix/cover.svg" class="">
-
-<p>在 Windows 终端执行 <code>agent</code> 或 <code>cursor-agent</code> 时，可能遇到如下错误：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\agent.ps1 : No version directories found in C:\Users\liuhualiang\AppData\Local\cursor-agent</span><br><span class="line">所在位置 行:1 字符: 1</span><br><span class="line">+ agent</span><br><span class="line">+ ~~~~~</span><br><span class="line">    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException</span><br><span class="line">    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,agent.ps1</span><br></pre></td></tr></table></figure>
-
-<p>本文记录该问题的现象、根因、修复方式与临时绕过方法。</p>
-<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><ul>
-<li><code>agent</code>、<code>cursor-agent</code> 命令均无法启动</li>
-<li>报错提示在 <code>%LOCALAPPDATA%\cursor-agent</code> 下找不到版本目录</li>
-<li>但手动查看 <code>versions</code> 子目录，实际存在多个版本文件夹，例如：</li>
-</ul>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\</span><br><span class="line">├── 2026.06.12-19-59-36-f6aba9a</span><br><span class="line">├── 2026.06.15-03-48-54-da23e37</span><br><span class="line">└── 2026.06.16-20-30-07-a07d3ac</span><br></pre></td></tr></table></figure>
-
-<h2 id="根因"><a href="#根因" class="headerlink" title="根因"></a>根因</h2><p><code>agent.ps1</code> 与 <code>cursor-agent.ps1</code> 启动时会扫描 <code>versions</code> 目录，并用正则过滤合法版本名：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<p>该正则只匹配<strong>旧格式</strong>：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-commit</span><br></pre></td></tr></table></figure>
-
-<p>例如：<code>2026.06.16-a07d3ac</code></p>
-<p>而 Cursor Agent 更新后的目录名变为<strong>新格式</strong>，中间多了构建时间：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-HH-MM-SS-commit</span><br></pre></td></tr></table></figure>
-
-<p>例如：<code>2026.06.16-20-30-07-a07d3ac</code></p>
-<p>因此所有现有版本目录都被过滤掉，脚本误判为「没有版本目录」。</p>
-<h2 id="修复方法"><a href="#修复方法" class="headerlink" title="修复方法"></a>修复方法</h2><p>编辑以下两个文件（内容相同，需同步修改）：</p>
-<ul>
-<li><code>%LOCALAPPDATA%\cursor-agent\agent.ps1</code></li>
-<li><code>%LOCALAPPDATA%\cursor-agent\cursor-agent.ps1</code></li>
-</ul>
-<h3 id="1-更新版本目录匹配正则"><a href="#1-更新版本目录匹配正则" class="headerlink" title="1. 更新版本目录匹配正则"></a>1. 更新版本目录匹配正则</h3><p>将原来的：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<p>改为同时兼容新旧格式：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;(-\d&#123;1,2&#125;-\d&#123;1,2&#125;-\d&#123;1,2&#125;)?-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<h3 id="2-改进版本排序逻辑（可选但推荐）"><a href="#2-改进版本排序逻辑（可选但推荐）" class="headerlink" title="2. 改进版本排序逻辑（可选但推荐）"></a>2. 改进版本排序逻辑（可选但推荐）</h3><p><code>Parse-VersionString</code> 函数原先只按日期 <code>YYYY.MM.DD</code> 排序。若同一天存在多个构建，建议解析时间戳后再比较：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Parse-VersionString</span></span> &#123;</span><br><span class="line">    <span class="keyword">param</span> (</span><br><span class="line">        [<span class="built_in">string</span>]<span class="variable">$versionString</span></span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="variable">$segments</span> = <span class="variable">$versionString</span>.Split(<span class="string">&#x27;-&#x27;</span>)</span><br><span class="line">    <span class="variable">$datePart</span> = <span class="variable">$segments</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$parts</span> = <span class="variable">$datePart</span>.Split(<span class="string">&#x27;.&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$parts</span>.Length <span class="operator">-ne</span> <span class="number">3</span>) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="string">&quot;Invalid version format. Expected format: YYYY.MM.DD[-HH-MM-SS]-commit&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="variable">$year</span> = <span class="variable">$parts</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$month</span> = <span class="variable">$parts</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$day</span> = <span class="variable">$parts</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$timeSuffix</span> = <span class="string">&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$segments</span>.Length <span class="operator">-ge</span> <span class="number">5</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">1</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">2</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">3</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span>) &#123;</span><br><span class="line">        <span class="variable">$timeSuffix</span> = <span class="variable">$segments</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">3</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> [<span class="built_in">long</span>](<span class="variable">$year</span> + <span class="variable">$month</span> + <span class="variable">$day</span> + <span class="variable">$timeSuffix</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<h3 id="3-验证修复"><a href="#3-验证修复" class="headerlink" title="3. 验证修复"></a>3. 验证修复</h3><figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">agent <span class="literal">--version</span></span><br><span class="line">agent status</span><br></pre></td></tr></table></figure>
-
-<p>预期输出示例：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">2026.06.16-20-30-07-a07d3ac</span><br><span class="line">✓ Logged in as your@email.com</span><br></pre></td></tr></table></figure>
-
-<h2 id="临时绕过（不修改脚本）"><a href="#临时绕过（不修改脚本）" class="headerlink" title="临时绕过（不修改脚本）"></a>临时绕过（不修改脚本）</h2><p>若暂时不想改启动脚本，可直接调用最新版本目录下的 <code>node.exe</code> 与 <code>index.js</code>：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$v</span> = <span class="string">&quot;C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\2026.06.16-20-30-07-a07d3ac&quot;</span></span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> status</span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> <span class="literal">--help</span></span><br></pre></td></tr></table></figure>
-
-<p>将 <code>$v</code> 替换为 <code>versions</code> 下实际存在的最新目录名即可。</p>
-<h2 id="一键修复工具"><a href="#一键修复工具" class="headerlink" title="一键修复工具"></a>一键修复工具</h2><p>仓库内提供了自动修复脚本，下次 <code>agent update</code> 覆盖修复后可直接运行：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 首次安装（写入 %USERPROFILE%\bin 并加入 PATH）</span></span><br><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> D:\blog\github\tools\<span class="built_in">install-fix</span><span class="literal">-cursor-agent</span>.ps1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修复</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 仅检查是否需要修复（退出码 2 表示需要修复）</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span> <span class="literal">-CheckOnly</span></span><br></pre></td></tr></table></figure>
-
-<p>脚本位置：</p>
-<ul>
-<li><code>D:\blog\github\tools\fix-cursor-agent.ps1</code></li>
-<li><code>D:\blog\github\tools\fix-cursor-agent.cmd</code></li>
-<li><code>D:\blog\github\tools\install-fix-cursor-agent.ps1</code></li>
-</ul>
-<p>修复前会自动备份为 <code>agent.ps1.bak-YYYYMMDD-HHMMSS</code>，并尝试执行 <code>agent --version</code> 验证。</p>
-<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ol>
-<li><strong>更新可能覆盖修复</strong>：执行 <code>agent update</code> 或 Cursor 自动更新 Agent CLI 后，<code>agent.ps1</code> 可能被还原，问题会复现，需重新应用上述修改。</li>
-<li><strong>IDE CLI 与 Agent CLI 是两套工具</strong>：<ul>
-<li><code>cursor</code>：Cursor IDE 自带 CLI（打开文件、diff、tunnel 等），路径通常在 <code>%LOCALAPPDATA%\Programs\cursor\resources\app\bin\</code></li>
-<li><code>agent</code> &#x2F; <code>cursor-agent</code>：终端 Agent CLI，安装在 <code>%LOCALAPPDATA%\cursor-agent\</code></li>
-</ul>
-</li>
-<li><strong><code>cursor agent</code> 子命令</strong>：IDE CLI 也注册了 <code>agent</code> 子命令，但日常使用的 <code>agent</code> 命令通常来自 PATH 中的 <code>cursor-agent</code> 包装脚本。</li>
-</ol>
-<h2 id="相关环境信息（排查参考）"><a href="#相关环境信息（排查参考）" class="headerlink" title="相关环境信息（排查参考）"></a>相关环境信息（排查参考）</h2><table>
-<thead>
-<tr>
-<th>项目</th>
-<th>值</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Cursor IDE 版本</td>
-<td>3.8.11</td>
-</tr>
-<tr>
-<td>Agent CLI 版本</td>
-<td>2026.06.16-20-30-07-a07d3ac</td>
-</tr>
-<tr>
-<td>操作系统</td>
-<td>Windows 10&#x2F;11 x64</td>
-</tr>
-<tr>
-<td>安装路径</td>
-<td><code>%LOCALAPPDATA%\cursor-agent\</code></td>
-</tr>
-</tbody></table>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p><code>No version directories found</code> 并非版本文件缺失，而是 <strong>PowerShell 启动脚本的版本名正则未跟上 Cursor Agent 新的目录命名规范</strong>。更新正则后即可恢复正常；若再次被更新覆盖，按本文步骤重新修复即可。</p>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>Cursor</tag>
-        <tag>CLI</tag>
-        <tag>Agent</tag>
-        <tag>Windows</tag>
-        <tag>PowerShell</tag>
-      </tags>
   </entry>
   <entry>
     <title>EOS 菜单与角色关联关系说明</title>
@@ -1922,6 +1910,113 @@
         <tag>权限</tag>
         <tag>RBAC</tag>
         <tag>SQL Server</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Cursor Agent CLI 报错 No version directories found 的排查与修复</title>
+    <url>/2026/06/19/cursor-agent-no-version-directories-fix/</url>
+    <content><![CDATA[<img src="/2026/06/19/cursor-agent-no-version-directories-fix/cover.svg" class="">
+
+<p>在 Windows 终端执行 <code>agent</code> 或 <code>cursor-agent</code> 时，可能遇到如下错误：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\agent.ps1 : No version directories found in C:\Users\liuhualiang\AppData\Local\cursor-agent</span><br><span class="line">所在位置 行:1 字符: 1</span><br><span class="line">+ agent</span><br><span class="line">+ ~~~~~</span><br><span class="line">    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException</span><br><span class="line">    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,agent.ps1</span><br></pre></td></tr></table></figure>
+
+<p>本文记录该问题的现象、根因、修复方式与临时绕过方法。</p>
+<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><ul>
+<li><code>agent</code>、<code>cursor-agent</code> 命令均无法启动</li>
+<li>报错提示在 <code>%LOCALAPPDATA%\cursor-agent</code> 下找不到版本目录</li>
+<li>但手动查看 <code>versions</code> 子目录，实际存在多个版本文件夹，例如：</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\</span><br><span class="line">├── 2026.06.12-19-59-36-f6aba9a</span><br><span class="line">├── 2026.06.15-03-48-54-da23e37</span><br><span class="line">└── 2026.06.16-20-30-07-a07d3ac</span><br></pre></td></tr></table></figure>
+
+<h2 id="根因"><a href="#根因" class="headerlink" title="根因"></a>根因</h2><p><code>agent.ps1</code> 与 <code>cursor-agent.ps1</code> 启动时会扫描 <code>versions</code> 目录，并用正则过滤合法版本名：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>该正则只匹配<strong>旧格式</strong>：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-commit</span><br></pre></td></tr></table></figure>
+
+<p>例如：<code>2026.06.16-a07d3ac</code></p>
+<p>而 Cursor Agent 更新后的目录名变为<strong>新格式</strong>，中间多了构建时间：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-HH-MM-SS-commit</span><br></pre></td></tr></table></figure>
+
+<p>例如：<code>2026.06.16-20-30-07-a07d3ac</code></p>
+<p>因此所有现有版本目录都被过滤掉，脚本误判为「没有版本目录」。</p>
+<h2 id="修复方法"><a href="#修复方法" class="headerlink" title="修复方法"></a>修复方法</h2><p>编辑以下两个文件（内容相同，需同步修改）：</p>
+<ul>
+<li><code>%LOCALAPPDATA%\cursor-agent\agent.ps1</code></li>
+<li><code>%LOCALAPPDATA%\cursor-agent\cursor-agent.ps1</code></li>
+</ul>
+<h3 id="1-更新版本目录匹配正则"><a href="#1-更新版本目录匹配正则" class="headerlink" title="1. 更新版本目录匹配正则"></a>1. 更新版本目录匹配正则</h3><p>将原来的：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>改为同时兼容新旧格式：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;(-\d&#123;1,2&#125;-\d&#123;1,2&#125;-\d&#123;1,2&#125;)?-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-改进版本排序逻辑（可选但推荐）"><a href="#2-改进版本排序逻辑（可选但推荐）" class="headerlink" title="2. 改进版本排序逻辑（可选但推荐）"></a>2. 改进版本排序逻辑（可选但推荐）</h3><p><code>Parse-VersionString</code> 函数原先只按日期 <code>YYYY.MM.DD</code> 排序。若同一天存在多个构建，建议解析时间戳后再比较：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Parse-VersionString</span></span> &#123;</span><br><span class="line">    <span class="keyword">param</span> (</span><br><span class="line">        [<span class="built_in">string</span>]<span class="variable">$versionString</span></span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="variable">$segments</span> = <span class="variable">$versionString</span>.Split(<span class="string">&#x27;-&#x27;</span>)</span><br><span class="line">    <span class="variable">$datePart</span> = <span class="variable">$segments</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$parts</span> = <span class="variable">$datePart</span>.Split(<span class="string">&#x27;.&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$parts</span>.Length <span class="operator">-ne</span> <span class="number">3</span>) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="string">&quot;Invalid version format. Expected format: YYYY.MM.DD[-HH-MM-SS]-commit&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="variable">$year</span> = <span class="variable">$parts</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$month</span> = <span class="variable">$parts</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$day</span> = <span class="variable">$parts</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$timeSuffix</span> = <span class="string">&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$segments</span>.Length <span class="operator">-ge</span> <span class="number">5</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">1</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">2</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">3</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span>) &#123;</span><br><span class="line">        <span class="variable">$timeSuffix</span> = <span class="variable">$segments</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">3</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> [<span class="built_in">long</span>](<span class="variable">$year</span> + <span class="variable">$month</span> + <span class="variable">$day</span> + <span class="variable">$timeSuffix</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-验证修复"><a href="#3-验证修复" class="headerlink" title="3. 验证修复"></a>3. 验证修复</h3><figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">agent <span class="literal">--version</span></span><br><span class="line">agent status</span><br></pre></td></tr></table></figure>
+
+<p>预期输出示例：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">2026.06.16-20-30-07-a07d3ac</span><br><span class="line">✓ Logged in as your@email.com</span><br></pre></td></tr></table></figure>
+
+<h2 id="临时绕过（不修改脚本）"><a href="#临时绕过（不修改脚本）" class="headerlink" title="临时绕过（不修改脚本）"></a>临时绕过（不修改脚本）</h2><p>若暂时不想改启动脚本，可直接调用最新版本目录下的 <code>node.exe</code> 与 <code>index.js</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$v</span> = <span class="string">&quot;C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\2026.06.16-20-30-07-a07d3ac&quot;</span></span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> status</span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> <span class="literal">--help</span></span><br></pre></td></tr></table></figure>
+
+<p>将 <code>$v</code> 替换为 <code>versions</code> 下实际存在的最新目录名即可。</p>
+<h2 id="一键修复工具"><a href="#一键修复工具" class="headerlink" title="一键修复工具"></a>一键修复工具</h2><p>仓库内提供了自动修复脚本，下次 <code>agent update</code> 覆盖修复后可直接运行：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 首次安装（写入 %USERPROFILE%\bin 并加入 PATH）</span></span><br><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> D:\blog\github\tools\<span class="built_in">install-fix</span><span class="literal">-cursor-agent</span>.ps1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修复</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 仅检查是否需要修复（退出码 2 表示需要修复）</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span> <span class="literal">-CheckOnly</span></span><br></pre></td></tr></table></figure>
+
+<p>脚本位置：</p>
+<ul>
+<li><code>D:\blog\github\tools\fix-cursor-agent.ps1</code></li>
+<li><code>D:\blog\github\tools\fix-cursor-agent.cmd</code></li>
+<li><code>D:\blog\github\tools\install-fix-cursor-agent.ps1</code></li>
+</ul>
+<p>修复前会自动备份为 <code>agent.ps1.bak-YYYYMMDD-HHMMSS</code>，并尝试执行 <code>agent --version</code> 验证。</p>
+<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ol>
+<li><strong>更新可能覆盖修复</strong>：执行 <code>agent update</code> 或 Cursor 自动更新 Agent CLI 后，<code>agent.ps1</code> 可能被还原，问题会复现，需重新应用上述修改。</li>
+<li><strong>IDE CLI 与 Agent CLI 是两套工具</strong>：<ul>
+<li><code>cursor</code>：Cursor IDE 自带 CLI（打开文件、diff、tunnel 等），路径通常在 <code>%LOCALAPPDATA%\Programs\cursor\resources\app\bin\</code></li>
+<li><code>agent</code> &#x2F; <code>cursor-agent</code>：终端 Agent CLI，安装在 <code>%LOCALAPPDATA%\cursor-agent\</code></li>
+</ul>
+</li>
+<li><strong><code>cursor agent</code> 子命令</strong>：IDE CLI 也注册了 <code>agent</code> 子命令，但日常使用的 <code>agent</code> 命令通常来自 PATH 中的 <code>cursor-agent</code> 包装脚本。</li>
+</ol>
+<h2 id="相关环境信息（排查参考）"><a href="#相关环境信息（排查参考）" class="headerlink" title="相关环境信息（排查参考）"></a>相关环境信息（排查参考）</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cursor IDE 版本</td>
+<td>3.8.11</td>
+</tr>
+<tr>
+<td>Agent CLI 版本</td>
+<td>2026.06.16-20-30-07-a07d3ac</td>
+</tr>
+<tr>
+<td>操作系统</td>
+<td>Windows 10&#x2F;11 x64</td>
+</tr>
+<tr>
+<td>安装路径</td>
+<td><code>%LOCALAPPDATA%\cursor-agent\</code></td>
+</tr>
+</tbody></table>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p><code>No version directories found</code> 并非版本文件缺失，而是 <strong>PowerShell 启动脚本的版本名正则未跟上 Cursor Agent 新的目录命名规范</strong>。更新正则后即可恢复正常；若再次被更新覆盖，按本文步骤重新修复即可。</p>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>Cursor</tag>
+        <tag>CLI</tag>
+        <tag>Agent</tag>
+        <tag>Windows</tag>
+        <tag>PowerShell</tag>
       </tags>
   </entry>
   <entry>
@@ -2989,10 +3084,10 @@
 <p>如果你已经装了 Luban 扩展，可以直接 <code>npm i -g @luban-code/luban-code</code> 试试；没装过的话，先在终端里跑一条 <code>luban --plan &quot;看看这个项目在做什么&quot;</code>，也算是对「无头 agent」最轻量的一次体验。</p>
 ]]></content>
       <tags>
+        <tag>Luban</tag>
         <tag>CodingAgent</tag>
         <tag>CLI</tag>
         <tag>Agent</tag>
-        <tag>Luban</tag>
       </tags>
   </entry>
   <entry>
@@ -3450,8 +3545,8 @@
         <category>技术</category>
       </categories>
       <tags>
-        <tag>DeepSeek</tag>
         <tag>Luban</tag>
+        <tag>DeepSeek</tag>
         <tag>AI Agent</tag>
         <tag>基准测试</tag>
       </tags>
@@ -3650,9 +3745,9 @@
         <category>Tech</category>
       </categories>
       <tags>
+        <tag>Luban</tag>
         <tag>AI</tag>
         <tag>Agent</tag>
-        <tag>Luban</tag>
         <tag>VSCodium</tag>
         <tag>Coding Assistant</tag>
         <tag>Local Models</tag>
@@ -3718,9 +3813,9 @@
         <category>Tech</category>
       </categories>
       <tags>
+        <tag>Luban</tag>
         <tag>AI</tag>
         <tag>Agent</tag>
-        <tag>Luban</tag>
         <tag>VSCodium</tag>
         <tag>コーディング支援</tag>
         <tag>ローカルモデル</tag>
@@ -3786,10 +3881,10 @@
         <category>技术</category>
       </categories>
       <tags>
+        <tag>Luban</tag>
         <tag>AI</tag>
         <tag>编码助手</tag>
         <tag>Agent</tag>
-        <tag>Luban</tag>
         <tag>VSCodium</tag>
         <tag>本地模型</tag>
       </tags>
@@ -4173,33 +4268,33 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年 7 月工作小结</title>
-    <url>/2026/08/01/mes-monthly-2026-07/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-07/cover.png" class="">
+    <title>MES 2026 年 5 月工作小结</title>
+    <url>/2026/08/01/mes-monthly-2026-05/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-05/cover.png" class="">
 
-<p>7 月（约 <strong>400+ 次提交</strong>、合并 PR <strong>#312–#367</strong>）主线是把 <strong>mes-ai</strong> 从可用原型推进到能耗&#x2F;生产运行可落地，并顺带补齐权限、调度、图表与安全。改动最集中的模块是 <code>mes-ai</code>，其次 <code>mes-web</code> &#x2F; <code>mes-security</code> &#x2F; <code>mes-chart</code>。</p>
-<h2 id="一、MES-AI-平台能力（全月主线）"><a href="#一、MES-AI-平台能力（全月主线）" class="headerlink" title="一、MES-AI 平台能力（全月主线）"></a>一、MES-AI 平台能力（全月主线）</h2><ul>
-<li><strong>多 Agent &#x2F; 路由</strong>：协作 MVP、首页浮动助手接入 <code>mes_router</code>、窗口最大化、会话与统计增强。</li>
-<li><strong>工具调用（FC&#x2F;ReAct）</strong>：空工具调用恢复与 nudge、互斥意图、few-shot &#x2F; <code>handler_config</code> 常见错误提示、同参重复调用治理、运行日志可观测与重试。</li>
-<li><strong>SQL 工具链</strong>：参数槽位抽取、日期区间（含半月）、列标签&#x2F;排序、存储过程工具、结果图表与表格渲染（列组、着色、汇总行、<code>excludeFromUiTable</code>）。</li>
-<li><strong>模型与配置</strong>：thinking 模式、采样参数、工具业务分类、硬编码治理（默认模型可配置等）。</li>
-<li><strong>管理端</strong>：工具&#x2F;Agent 列表与编辑、级联删除、聊天停止、用户改消息、反馈&#x2F;复测标记、页面规范（按钮&#x2F;<code>msg</code>）。</li>
+<p>5 月（约 <strong>220+ 次提交</strong>、合并 PR <strong>#239–#281</strong>）主线落在业务现场能力：交接班 Docx 模型导入、液体码头&#x2F;船舶作业增强、仪表位号与报表关联，以及 RTDB&#x2F;ISYS 采集链路。改动最集中的是 <code>mes-operation</code>、<code>mes-measure</code>、<code>mes-vessel-operation</code>，辅以 <code>mes-web</code> &#x2F; <code>mes-rtdb</code>。</p>
+<h2 id="一、交接班-ShiftLog（中下旬主线）"><a href="#一、交接班-ShiftLog（中下旬主线）" class="headerlink" title="一、交接班 ShiftLog（中下旬主线）"></a>一、交接班 ShiftLog（中下旬主线）</h2><ul>
+<li>Docx 模型导入与解析预览（#263）：锚点注入、单元格模式、输入类型与公式处理。</li>
+<li>跳过孤儿锚点（#270）、批量删除与归属校验、调度日志预览。</li>
+<li>Docx 解析器持续增强（#278）：条目类型、标签推断、TABLE_STR_BC 批量生成等。</li>
+<li>月末补齐 docx_code 唯一性校验（#281）。</li>
 </ul>
-<h2 id="二、业务智能体落地"><a href="#二、业务智能体落地" class="headerlink" title="二、业务智能体落地"></a>二、业务智能体落地</h2><ul>
-<li><strong>能耗分析</strong>：同比环比、日表多装置查询、<code>Z_View_NHFX_*</code>、列显隐与意图策略、图表双轴等多轮打磨。</li>
-<li><strong>生产运行 &#x2F; 工程师日志</strong>：填报状态意图与工具互斥、工程师&#x2F;部门长问题频次与运行日志查询工具；月末落地 <strong>Eos 工程师日志</strong> 定时提交模块（#366）。</li>
-<li><strong>生产运行 FC 智能体</strong>（#324）及相关 SQL&#x2F;提示持续迭代。</li>
+<h2 id="二、船舶-液体码头作业"><a href="#二、船舶-液体码头作业" class="headerlink" title="二、船舶 &#x2F; 液体码头作业"></a>二、船舶 &#x2F; 液体码头作业</h2><ul>
+<li>内外贸字段、管线名称、货种筛选与泊位告警（#239&#x2F;#241&#x2F;#246&#x2F;#248）。</li>
+<li>收发油罐按物料多选（#244）；船名模糊检索等终端体验。</li>
+<li>船舶动态导入：到港时间格式与提示信息修复（#258&#x2F;#276）。</li>
+<li>排船页接入真实 LLM 辅助（#275）。</li>
 </ul>
-<h2 id="三、权限与安全"><a href="#三、权限与安全" class="headerlink" title="三、权限与安全"></a>三、权限与安全</h2><ul>
-<li>Eos 角色对象权限、单权限替换模式、eosrole 一次完成 EOS+MES 用户授权。</li>
-<li>JSON 请求加密、XSS 过滤与 AI&#x2F;Chart 定点抽检。</li>
-<li>mes-chart 安全与可维护性改造。</li>
+<h2 id="三、仪表位号与报表"><a href="#三、仪表位号与报表" class="headerlink" title="三、仪表位号与报表"></a>三、仪表位号与报表</h2><ul>
+<li>手动采集按钮（#254）；位号配置、导入导出、唯一性与时间处理（#267）。</li>
+<li>关联报表模板展示与批量查询、模板维度（#252&#x2F;#265）。</li>
+<li>报表&#x2F;位号侧过滤与 jqGrid 行范围选择。</li>
 </ul>
-<h2 id="四、基础设施与其它业务"><a href="#四、基础设施与其它业务" class="headerlink" title="四、基础设施与其它业务"></a>四、基础设施与其它业务</h2><ul>
-<li><strong>Quartz</strong>：P0&#x2F;P1&#x2F;P2 工程化、超时控制、失败告警、任务日志状态。</li>
-<li><strong>工作台</strong> P0–P2（#327）。</li>
-<li><strong>船舶</strong>：<code>vesselOperationDynamicId</code> 终端强制&#x2F;校验。</li>
-<li>Excel&#x2F;JXLS、用户导出、在线消息详情、jqGrid 全局错误处理、本地 LLM profile 等。</li>
+<h2 id="四、实时库与工程体验"><a href="#四、实时库与工程体验" class="headerlink" title="四、实时库与工程体验"></a>四、实时库与工程体验</h2><ul>
+<li>RTDB ISYS SDK RMI 回调（#271）；ISYS 配置与 HTTP 客户端增强。</li>
+<li>SpringDoc OpenAPI &#x2F; Swagger UI 接入。</li>
+<li>多 Tab 溢出箭头滚动（#273）、滚动条样式、模态间菜单切换；菜单关键词逗号 OR 搜索（#269）。</li>
+<li>反馈排程关闭&#x2F;驳回态隐藏按钮等细节（#250）。</li>
 </ul>
 <h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
 <thead>
@@ -4210,19 +4305,19 @@
 </thead>
 <tbody><tr>
 <td>上旬</td>
-<td>Eos 权限、本地 LLM、AI 管理端基础、聊天停止、生产运行 FC</td>
+<td>液体码头罐&#x2F;管线&#x2F;货种、位号手动采集、报表模板维度</td>
 </tr>
 <tr>
 <td>中旬</td>
-<td>运行可观测、意图互斥、槽位抽取、加密&#x2F;XSS、协作与图表</td>
+<td>交接班 Docx 导入起步、位号关联报表、菜单搜索与 UI 修复</td>
 </tr>
 <tr>
 <td>下旬</td>
-<td>多 Agent 路由入口、Quartz、能耗 SQL&#x2F;表格体系、工程师日志模块、硬编码治理</td>
+<td>ShiftLog 解析深化、RTDB RMI、排船 AI、到港时间导入、docx 唯一性</td>
 </tr>
 </tbody></table>
 <hr>
-<p><strong>一句话</strong>：7 月把 MES-AI 做成「能路由、能调工具、能出表&#x2F;图、能追日志」的平台，并在能耗分析与生产运行上形成可演示的业务闭环；权限、调度、图表安全同步加固。</p>
+<p><strong>一句话</strong>：5 月把交接班 Docx 导入做成可用链路，并加强液体码头作业与仪表采集&#x2F;报表关联；实时库回调与若干前端体验同步落地，为 6 月平台化（AI&#x2F;能耗&#x2F;图表）腾出业务底座。</p>
 ]]></content>
       <categories>
         <category>日志</category>
@@ -4230,7 +4325,8 @@
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>mes-ai</tag>
+        <tag>交接班</tag>
+        <tag>船舶作业</tag>
         <tag>月报</tag>
       </tags>
   </entry>
@@ -4293,40 +4389,40 @@
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>mes-ai</tag>
         <tag>月报</tag>
+        <tag>mes-ai</tag>
         <tag>mes-energy</tag>
         <tag>mes-chart</tag>
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年 5 月工作小结</title>
-    <url>/2026/08/01/mes-monthly-2026-05/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-05/cover.png" class="">
+    <title>MES 2026 年 7 月工作小结</title>
+    <url>/2026/08/01/mes-monthly-2026-07/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-07/cover.png" class="">
 
-<p>5 月（约 <strong>220+ 次提交</strong>、合并 PR <strong>#239–#281</strong>）主线落在业务现场能力：交接班 Docx 模型导入、液体码头&#x2F;船舶作业增强、仪表位号与报表关联，以及 RTDB&#x2F;ISYS 采集链路。改动最集中的是 <code>mes-operation</code>、<code>mes-measure</code>、<code>mes-vessel-operation</code>，辅以 <code>mes-web</code> &#x2F; <code>mes-rtdb</code>。</p>
-<h2 id="一、交接班-ShiftLog（中下旬主线）"><a href="#一、交接班-ShiftLog（中下旬主线）" class="headerlink" title="一、交接班 ShiftLog（中下旬主线）"></a>一、交接班 ShiftLog（中下旬主线）</h2><ul>
-<li>Docx 模型导入与解析预览（#263）：锚点注入、单元格模式、输入类型与公式处理。</li>
-<li>跳过孤儿锚点（#270）、批量删除与归属校验、调度日志预览。</li>
-<li>Docx 解析器持续增强（#278）：条目类型、标签推断、TABLE_STR_BC 批量生成等。</li>
-<li>月末补齐 docx_code 唯一性校验（#281）。</li>
+<p>7 月（约 <strong>400+ 次提交</strong>、合并 PR <strong>#312–#367</strong>）主线是把 <strong>mes-ai</strong> 从可用原型推进到能耗&#x2F;生产运行可落地，并顺带补齐权限、调度、图表与安全。改动最集中的模块是 <code>mes-ai</code>，其次 <code>mes-web</code> &#x2F; <code>mes-security</code> &#x2F; <code>mes-chart</code>。</p>
+<h2 id="一、MES-AI-平台能力（全月主线）"><a href="#一、MES-AI-平台能力（全月主线）" class="headerlink" title="一、MES-AI 平台能力（全月主线）"></a>一、MES-AI 平台能力（全月主线）</h2><ul>
+<li><strong>多 Agent &#x2F; 路由</strong>：协作 MVP、首页浮动助手接入 <code>mes_router</code>、窗口最大化、会话与统计增强。</li>
+<li><strong>工具调用（FC&#x2F;ReAct）</strong>：空工具调用恢复与 nudge、互斥意图、few-shot &#x2F; <code>handler_config</code> 常见错误提示、同参重复调用治理、运行日志可观测与重试。</li>
+<li><strong>SQL 工具链</strong>：参数槽位抽取、日期区间（含半月）、列标签&#x2F;排序、存储过程工具、结果图表与表格渲染（列组、着色、汇总行、<code>excludeFromUiTable</code>）。</li>
+<li><strong>模型与配置</strong>：thinking 模式、采样参数、工具业务分类、硬编码治理（默认模型可配置等）。</li>
+<li><strong>管理端</strong>：工具&#x2F;Agent 列表与编辑、级联删除、聊天停止、用户改消息、反馈&#x2F;复测标记、页面规范（按钮&#x2F;<code>msg</code>）。</li>
 </ul>
-<h2 id="二、船舶-液体码头作业"><a href="#二、船舶-液体码头作业" class="headerlink" title="二、船舶 &#x2F; 液体码头作业"></a>二、船舶 &#x2F; 液体码头作业</h2><ul>
-<li>内外贸字段、管线名称、货种筛选与泊位告警（#239&#x2F;#241&#x2F;#246&#x2F;#248）。</li>
-<li>收发油罐按物料多选（#244）；船名模糊检索等终端体验。</li>
-<li>船舶动态导入：到港时间格式与提示信息修复（#258&#x2F;#276）。</li>
-<li>排船页接入真实 LLM 辅助（#275）。</li>
+<h2 id="二、业务智能体落地"><a href="#二、业务智能体落地" class="headerlink" title="二、业务智能体落地"></a>二、业务智能体落地</h2><ul>
+<li><strong>能耗分析</strong>：同比环比、日表多装置查询、<code>Z_View_NHFX_*</code>、列显隐与意图策略、图表双轴等多轮打磨。</li>
+<li><strong>生产运行 &#x2F; 工程师日志</strong>：填报状态意图与工具互斥、工程师&#x2F;部门长问题频次与运行日志查询工具；月末落地 <strong>Eos 工程师日志</strong> 定时提交模块（#366）。</li>
+<li><strong>生产运行 FC 智能体</strong>（#324）及相关 SQL&#x2F;提示持续迭代。</li>
 </ul>
-<h2 id="三、仪表位号与报表"><a href="#三、仪表位号与报表" class="headerlink" title="三、仪表位号与报表"></a>三、仪表位号与报表</h2><ul>
-<li>手动采集按钮（#254）；位号配置、导入导出、唯一性与时间处理（#267）。</li>
-<li>关联报表模板展示与批量查询、模板维度（#252&#x2F;#265）。</li>
-<li>报表&#x2F;位号侧过滤与 jqGrid 行范围选择。</li>
+<h2 id="三、权限与安全"><a href="#三、权限与安全" class="headerlink" title="三、权限与安全"></a>三、权限与安全</h2><ul>
+<li>Eos 角色对象权限、单权限替换模式、eosrole 一次完成 EOS+MES 用户授权。</li>
+<li>JSON 请求加密、XSS 过滤与 AI&#x2F;Chart 定点抽检。</li>
+<li>mes-chart 安全与可维护性改造。</li>
 </ul>
-<h2 id="四、实时库与工程体验"><a href="#四、实时库与工程体验" class="headerlink" title="四、实时库与工程体验"></a>四、实时库与工程体验</h2><ul>
-<li>RTDB ISYS SDK RMI 回调（#271）；ISYS 配置与 HTTP 客户端增强。</li>
-<li>SpringDoc OpenAPI &#x2F; Swagger UI 接入。</li>
-<li>多 Tab 溢出箭头滚动（#273）、滚动条样式、模态间菜单切换；菜单关键词逗号 OR 搜索（#269）。</li>
-<li>反馈排程关闭&#x2F;驳回态隐藏按钮等细节（#250）。</li>
+<h2 id="四、基础设施与其它业务"><a href="#四、基础设施与其它业务" class="headerlink" title="四、基础设施与其它业务"></a>四、基础设施与其它业务</h2><ul>
+<li><strong>Quartz</strong>：P0&#x2F;P1&#x2F;P2 工程化、超时控制、失败告警、任务日志状态。</li>
+<li><strong>工作台</strong> P0–P2（#327）。</li>
+<li><strong>船舶</strong>：<code>vesselOperationDynamicId</code> 终端强制&#x2F;校验。</li>
+<li>Excel&#x2F;JXLS、用户导出、在线消息详情、jqGrid 全局错误处理、本地 LLM profile 等。</li>
 </ul>
 <h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
 <thead>
@@ -4337,19 +4433,19 @@
 </thead>
 <tbody><tr>
 <td>上旬</td>
-<td>液体码头罐&#x2F;管线&#x2F;货种、位号手动采集、报表模板维度</td>
+<td>Eos 权限、本地 LLM、AI 管理端基础、聊天停止、生产运行 FC</td>
 </tr>
 <tr>
 <td>中旬</td>
-<td>交接班 Docx 导入起步、位号关联报表、菜单搜索与 UI 修复</td>
+<td>运行可观测、意图互斥、槽位抽取、加密&#x2F;XSS、协作与图表</td>
 </tr>
 <tr>
 <td>下旬</td>
-<td>ShiftLog 解析深化、RTDB RMI、排船 AI、到港时间导入、docx 唯一性</td>
+<td>多 Agent 路由入口、Quartz、能耗 SQL&#x2F;表格体系、工程师日志模块、硬编码治理</td>
 </tr>
 </tbody></table>
 <hr>
-<p><strong>一句话</strong>：5 月把交接班 Docx 导入做成可用链路，并加强液体码头作业与仪表采集&#x2F;报表关联；实时库回调与若干前端体验同步落地，为 6 月平台化（AI&#x2F;能耗&#x2F;图表）腾出业务底座。</p>
+<p><strong>一句话</strong>：7 月把 MES-AI 做成「能路由、能调工具、能出表&#x2F;图、能追日志」的平台，并在能耗分析与生产运行上形成可演示的业务闭环；权限、调度、图表安全同步加固。</p>
 ]]></content>
       <categories>
         <category>日志</category>
@@ -4358,8 +4454,7 @@
         <tag>工作小结</tag>
         <tag>MES</tag>
         <tag>月报</tag>
-        <tag>交接班</tag>
-        <tag>船舶作业</tag>
+        <tag>mes-ai</tag>
       </tags>
   </entry>
   <entry>
@@ -4415,8 +4510,8 @@
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>mes-ai</tag>
         <tag>月报</tag>
+        <tag>mes-ai</tag>
         <tag>mes-chart</tag>
       </tags>
   </entry>
@@ -4482,118 +4577,6 @@
         <tag>mes-chart</tag>
         <tag>mes-measure</tag>
         <tag>mes-rtdb</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 本周工作小结（2026-07-28 ~ 08-01）</title>
-    <url>/2026/08/01/mes-weekly-2026-w31/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-weekly-2026-w31/cover.png" class="">
-
-<p>本周（7&#x2F;28–8&#x2F;1）工作以 <strong>MES-AI 能耗分析与对话表格展示</strong> 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。</p>
-<h2 id="一、MES-AI-能耗智能体（主线）"><a href="#一、MES-AI-能耗智能体（主线）" class="headerlink" title="一、MES-AI 能耗智能体（主线）"></a>一、MES-AI 能耗智能体（主线）</h2><ul>
-<li><strong>SQL 工具与参数</strong>：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。</li>
-<li><strong>日表查询</strong>：新增 <code>energy_nhfx_day</code> &#x2F; <code>Z_View_NHFX_TABLE</code> 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。</li>
-<li><strong>表格与图表</strong>：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、<code>excludeFromUiTable</code> 隐藏辅助结果（#365）。</li>
-<li><strong>稳定性</strong>：<code>StoredProcToolHandler</code> 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。</li>
-<li><strong>硬编码治理</strong>：默认模型可配置、Embedding base-url 清理等 P0 项合入（#367）。</li>
-</ul>
-<h2 id="二、AI-管理端与规范"><a href="#二、AI-管理端与规范" class="headerlink" title="二、AI 管理端与规范"></a>二、AI 管理端与规范</h2><ul>
-<li>AI 列表&#x2F;编辑页统一按钮样式、导航、成功提示改用 <code>msg</code>（#364）。</li>
-<li>Cursor 规则与页面约定对齐（成功&#x2F;失败提示、按钮风格）。</li>
-</ul>
-<h2 id="三、Eos-安全任务"><a href="#三、Eos-安全任务" class="headerlink" title="三、Eos &#x2F; 安全任务"></a>三、Eos &#x2F; 安全任务</h2><ul>
-<li>新增 <strong>Eos 工程师日志</strong> 模块（OpenService 客户端、定时任务、装置配置、测试）（#366）。</li>
-<li>日常用 skill&#x2F;脚本按 token 批量生成各装置工程师日志。</li>
-<li>补充&#x2F;更新 EOS 角色-菜单、角色树 nodeId&#x2F;objectId 文档。</li>
-</ul>
-<h2 id="四、船舶作业"><a href="#四、船舶作业" class="headerlink" title="四、船舶作业"></a>四、船舶作业</h2><ul>
-<li>终端侧强制&#x2F;校验 <code>vesselOperationDynamicId</code>（#362）。</li>
-<li>完善到离港接口与 <code>mes-measure-vessel</code> ↔ <code>mes-vessel-operation</code> 调用说明文档。</li>
-</ul>
-<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a>五、其他</h2><ul>
-<li>mesdata 存储过程&#x2F;函数梳理、能耗模型数据核对、日志错误报告更新。</li>
-<li>README 与若干 AI&#x2F;业务 PDF 文档整理。</li>
-</ul>
-<h2 id="六、周末进行中"><a href="#六、周末进行中" class="headerlink" title="六、周末进行中"></a>六、周末进行中</h2><p>本地仍有未合入改动：<code>ai-chat-render.js</code>、若干 AI HTML，以及 <code>index.html</code> &#x2F; <code>main.css</code>（偏首页&#x2F;样式微调）。</p>
-<hr>
-<p><strong>一句话</strong>：本周把能耗 AI 从「能查」推进到「表格好看、图表可用、结果可控、配置可治理」，并完成工程师日志自动化与船舶动态 ID 校验。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>能耗分析</tag>
-        <tag>Eos</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年三季度工作小结</title>
-    <url>/2026/09/29/mes-quarterly-2026-q3/</url>
-    <content><![CDATA[<img src="/2026/09/29/mes-quarterly-2026-q3/cover.png" class="">
-
-<p>2026 年三季度（7–9 月，约 <strong>1108</strong> 次提交：7 月 402 &#x2F; 8 月 428 &#x2F; 9 月 278）合并 PR 约 <strong>#312–#385</strong>（约 61 个）。主线是把 <strong>mes-ai</strong> 从「能问」推进到「能查、能画、可观测、可回滚」，并同步加深看板能力、计量导入闭环，以及多应用拆分与实时库底座。触达最多模块：<code>mes-ai</code> ≫ <code>mes-chart</code> &#x2F; <code>mes-web</code> &#x2F; <code>mes-measure</code> &#x2F; <code>mes-core</code>；另有 <code>mes-security</code>、<code>mes-report</code>、<code>mes-rtdb</code>、<code>mes-visual</code> 等持续迭代。</p>
-<h2 id="一、MES-AI：工具链、多-Agent-与可观测"><a href="#一、MES-AI：工具链、多-Agent-与可观测" class="headerlink" title="一、MES-AI：工具链、多 Agent 与可观测"></a>一、MES-AI：工具链、多 Agent 与可观测</h2><ul>
-<li><strong>多 Agent &#x2F; 路由</strong>：多 Agent 入口、协作子 Agent 并行与隔离上下文、工具互斥与示例增强、Planner 多专业、工具移交编辑（#352、#368、#369 等）。</li>
-<li><strong>SQL &#x2F; 存储过程工具链</strong>：参数槽位、存储过程工具、相对月份参数、<code>excludeFromUiTable</code>、双周期对比图、<code>sql_compose</code> 配方化拼装（#344、#356、#357、#365、#371）。</li>
-<li><strong>对话体验</strong>：停止生成、内联图表、Markdown 展示、表格列组&#x2F;着色&#x2F;合计行、答案选择、会话历史（#326、#360、#377、#358–#361）。</li>
-<li><strong>可观测与治理</strong>：运行轨迹、重试&#x2F;复测反馈、LLM API 用量记录、Agent&#x2F;Tool 配置快照备份回滚、本地 LLM profile（#328、#333、#374、#314）。</li>
-<li><strong>业务场景</strong>：生产运行 FC、能耗日查询&#x2F;饼图趋势、联锁投用率、装置开停工区间、工程师日志录入（#324、#363、#381、#366）。</li>
-<li><strong>AgentScope</strong>：8 月引入子运行时，子 Agent 配置、权限模式与协作编排联动。</li>
-</ul>
-<h2 id="二、看板与图表（mes-chart）"><a href="#二、看板与图表（mes-chart）" class="headerlink" title="二、看板与图表（mes-chart）"></a>二、看板与图表（mes-chart）</h2><ul>
-<li><strong>能力增强合入 #384</strong>：书签 URL、筛选联动、透视、虚拟滚动、看板导出、数字卡下钻、SQL 安全校验（Druid）等。</li>
-<li><strong>能耗与下钻</strong>：饼图&#x2F;趋势&#x2F;同比、图表下钻到明细、嵌套饼色相与零值过滤。</li>
-<li><strong>演示与运维</strong>：DEMO 组织看板 KPI 与末级部门人数表、数据库监控阻塞数报警并跳转解锁页。</li>
-<li><strong>工艺可视化</strong>：ISA &#x2F; P&amp;ID 符号面板与相关资产页交互。</li>
-</ul>
-<h2 id="三、业务模块：计量、报表、船舶与计划"><a href="#三、业务模块：计量、报表、船舶与计划" class="headerlink" title="三、业务模块：计量、报表、船舶与计划"></a>三、业务模块：计量、报表、船舶与计划</h2><ul>
-<li><strong>计量器具（msr）</strong>：菜单&#x2F;字典种子、xlsm 模板与 VBA、部门&#x2F;装置筛选、导入 zip 与本机一键准备、VLOOKUP 装置查找。</li>
-<li><strong>报表</strong>：模板历史&#x2F;回滚&#x2F;检查点、AI 公式检查（#385）、报表调度与 Quartz 联动（任务卡、上次结果&#x2F;下次执行）。</li>
-<li><strong>船舶 &#x2F; 罐区 &#x2F; 计划</strong>：月度运行 widget、黑名单导入导出、罐日与库存平衡 UI 优化、计划范围导入摘要与未匹配装置提示。</li>
-<li><strong>工作台</strong>：P0–P2、到期提醒工作台（#327、#383）。</li>
-</ul>
-<h2 id="四、平台、权限与基础设施"><a href="#四、平台、权限与基础设施" class="headerlink" title="四、平台、权限与基础设施"></a>四、平台、权限与基础设施</h2><ul>
-<li><strong>EOS 权限与菜单</strong>：角色对象权限、批量删权、菜单 v2（拖拽排序、按 app 检索、刷新 EOS URL &#x2F; hash）。</li>
-<li><strong>多应用拆分</strong>：平台抽出，mes-web &#x2F; 报表 &#x2F; 调度独立子应用（<code>feat/mes-app</code>），依赖与文档同步整理。</li>
-<li><strong>安全与通用</strong>：JSON 请求加密、用户导出、jqGrid 全局错误处理、在线消息详情。</li>
-<li><strong>调度与实时库</strong>：Quartz P0–P2 工程化；TSDB &#x2F; ISYS SDK 接入、实时&#x2F;历史 client 池与分锁、监控页挂菜单。</li>
-<li><strong>其它</strong>：LIMS 数据源配置、EOS 文档数据、可视化工艺面板等。</li>
-</ul>
-<h2 id="五、季度节奏"><a href="#五、季度节奏" class="headerlink" title="五、季度节奏"></a>五、季度节奏</h2><table>
-<thead>
-<tr>
-<th>月份</th>
-<th>重点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>7 月</strong></td>
-<td>AI 工具链与多 Agent 底座、Quartz 工程化、工作台 P0–P2、EOS 权限与工程师日志</td>
-</tr>
-<tr>
-<td><strong>8 月</strong></td>
-<td>对话内联图 &#x2F; 能耗图、sql_compose 与双区间、AgentScope、看板下钻、计量与到期提醒；发版 <code>release-2026-08-25</code></td>
-</tr>
-<tr>
-<td><strong>9 月</strong></td>
-<td>看板能力合入（#384）、报表公式检查（#385）、计量 xlsm、多应用 &#x2F; 菜单 v2、TSDB、报表调度</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>一句话</strong>：三季度把 MES-AI 做成可查询、可出图、可追踪与可回滚的生产能力，看板与计量导入闭环同步成型，并启动多应用拆分与实时库底座，为后续独立部署与时序数据接入铺路。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>mes-chart</tag>
-        <tag>季报</tag>
       </tags>
   </entry>
   <entry>
@@ -4729,6 +4712,118 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年三季度工作小结</title>
+    <url>/2026/09/29/mes-quarterly-2026-q3/</url>
+    <content><![CDATA[<img src="/2026/09/29/mes-quarterly-2026-q3/cover.png" class="">
+
+<p>2026 年三季度（7–9 月，约 <strong>1108</strong> 次提交：7 月 402 &#x2F; 8 月 428 &#x2F; 9 月 278）合并 PR 约 <strong>#312–#385</strong>（约 61 个）。主线是把 <strong>mes-ai</strong> 从「能问」推进到「能查、能画、可观测、可回滚」，并同步加深看板能力、计量导入闭环，以及多应用拆分与实时库底座。触达最多模块：<code>mes-ai</code> ≫ <code>mes-chart</code> &#x2F; <code>mes-web</code> &#x2F; <code>mes-measure</code> &#x2F; <code>mes-core</code>；另有 <code>mes-security</code>、<code>mes-report</code>、<code>mes-rtdb</code>、<code>mes-visual</code> 等持续迭代。</p>
+<h2 id="一、MES-AI：工具链、多-Agent-与可观测"><a href="#一、MES-AI：工具链、多-Agent-与可观测" class="headerlink" title="一、MES-AI：工具链、多 Agent 与可观测"></a>一、MES-AI：工具链、多 Agent 与可观测</h2><ul>
+<li><strong>多 Agent &#x2F; 路由</strong>：多 Agent 入口、协作子 Agent 并行与隔离上下文、工具互斥与示例增强、Planner 多专业、工具移交编辑（#352、#368、#369 等）。</li>
+<li><strong>SQL &#x2F; 存储过程工具链</strong>：参数槽位、存储过程工具、相对月份参数、<code>excludeFromUiTable</code>、双周期对比图、<code>sql_compose</code> 配方化拼装（#344、#356、#357、#365、#371）。</li>
+<li><strong>对话体验</strong>：停止生成、内联图表、Markdown 展示、表格列组&#x2F;着色&#x2F;合计行、答案选择、会话历史（#326、#360、#377、#358–#361）。</li>
+<li><strong>可观测与治理</strong>：运行轨迹、重试&#x2F;复测反馈、LLM API 用量记录、Agent&#x2F;Tool 配置快照备份回滚、本地 LLM profile（#328、#333、#374、#314）。</li>
+<li><strong>业务场景</strong>：生产运行 FC、能耗日查询&#x2F;饼图趋势、联锁投用率、装置开停工区间、工程师日志录入（#324、#363、#381、#366）。</li>
+<li><strong>AgentScope</strong>：8 月引入子运行时，子 Agent 配置、权限模式与协作编排联动。</li>
+</ul>
+<h2 id="二、看板与图表（mes-chart）"><a href="#二、看板与图表（mes-chart）" class="headerlink" title="二、看板与图表（mes-chart）"></a>二、看板与图表（mes-chart）</h2><ul>
+<li><strong>能力增强合入 #384</strong>：书签 URL、筛选联动、透视、虚拟滚动、看板导出、数字卡下钻、SQL 安全校验（Druid）等。</li>
+<li><strong>能耗与下钻</strong>：饼图&#x2F;趋势&#x2F;同比、图表下钻到明细、嵌套饼色相与零值过滤。</li>
+<li><strong>演示与运维</strong>：DEMO 组织看板 KPI 与末级部门人数表、数据库监控阻塞数报警并跳转解锁页。</li>
+<li><strong>工艺可视化</strong>：ISA &#x2F; P&amp;ID 符号面板与相关资产页交互。</li>
+</ul>
+<h2 id="三、业务模块：计量、报表、船舶与计划"><a href="#三、业务模块：计量、报表、船舶与计划" class="headerlink" title="三、业务模块：计量、报表、船舶与计划"></a>三、业务模块：计量、报表、船舶与计划</h2><ul>
+<li><strong>计量器具（msr）</strong>：菜单&#x2F;字典种子、xlsm 模板与 VBA、部门&#x2F;装置筛选、导入 zip 与本机一键准备、VLOOKUP 装置查找。</li>
+<li><strong>报表</strong>：模板历史&#x2F;回滚&#x2F;检查点、AI 公式检查（#385）、报表调度与 Quartz 联动（任务卡、上次结果&#x2F;下次执行）。</li>
+<li><strong>船舶 &#x2F; 罐区 &#x2F; 计划</strong>：月度运行 widget、黑名单导入导出、罐日与库存平衡 UI 优化、计划范围导入摘要与未匹配装置提示。</li>
+<li><strong>工作台</strong>：P0–P2、到期提醒工作台（#327、#383）。</li>
+</ul>
+<h2 id="四、平台、权限与基础设施"><a href="#四、平台、权限与基础设施" class="headerlink" title="四、平台、权限与基础设施"></a>四、平台、权限与基础设施</h2><ul>
+<li><strong>EOS 权限与菜单</strong>：角色对象权限、批量删权、菜单 v2（拖拽排序、按 app 检索、刷新 EOS URL &#x2F; hash）。</li>
+<li><strong>多应用拆分</strong>：平台抽出，mes-web &#x2F; 报表 &#x2F; 调度独立子应用（<code>feat/mes-app</code>），依赖与文档同步整理。</li>
+<li><strong>安全与通用</strong>：JSON 请求加密、用户导出、jqGrid 全局错误处理、在线消息详情。</li>
+<li><strong>调度与实时库</strong>：Quartz P0–P2 工程化；TSDB &#x2F; ISYS SDK 接入、实时&#x2F;历史 client 池与分锁、监控页挂菜单。</li>
+<li><strong>其它</strong>：LIMS 数据源配置、EOS 文档数据、可视化工艺面板等。</li>
+</ul>
+<h2 id="五、季度节奏"><a href="#五、季度节奏" class="headerlink" title="五、季度节奏"></a>五、季度节奏</h2><table>
+<thead>
+<tr>
+<th>月份</th>
+<th>重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>7 月</strong></td>
+<td>AI 工具链与多 Agent 底座、Quartz 工程化、工作台 P0–P2、EOS 权限与工程师日志</td>
+</tr>
+<tr>
+<td><strong>8 月</strong></td>
+<td>对话内联图 &#x2F; 能耗图、sql_compose 与双区间、AgentScope、看板下钻、计量与到期提醒；发版 <code>release-2026-08-25</code></td>
+</tr>
+<tr>
+<td><strong>9 月</strong></td>
+<td>看板能力合入（#384）、报表公式检查（#385）、计量 xlsm、多应用 &#x2F; 菜单 v2、TSDB、报表调度</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：三季度把 MES-AI 做成可查询、可出图、可追踪与可回滚的生产能力，看板与计量导入闭环同步成型，并启动多应用拆分与实时库底座，为后续独立部署与时序数据接入铺路。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-chart</tag>
+        <tag>季报</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 本周工作小结（2026-07-28 ~ 08-01）</title>
+    <url>/2026/08/01/mes-weekly-2026-w31/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-weekly-2026-w31/cover.png" class="">
+
+<p>本周（7&#x2F;28–8&#x2F;1）工作以 <strong>MES-AI 能耗分析与对话表格展示</strong> 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。</p>
+<h2 id="一、MES-AI-能耗智能体（主线）"><a href="#一、MES-AI-能耗智能体（主线）" class="headerlink" title="一、MES-AI 能耗智能体（主线）"></a>一、MES-AI 能耗智能体（主线）</h2><ul>
+<li><strong>SQL 工具与参数</strong>：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。</li>
+<li><strong>日表查询</strong>：新增 <code>energy_nhfx_day</code> &#x2F; <code>Z_View_NHFX_TABLE</code> 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。</li>
+<li><strong>表格与图表</strong>：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、<code>excludeFromUiTable</code> 隐藏辅助结果（#365）。</li>
+<li><strong>稳定性</strong>：<code>StoredProcToolHandler</code> 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。</li>
+<li><strong>硬编码治理</strong>：默认模型可配置、Embedding base-url 清理等 P0 项合入（#367）。</li>
+</ul>
+<h2 id="二、AI-管理端与规范"><a href="#二、AI-管理端与规范" class="headerlink" title="二、AI 管理端与规范"></a>二、AI 管理端与规范</h2><ul>
+<li>AI 列表&#x2F;编辑页统一按钮样式、导航、成功提示改用 <code>msg</code>（#364）。</li>
+<li>Cursor 规则与页面约定对齐（成功&#x2F;失败提示、按钮风格）。</li>
+</ul>
+<h2 id="三、Eos-安全任务"><a href="#三、Eos-安全任务" class="headerlink" title="三、Eos &#x2F; 安全任务"></a>三、Eos &#x2F; 安全任务</h2><ul>
+<li>新增 <strong>Eos 工程师日志</strong> 模块（OpenService 客户端、定时任务、装置配置、测试）（#366）。</li>
+<li>日常用 skill&#x2F;脚本按 token 批量生成各装置工程师日志。</li>
+<li>补充&#x2F;更新 EOS 角色-菜单、角色树 nodeId&#x2F;objectId 文档。</li>
+</ul>
+<h2 id="四、船舶作业"><a href="#四、船舶作业" class="headerlink" title="四、船舶作业"></a>四、船舶作业</h2><ul>
+<li>终端侧强制&#x2F;校验 <code>vesselOperationDynamicId</code>（#362）。</li>
+<li>完善到离港接口与 <code>mes-measure-vessel</code> ↔ <code>mes-vessel-operation</code> 调用说明文档。</li>
+</ul>
+<h2 id="五、其他"><a href="#五、其他" class="headerlink" title="五、其他"></a>五、其他</h2><ul>
+<li>mesdata 存储过程&#x2F;函数梳理、能耗模型数据核对、日志错误报告更新。</li>
+<li>README 与若干 AI&#x2F;业务 PDF 文档整理。</li>
+</ul>
+<h2 id="六、周末进行中"><a href="#六、周末进行中" class="headerlink" title="六、周末进行中"></a>六、周末进行中</h2><p>本地仍有未合入改动：<code>ai-chat-render.js</code>、若干 AI HTML，以及 <code>index.html</code> &#x2F; <code>main.css</code>（偏首页&#x2F;样式微调）。</p>
+<hr>
+<p><strong>一句话</strong>：本周把能耗 AI 从「能查」推进到「表格好看、图表可用、结果可控、配置可治理」，并完成工程师日志自动化与船舶动态 ID 校验。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>能耗分析</tag>
+        <tag>Eos</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年第 32 周工作小结</title>
     <url>/2026/08/06/mes-weekly-2026-w32/</url>
     <content><![CDATA[<img src="/2026/08/06/mes-weekly-2026-w32/cover.png" class="">
@@ -4775,60 +4870,10 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
-        <tag>周报</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 35 周工作小结</title>
-    <url>/2026/08/31/mes-weekly-2026-w35/</url>
-    <content><![CDATA[<img src="/2026/08/31/mes-weekly-2026-w35/cover.png" class="">
-
-<p>本周（8&#x2F;24–8&#x2F;29，约 <strong>85 次提交</strong>，合并 PR <strong>#174</strong>、**#382** 等）主线在 <strong>壳层导航体验</strong>（全局搜索、侧栏、模块 Tab）、<strong>LIMS 数据源与位号对接</strong>、<strong>本地 bge-m3 embedding</strong>，以及工作台到期提醒与 EOS 权限移除。主力模块 <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-factory</code> &#x2F; <code>mes-ai</code>。</p>
-<h2 id="一、壳层导航与全局搜索（-174）"><a href="#一、壳层导航与全局搜索（-174）" class="headerlink" title="一、壳层导航与全局搜索（#174）"></a>一、壳层导航与全局搜索（#174）</h2><ul>
-<li><strong>全局菜单搜索</strong>：组件布局、响应式样式与状态管理；z-index 与下拉交互</li>
-<li><strong>侧栏</strong>：折叠态展示、滚动行为、本地过滤；菜单加载后再初始化路由</li>
-<li><strong>模块 Tab &#x2F; 导航栏</strong>：Tab 布局与样式、打开方式项；页脚版权年份动态化</li>
-<li>角色详情页布局可读性调整</li>
-</ul>
-<h2 id="二、LIMS-数据源与位号"><a href="#二、LIMS-数据源与位号" class="headerlink" title="二、LIMS 数据源与位号"></a>二、LIMS 数据源与位号</h2><ul>
-<li><strong>LIMS 数据源配置</strong>：RDB SQL 数据源实现；精度保留；<code>sys_config</code> value 扩至 4000</li>
-<li><strong>结果数据</strong>：筛选排序、网格配置与菜单 SQL</li>
-<li><strong>位号（fm）</strong>：导入下载对接 LIMS；采集流程与样式收敛</li>
-<li>数据源配置页 JSON 编辑器</li>
-</ul>
-<h2 id="三、AI-embedding-与知识库"><a href="#三、AI-embedding-与知识库" class="headerlink" title="三、AI embedding 与知识库"></a>三、AI embedding 与知识库</h2><ul>
-<li>默认改用本地 <strong>bge-m3</strong> embedding（免 API Key）；Docker 环境配置同步</li>
-<li>知识库 <strong>测试检索</strong> 能力与 UI</li>
-<li>当前时间预调用（系统消息前置合并）；SQL 工具参数解析增强</li>
-</ul>
-<h2 id="四、工作台、到期提醒与容器"><a href="#四、工作台、到期提醒与容器" class="headerlink" title="四、工作台、到期提醒与容器"></a>四、工作台、到期提醒与容器</h2><ul>
-<li>首页 badge 接口与工作台快照&#x2F;超时处理</li>
-<li>到期提醒：状态判定、聚合调度、复制；工作台提醒汇总</li>
-<li>容器工作台 providers 与状态计数；任务组参数加载</li>
-<li>首页提示统一为 <code>msg</code> &#x2F; <code>alert</code></li>
-</ul>
-<h2 id="五、工艺可视化、过程控制与安全"><a href="#五、工艺可视化、过程控制与安全" class="headerlink" title="五、工艺可视化、过程控制与安全"></a>五、工艺可视化、过程控制与安全</h2><ul>
-<li><strong>P&amp;ID</strong>：集成 draw.io Stencils、ISA 符号管理；SVG 描边与样式归一</li>
-<li><strong>过程控制</strong>（#382）：超限异常记录时长计算与写入</li>
-<li><strong>EOS 权限</strong>：角色权限「移除授权」模式；清理孤立空目录</li>
-<li>Docker 本地直连端口映射、Flowable schema 自动升级等开发便利项</li>
-</ul>
-<hr>
-<p><strong>一句话</strong>：本周以壳层导航与全局搜索落地为主，LIMS 数据源&#x2F;位号与本地 embedding 并进，工作台到期提醒与 P&amp;ID 图元、EOS 权限移除补齐平台与安全侧能力。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>周报</tag>
-        <tag>mes-web</tag>
-        <tag>LIMS</tag>
       </tags>
   </entry>
   <entry>
@@ -4874,10 +4919,60 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 35 周工作小结</title>
+    <url>/2026/08/31/mes-weekly-2026-w35/</url>
+    <content><![CDATA[<img src="/2026/08/31/mes-weekly-2026-w35/cover.png" class="">
+
+<p>本周（8&#x2F;24–8&#x2F;29，约 <strong>85 次提交</strong>，合并 PR <strong>#174</strong>、**#382** 等）主线在 <strong>壳层导航体验</strong>（全局搜索、侧栏、模块 Tab）、<strong>LIMS 数据源与位号对接</strong>、<strong>本地 bge-m3 embedding</strong>，以及工作台到期提醒与 EOS 权限移除。主力模块 <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-factory</code> &#x2F; <code>mes-ai</code>。</p>
+<h2 id="一、壳层导航与全局搜索（-174）"><a href="#一、壳层导航与全局搜索（-174）" class="headerlink" title="一、壳层导航与全局搜索（#174）"></a>一、壳层导航与全局搜索（#174）</h2><ul>
+<li><strong>全局菜单搜索</strong>：组件布局、响应式样式与状态管理；z-index 与下拉交互</li>
+<li><strong>侧栏</strong>：折叠态展示、滚动行为、本地过滤；菜单加载后再初始化路由</li>
+<li><strong>模块 Tab &#x2F; 导航栏</strong>：Tab 布局与样式、打开方式项；页脚版权年份动态化</li>
+<li>角色详情页布局可读性调整</li>
+</ul>
+<h2 id="二、LIMS-数据源与位号"><a href="#二、LIMS-数据源与位号" class="headerlink" title="二、LIMS 数据源与位号"></a>二、LIMS 数据源与位号</h2><ul>
+<li><strong>LIMS 数据源配置</strong>：RDB SQL 数据源实现；精度保留；<code>sys_config</code> value 扩至 4000</li>
+<li><strong>结果数据</strong>：筛选排序、网格配置与菜单 SQL</li>
+<li><strong>位号（fm）</strong>：导入下载对接 LIMS；采集流程与样式收敛</li>
+<li>数据源配置页 JSON 编辑器</li>
+</ul>
+<h2 id="三、AI-embedding-与知识库"><a href="#三、AI-embedding-与知识库" class="headerlink" title="三、AI embedding 与知识库"></a>三、AI embedding 与知识库</h2><ul>
+<li>默认改用本地 <strong>bge-m3</strong> embedding（免 API Key）；Docker 环境配置同步</li>
+<li>知识库 <strong>测试检索</strong> 能力与 UI</li>
+<li>当前时间预调用（系统消息前置合并）；SQL 工具参数解析增强</li>
+</ul>
+<h2 id="四、工作台、到期提醒与容器"><a href="#四、工作台、到期提醒与容器" class="headerlink" title="四、工作台、到期提醒与容器"></a>四、工作台、到期提醒与容器</h2><ul>
+<li>首页 badge 接口与工作台快照&#x2F;超时处理</li>
+<li>到期提醒：状态判定、聚合调度、复制；工作台提醒汇总</li>
+<li>容器工作台 providers 与状态计数；任务组参数加载</li>
+<li>首页提示统一为 <code>msg</code> &#x2F; <code>alert</code></li>
+</ul>
+<h2 id="五、工艺可视化、过程控制与安全"><a href="#五、工艺可视化、过程控制与安全" class="headerlink" title="五、工艺可视化、过程控制与安全"></a>五、工艺可视化、过程控制与安全</h2><ul>
+<li><strong>P&amp;ID</strong>：集成 draw.io Stencils、ISA 符号管理；SVG 描边与样式归一</li>
+<li><strong>过程控制</strong>（#382）：超限异常记录时长计算与写入</li>
+<li><strong>EOS 权限</strong>：角色权限「移除授权」模式；清理孤立空目录</li>
+<li>Docker 本地直连端口映射、Flowable schema 自动升级等开发便利项</li>
+</ul>
+<hr>
+<p><strong>一句话</strong>：本周以壳层导航与全局搜索落地为主，LIMS 数据源&#x2F;位号与本地 embedding 并进，工作台到期提醒与 P&amp;ID 图元、EOS 权限移除补齐平台与安全侧能力。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
         <tag>周报</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-web</tag>
+        <tag>LIMS</tag>
       </tags>
   </entry>
   <entry>
@@ -4955,11 +5050,89 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
         <tag>mes-measure</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 38 周工作小结</title>
+    <url>/2026/09/18/mes-weekly-2026-w38/</url>
+    <content><![CDATA[<img src="/2026/09/18/mes-weekly-2026-w38/cover.png" class="">
+
+<p>本周（9&#x2F;14–9&#x2F;18，约 <strong>41 次提交</strong>）主线是 <strong>计量器具台账与菜单落地</strong>，同时补齐 <strong>菜单管理 V2</strong>、<strong>AI 协作并行</strong> 与 <strong>LLM 用量记录</strong>。合入 master 的功能分支：<code>feature/llm-api-usage</code>、<code>feature/ai-collab-parallel-children</code>、<code>feature/msr-measuring-instrument-menu</code>；GitHub <a href="https://github.com/eppen/mes-parent/pull/385">#385</a> 于周一合入。主力模块 <code>mes-measure</code>、<code>mes-workflow</code>、<code>mes-ai</code>、<code>mes-core</code>、<code>mes-web</code>。</p>
+<h2 id="一、计量器具（mes-measure）"><a href="#一、计量器具（mes-measure）" class="headerlink" title="一、计量器具（mes-measure）"></a>一、计量器具（mes-measure）</h2><ul>
+<li>菜单排除部门，字典种子补齐</li>
+<li>运行部菜单可配置挂载目录，按 URL 识别；菜单挪出「计量器具」后不再误判未生成，同步时按配置目录创建或迁入</li>
+<li>台账列表扩展字段，增加人员关联</li>
+<li>模版下载、出厂日期选择、Excel 属性转换、周期单位选项收了一轮</li>
+</ul>
+<h2 id="二、菜单与目录"><a href="#二、菜单与目录" class="headerlink" title="二、菜单与目录"></a>二、菜单与目录</h2><ul>
+<li>菜单拖拽排序、批量改上级；选择上级树跳过 <code>parentId</code> 自引用脏数据</li>
+<li>EOS 目录树节点处理与交互收简</li>
+<li>安全侧支持把 MES 目录挂到已有 EOS 节点，不再新建树节点，并校验菜单与节点类型</li>
+</ul>
+<h2 id="三、AI-协作、用量与流程图（mes-ai）"><a href="#三、AI-协作、用量与流程图（mes-ai）" class="headerlink" title="三、AI 协作、用量与流程图（mes-ai）"></a>三、AI 协作、用量与流程图（mes-ai）</h2><ul>
+<li>协作子智能体并行执行、上下文隔离，新增 <code>child_concurrency</code> 限制并发</li>
+<li>对话与图表调用记录 LLM API 用量</li>
+<li>BPMN：自动布局与导入、名称属性清洗与校验、条件表达式清洗</li>
+<li>图表批量上限 <code>EXEC_BATCH_MAX_ITEMS</code> 从 20 提到 30</li>
+</ul>
+<h2 id="四、图表、报表与附件"><a href="#四、图表、报表与附件" class="headerlink" title="四、图表、报表与附件"></a>四、图表、报表与附件</h2><ul>
+<li>船舶图：近期计划船舶及数量查询、对应组件与下钻</li>
+<li>报表模版公式检查随 #385 合入；Excel 模版支持手动保存检查点</li>
+<li>附件删除同步回写 EOS 表头附件数，删除前校验权限</li>
+<li>文档全屏预览样式、船舶天气表单对齐小修</li>
+</ul>
+<h3 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h3><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>提交约数</th>
+<th>重心</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>09-14</td>
+<td>3</td>
+<td>#385 合入；模版检查点、文档预览</td>
+</tr>
+<tr>
+<td>09-15</td>
+<td>10</td>
+<td>LLM 用量、协作并行、计划船舶；两条 AI 分支合入 master</td>
+</tr>
+<tr>
+<td>09-16</td>
+<td>6</td>
+<td>BPMN 条件清洗、LLM 客户端、工程配置清理</td>
+</tr>
+<tr>
+<td>09-17</td>
+<td>11</td>
+<td>菜单拖拽与挂载目录；计量器具菜单分支合入 master</td>
+</tr>
+<tr>
+<td>09-18</td>
+<td>13</td>
+<td>器具台账字段与日期、目录挂接、附件删除</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：计量器具从菜单到台账基本能用，菜单管理 V2 和 AI 调用侧也各收了一截。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
         <tag>周报</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-measure</tag>
+        <tag>mes-web</tag>
       </tags>
   </entry>
   <entry>
@@ -5040,90 +5213,12 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-ai</tag>
         <tag>mes-chart</tag>
-        <tag>周报</tag>
         <tag>mes-report</tag>
         <tag>mes-plan</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 38 周工作小结</title>
-    <url>/2026/09/18/mes-weekly-2026-w38/</url>
-    <content><![CDATA[<img src="/2026/09/18/mes-weekly-2026-w38/cover.png" class="">
-
-<p>本周（9&#x2F;14–9&#x2F;18，约 <strong>41 次提交</strong>）主线是 <strong>计量器具台账与菜单落地</strong>，同时补齐 <strong>菜单管理 V2</strong>、<strong>AI 协作并行</strong> 与 <strong>LLM 用量记录</strong>。合入 master 的功能分支：<code>feature/llm-api-usage</code>、<code>feature/ai-collab-parallel-children</code>、<code>feature/msr-measuring-instrument-menu</code>；GitHub <a href="https://github.com/eppen/mes-parent/pull/385">#385</a> 于周一合入。主力模块 <code>mes-measure</code>、<code>mes-workflow</code>、<code>mes-ai</code>、<code>mes-core</code>、<code>mes-web</code>。</p>
-<h2 id="一、计量器具（mes-measure）"><a href="#一、计量器具（mes-measure）" class="headerlink" title="一、计量器具（mes-measure）"></a>一、计量器具（mes-measure）</h2><ul>
-<li>菜单排除部门，字典种子补齐</li>
-<li>运行部菜单可配置挂载目录，按 URL 识别；菜单挪出「计量器具」后不再误判未生成，同步时按配置目录创建或迁入</li>
-<li>台账列表扩展字段，增加人员关联</li>
-<li>模版下载、出厂日期选择、Excel 属性转换、周期单位选项收了一轮</li>
-</ul>
-<h2 id="二、菜单与目录"><a href="#二、菜单与目录" class="headerlink" title="二、菜单与目录"></a>二、菜单与目录</h2><ul>
-<li>菜单拖拽排序、批量改上级；选择上级树跳过 <code>parentId</code> 自引用脏数据</li>
-<li>EOS 目录树节点处理与交互收简</li>
-<li>安全侧支持把 MES 目录挂到已有 EOS 节点，不再新建树节点，并校验菜单与节点类型</li>
-</ul>
-<h2 id="三、AI-协作、用量与流程图（mes-ai）"><a href="#三、AI-协作、用量与流程图（mes-ai）" class="headerlink" title="三、AI 协作、用量与流程图（mes-ai）"></a>三、AI 协作、用量与流程图（mes-ai）</h2><ul>
-<li>协作子智能体并行执行、上下文隔离，新增 <code>child_concurrency</code> 限制并发</li>
-<li>对话与图表调用记录 LLM API 用量</li>
-<li>BPMN：自动布局与导入、名称属性清洗与校验、条件表达式清洗</li>
-<li>图表批量上限 <code>EXEC_BATCH_MAX_ITEMS</code> 从 20 提到 30</li>
-</ul>
-<h2 id="四、图表、报表与附件"><a href="#四、图表、报表与附件" class="headerlink" title="四、图表、报表与附件"></a>四、图表、报表与附件</h2><ul>
-<li>船舶图：近期计划船舶及数量查询、对应组件与下钻</li>
-<li>报表模版公式检查随 #385 合入；Excel 模版支持手动保存检查点</li>
-<li>附件删除同步回写 EOS 表头附件数，删除前校验权限</li>
-<li>文档全屏预览样式、船舶天气表单对齐小修</li>
-</ul>
-<h3 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h3><table>
-<thead>
-<tr>
-<th>日期</th>
-<th>提交约数</th>
-<th>重心</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>09-14</td>
-<td>3</td>
-<td>#385 合入；模版检查点、文档预览</td>
-</tr>
-<tr>
-<td>09-15</td>
-<td>10</td>
-<td>LLM 用量、协作并行、计划船舶；两条 AI 分支合入 master</td>
-</tr>
-<tr>
-<td>09-16</td>
-<td>6</td>
-<td>BPMN 条件清洗、LLM 客户端、工程配置清理</td>
-</tr>
-<tr>
-<td>09-17</td>
-<td>11</td>
-<td>菜单拖拽与挂载目录；计量器具菜单分支合入 master</td>
-</tr>
-<tr>
-<td>09-18</td>
-<td>13</td>
-<td>器具台账字段与日期、目录挂接、附件删除</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>一句话</strong>：计量器具从菜单到台账基本能用，菜单管理 V2 和 AI 调用侧也各收了一截。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-ai</tag>
-        <tag>mes-measure</tag>
-        <tag>周报</tag>
-        <tag>mes-web</tag>
       </tags>
   </entry>
   <entry>
@@ -5180,70 +5275,11 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-measure</tag>
         <tag>mes-rtdb</tag>
-        <tag>周报</tag>
         <tag>mes-quartz</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 41 周工作小结</title>
-    <url>/2026/10/10/mes-weekly-2026-w41/</url>
-    <content><![CDATA[<img src="/2026/10/10/mes-weekly-2026-w41/cover.png" class="">
-
-<p>本周（10&#x2F;6–10&#x2F;10，master 约 <strong>18 次提交</strong>）主线是 <strong>PI API（piapi64）Java 封装</strong> 与 <strong>实时库通讯完整性（Comm Int）</strong>，并顺带统一 <strong>Jackson 时间格式</strong>、清理 IO 模型与本地开发文档。合入分支：<code>copilot/add-java-wrapper-for-piapi64</code>、<code>feature/rtdb-comm-int</code>。主力模块 <code>mes-rtdb</code>、<code>mes-factory</code>、<code>mes-process-*</code>。</p>
-<h2 id="一、PI-API-piapi64-Java-封装（mes-rtdb-pi）"><a href="#一、PI-API-piapi64-Java-封装（mes-rtdb-pi）" class="headerlink" title="一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）"></a>一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）</h2><ul>
-<li>合入 <code>copilot/add-java-wrapper-for-piapi64</code>：JNA 对接 <code>piapi64</code> 原生库，经 RMI 对外提供快照等能力（<code>mes-rtdb-pi</code> &#x2F; <code>mes-rtdb-pi-core</code>）</li>
-<li>封装 <code>pisn_getsnapshots</code> <strong>批量读快照</strong>；完善快照取数错误处理</li>
-<li>支持 <strong>字符串点（string points）</strong>；补充 PI C API 参考与库加载测试文档</li>
-</ul>
-<h2 id="二、实时库通讯完整性-Comm-Int（mes-rtdb-process）"><a href="#二、实时库通讯完整性-Comm-Int（mes-rtdb-process）" class="headerlink" title="二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）"></a>二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）</h2><ul>
-<li>合入 <code>feature/rtdb-comm-int</code>：工艺卡 &#x2F; 自控 &#x2F; 联锁侧通讯完整性实体、服务、任务与前端列表页</li>
-<li>数据源侧增强 <strong>质量位校验</strong> 与空值处理；新增 <code>RtdbMissTracker</code> 及单测</li>
-<li>配套 SQL：<code>doc/sql/process_rtdb_comm_int.sql</code></li>
-</ul>
-<h2 id="三、IO-模型整理（InstrumentResult-Parameter）"><a href="#三、IO-模型整理（InstrumentResult-Parameter）" class="headerlink" title="三、IO 模型整理（InstrumentResult &#x2F; Parameter）"></a>三、IO 模型整理（InstrumentResult &#x2F; Parameter）</h2><ul>
-<li><code>InstrumentResult</code>：补文档、收敛旧方法并标废弃，配合数据源改造</li>
-<li><code>InstrumentParameter</code>：清理无用字段与注释</li>
-</ul>
-<h2 id="四、平台与文档杂项"><a href="#四、平台与文档杂项" class="headerlink" title="四、平台与文档杂项"></a>四、平台与文档杂项</h2><ul>
-<li>多子应用补齐 <code>spring.jackson</code> 时间格式；<code>SysRole</code> &#x2F; <code>SysUser</code> 等实体 <code>createTime</code> 显式 JSON 格式</li>
-<li>Docx 模板 <code>sortOrder</code> 处理修正</li>
-<li>本地开发：STS &#x2F; Nginx 文档整理、<code>/mes/</code> location 说明；API Key 占位改为 <code>local-no-key</code>；去掉无用 <code>hc4j-intf</code> 依赖</li>
-</ul>
-<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
-<thead>
-<tr>
-<th>时段</th>
-<th>侧重</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>周三</td>
-<td>PI wrapper 与 Comm Int 合入；Jackson &#x2F; Docx &#x2F; 本地文档</td>
-</tr>
-<tr>
-<td>周四</td>
-<td>批量快照、字符串点、PI 文档与 Instrument 清理</td>
-</tr>
-<tr>
-<td>周五</td>
-<td>InstrumentResult 文档化与废弃收敛</td>
-</tr>
-</tbody></table>
-<p>一句话：把 PI 原生能力接到 Java RMI 链路上，同时把工艺侧实时库「通讯是否断了」做成可查的 Comm Int 能力。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>mes-rtdb</tag>
-        <tag>周报</tag>
-        <tag>mes-factory</tag>
-        <tag>PI</tag>
       </tags>
   </entry>
   <entry>
@@ -5301,11 +5337,70 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-rtdb</tag>
-        <tag>周报</tag>
         <tag>mes-web</tag>
         <tag>mes-security</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 41 周工作小结</title>
+    <url>/2026/10/10/mes-weekly-2026-w41/</url>
+    <content><![CDATA[<img src="/2026/10/10/mes-weekly-2026-w41/cover.png" class="">
+
+<p>本周（10&#x2F;6–10&#x2F;10，master 约 <strong>18 次提交</strong>）主线是 <strong>PI API（piapi64）Java 封装</strong> 与 <strong>实时库通讯完整性（Comm Int）</strong>，并顺带统一 <strong>Jackson 时间格式</strong>、清理 IO 模型与本地开发文档。合入分支：<code>copilot/add-java-wrapper-for-piapi64</code>、<code>feature/rtdb-comm-int</code>。主力模块 <code>mes-rtdb</code>、<code>mes-factory</code>、<code>mes-process-*</code>。</p>
+<h2 id="一、PI-API-piapi64-Java-封装（mes-rtdb-pi）"><a href="#一、PI-API-piapi64-Java-封装（mes-rtdb-pi）" class="headerlink" title="一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）"></a>一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）</h2><ul>
+<li>合入 <code>copilot/add-java-wrapper-for-piapi64</code>：JNA 对接 <code>piapi64</code> 原生库，经 RMI 对外提供快照等能力（<code>mes-rtdb-pi</code> &#x2F; <code>mes-rtdb-pi-core</code>）</li>
+<li>封装 <code>pisn_getsnapshots</code> <strong>批量读快照</strong>；完善快照取数错误处理</li>
+<li>支持 <strong>字符串点（string points）</strong>；补充 PI C API 参考与库加载测试文档</li>
+</ul>
+<h2 id="二、实时库通讯完整性-Comm-Int（mes-rtdb-process）"><a href="#二、实时库通讯完整性-Comm-Int（mes-rtdb-process）" class="headerlink" title="二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）"></a>二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）</h2><ul>
+<li>合入 <code>feature/rtdb-comm-int</code>：工艺卡 &#x2F; 自控 &#x2F; 联锁侧通讯完整性实体、服务、任务与前端列表页</li>
+<li>数据源侧增强 <strong>质量位校验</strong> 与空值处理；新增 <code>RtdbMissTracker</code> 及单测</li>
+<li>配套 SQL：<code>doc/sql/process_rtdb_comm_int.sql</code></li>
+</ul>
+<h2 id="三、IO-模型整理（InstrumentResult-Parameter）"><a href="#三、IO-模型整理（InstrumentResult-Parameter）" class="headerlink" title="三、IO 模型整理（InstrumentResult &#x2F; Parameter）"></a>三、IO 模型整理（InstrumentResult &#x2F; Parameter）</h2><ul>
+<li><code>InstrumentResult</code>：补文档、收敛旧方法并标废弃，配合数据源改造</li>
+<li><code>InstrumentParameter</code>：清理无用字段与注释</li>
+</ul>
+<h2 id="四、平台与文档杂项"><a href="#四、平台与文档杂项" class="headerlink" title="四、平台与文档杂项"></a>四、平台与文档杂项</h2><ul>
+<li>多子应用补齐 <code>spring.jackson</code> 时间格式；<code>SysRole</code> &#x2F; <code>SysUser</code> 等实体 <code>createTime</code> 显式 JSON 格式</li>
+<li>Docx 模板 <code>sortOrder</code> 处理修正</li>
+<li>本地开发：STS &#x2F; Nginx 文档整理、<code>/mes/</code> location 说明；API Key 占位改为 <code>local-no-key</code>；去掉无用 <code>hc4j-intf</code> 依赖</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>侧重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>周三</td>
+<td>PI wrapper 与 Comm Int 合入；Jackson &#x2F; Docx &#x2F; 本地文档</td>
+</tr>
+<tr>
+<td>周四</td>
+<td>批量快照、字符串点、PI 文档与 Instrument 清理</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>InstrumentResult 文档化与废弃收敛</td>
+</tr>
+</tbody></table>
+<p>一句话：把 PI 原生能力接到 Java RMI 链路上，同时把工艺侧实时库「通讯是否断了」做成可查的 Comm Int 能力。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>周报</tag>
+        <tag>MES</tag>
+        <tag>mes-rtdb</tag>
+        <tag>mes-factory</tag>
+        <tag>PI</tag>
       </tags>
   </entry>
   <entry>
@@ -5375,10 +5470,77 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-indicator</tag>
-        <tag>周报</tag>
         <tag>mes-workflow</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 44 周工作小结</title>
+    <url>/2026/10/30/mes-weekly-2026-w44/</url>
+    <content><![CDATA[<img src="/2026/10/30/mes-weekly-2026-w44/cover.png" class="">
+
+<p>本周（10&#x2F;26–10&#x2F;30，约 <strong>37</strong> 条提交）主线从「流程设计器」切到「小指标公式能力」和「在线操作说明」铺开：周一重构类别树，周二把班组&#x2F;日&#x2F;月取数与公式编辑器一口气补齐，周三到周五把手册机制接到计划&#x2F;报表&#x2F;小指标&#x2F;计量多个模块，周五同时推进 <code>eos-nwf</code> 安装向导与联锁 AI 图表。文件改动触达面仍以 <code>mes-workflow</code>、<code>mes-core</code>、<code>mes-measure</code>、<code>mes-web</code>、<code>mes-ai</code> 等为主。</p>
+<h2 id="一、小指标公式编辑器（本周主战场）"><a href="#一、小指标公式编辑器（本周主战场）" class="headerlink" title="一、小指标公式编辑器（本周主战场）"></a>一、小指标公式编辑器（本周主战场）</h2><p>电厂小指标本周把「能配什么公式」往前推了一大截，编辑器与后端解析一起改：</p>
+<ul>
+<li>支持班组 &#x2F; 日 &#x2F; 月取数公式，复用既有 DB 解析链路</li>
+<li>公式编辑器补齐班组、仪表、条件值类型与级联选择；日&#x2F;月口径展示完整仪表取值类型</li>
+<li>W 条件支持班次口径；仪表页增加计算符号列并补齐比较符</li>
+<li>修正表元数据加载为空、编辑表单布局与初始化报错；条件值级联的侧线取值与响应式预置</li>
+<li>文档与样例同步：按口径显示说明，明确统一入口对 <code>DD</code> &#x2F; <code>if</code> 的支持边界</li>
+<li>周四再加一层：公式编辑器支持 <strong>LIMS 取数</strong>，补齐 mesdata 脚本；Shiro &#x2F; 拦截器为 LIMS API 放开匿名访问</li>
+</ul>
+<p>单位树也改名为类别树（<code>category tree</code>），和页面语义对齐。</p>
+<h2 id="二、在线操作说明机制铺开"><a href="#二、在线操作说明机制铺开" class="headerlink" title="二、在线操作说明机制铺开"></a>二、在线操作说明机制铺开</h2><p>「页面右上角能点帮助」继续从试点变成多模块标配：</p>
+<ul>
+<li><strong>计划</strong>：计划范围 JHFW 页面增加操作说明文档与帮助按钮</li>
+<li><strong>报表</strong>：报表模块 7 个页面接入在线操作说明</li>
+<li><strong>小指标</strong>：电厂小指标 7 个页面接入；顺带去掉旧 <code>pi-guide</code> 上多余的帮助按钮</li>
+<li><strong>计量</strong>：新增计量管理在线手册（6 篇文档 + 9 张截图），并为 15 个计量页面加上使用说明按钮</li>
+<li><code>ManualController</code> 支持多级 <code>docId</code> 与资源路径，方便手册按目录组织</li>
+</ul>
+<h2 id="三、eos-nwf-与安装向导"><a href="#三、eos-nwf-与安装向导" class="headerlink" title="三、eos-nwf 与安装向导"></a>三、eos-nwf 与安装向导</h2><p>独立前端 <code>eos-nwf-web</code> 本周继续打磨部署与交互：</p>
+<ul>
+<li>安装向导按系统库自动建角色权限表，减少手工灌库</li>
+<li>首页左侧导航支持收缩为图标栏，1366 窄屏更省空间</li>
+<li><code>eos2</code> profile 的 Redis 改为连接本机，方便本机联调</li>
+</ul>
+<h2 id="四、AI-联锁与其它支线"><a href="#四、AI-联锁与其它支线" class="headerlink" title="四、AI 联锁与其它支线"></a>四、AI 联锁与其它支线</h2><ul>
+<li><code>mes-ai</code>：联锁多日合计经 <code>chart_from_tool</code> 自动附每日趋势图，合计结果旁能直接看走势</li>
+<li>应用日志目录切换（<code>logfile</code>），排查多实例日志更方便</li>
+<li>树组件 base URL 改为 IP 占位配置，部署时少改死地址</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>10&#x2F;26 一</th>
+<th>10&#x2F;27 二</th>
+<th>10&#x2F;28 三</th>
+<th>10&#x2F;29 四</th>
+<th>10&#x2F;30 五</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧重</td>
+<td>小指标单位树→类别树</td>
+<td>班组&#x2F;日&#x2F;月公式、编辑器类型与文档大修</td>
+<td>报表&#x2F;计划手册、日志目录切换</td>
+<td>LIMS 取数、小指标手册、多级 docId</td>
+<td>计量手册、eos-nwf 向导&#x2F;导航、联锁趋势图</td>
+</tr>
+</tbody></table>
+<p>一句话：小指标先把「公式能配全、说明写清楚」做实，再把在线手册铺到计划&#x2F;报表&#x2F;计量，周五顺手把 eos-nwf 安装与联锁图表补上。</p>
+<p>下周待办：小指标公式在现场口径上继续回归（班次 &#x2F; LIMS &#x2F; 条件值级联），手册继续按模块补齐截图与入口；eos-nwf 安装向导与角色权限在目标库走通一遍。</p>
+]]></content>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>周报</tag>
+        <tag>MES</tag>
+        <tag>eos-nwf</tag>
+        <tag>mes-indicator</tag>
+        <tag>mes-manual</tag>
       </tags>
   </entry>
   <entry>
@@ -5457,9 +5619,9 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>mes-nwf</tag>
-        <tag>周报</tag>
         <tag>mes-workflow</tag>
       </tags>
   </entry>
@@ -5538,79 +5700,12 @@
 ]]></content>
       <tags>
         <tag>工作小结</tag>
-        <tag>MES</tag>
         <tag>周报</tag>
+        <tag>MES</tag>
         <tag>mes-warehouse</tag>
         <tag>eos-document-design</tag>
         <tag>jqgrid-fork</tag>
         <tag>supos-isys</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MES 2026 年第 44 周工作小结</title>
-    <url>/2026/10/30/mes-weekly-2026-w44/</url>
-    <content><![CDATA[<img src="/2026/10/30/mes-weekly-2026-w44/cover.png" class="">
-
-<p>本周（10&#x2F;26–10&#x2F;30，约 <strong>37</strong> 条提交）主线从「流程设计器」切到「小指标公式能力」和「在线操作说明」铺开：周一重构类别树，周二把班组&#x2F;日&#x2F;月取数与公式编辑器一口气补齐，周三到周五把手册机制接到计划&#x2F;报表&#x2F;小指标&#x2F;计量多个模块，周五同时推进 <code>eos-nwf</code> 安装向导与联锁 AI 图表。文件改动触达面仍以 <code>mes-workflow</code>、<code>mes-core</code>、<code>mes-measure</code>、<code>mes-web</code>、<code>mes-ai</code> 等为主。</p>
-<h2 id="一、小指标公式编辑器（本周主战场）"><a href="#一、小指标公式编辑器（本周主战场）" class="headerlink" title="一、小指标公式编辑器（本周主战场）"></a>一、小指标公式编辑器（本周主战场）</h2><p>电厂小指标本周把「能配什么公式」往前推了一大截，编辑器与后端解析一起改：</p>
-<ul>
-<li>支持班组 &#x2F; 日 &#x2F; 月取数公式，复用既有 DB 解析链路</li>
-<li>公式编辑器补齐班组、仪表、条件值类型与级联选择；日&#x2F;月口径展示完整仪表取值类型</li>
-<li>W 条件支持班次口径；仪表页增加计算符号列并补齐比较符</li>
-<li>修正表元数据加载为空、编辑表单布局与初始化报错；条件值级联的侧线取值与响应式预置</li>
-<li>文档与样例同步：按口径显示说明，明确统一入口对 <code>DD</code> &#x2F; <code>if</code> 的支持边界</li>
-<li>周四再加一层：公式编辑器支持 <strong>LIMS 取数</strong>，补齐 mesdata 脚本；Shiro &#x2F; 拦截器为 LIMS API 放开匿名访问</li>
-</ul>
-<p>单位树也改名为类别树（<code>category tree</code>），和页面语义对齐。</p>
-<h2 id="二、在线操作说明机制铺开"><a href="#二、在线操作说明机制铺开" class="headerlink" title="二、在线操作说明机制铺开"></a>二、在线操作说明机制铺开</h2><p>「页面右上角能点帮助」继续从试点变成多模块标配：</p>
-<ul>
-<li><strong>计划</strong>：计划范围 JHFW 页面增加操作说明文档与帮助按钮</li>
-<li><strong>报表</strong>：报表模块 7 个页面接入在线操作说明</li>
-<li><strong>小指标</strong>：电厂小指标 7 个页面接入；顺带去掉旧 <code>pi-guide</code> 上多余的帮助按钮</li>
-<li><strong>计量</strong>：新增计量管理在线手册（6 篇文档 + 9 张截图），并为 15 个计量页面加上使用说明按钮</li>
-<li><code>ManualController</code> 支持多级 <code>docId</code> 与资源路径，方便手册按目录组织</li>
-</ul>
-<h2 id="三、eos-nwf-与安装向导"><a href="#三、eos-nwf-与安装向导" class="headerlink" title="三、eos-nwf 与安装向导"></a>三、eos-nwf 与安装向导</h2><p>独立前端 <code>eos-nwf-web</code> 本周继续打磨部署与交互：</p>
-<ul>
-<li>安装向导按系统库自动建角色权限表，减少手工灌库</li>
-<li>首页左侧导航支持收缩为图标栏，1366 窄屏更省空间</li>
-<li><code>eos2</code> profile 的 Redis 改为连接本机，方便本机联调</li>
-</ul>
-<h2 id="四、AI-联锁与其它支线"><a href="#四、AI-联锁与其它支线" class="headerlink" title="四、AI 联锁与其它支线"></a>四、AI 联锁与其它支线</h2><ul>
-<li><code>mes-ai</code>：联锁多日合计经 <code>chart_from_tool</code> 自动附每日趋势图，合计结果旁能直接看走势</li>
-<li>应用日志目录切换（<code>logfile</code>），排查多实例日志更方便</li>
-<li>树组件 base URL 改为 IP 占位配置，部署时少改死地址</li>
-</ul>
-<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
-<thead>
-<tr>
-<th>日期</th>
-<th>10&#x2F;26 一</th>
-<th>10&#x2F;27 二</th>
-<th>10&#x2F;28 三</th>
-<th>10&#x2F;29 四</th>
-<th>10&#x2F;30 五</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>侧重</td>
-<td>小指标单位树→类别树</td>
-<td>班组&#x2F;日&#x2F;月公式、编辑器类型与文档大修</td>
-<td>报表&#x2F;计划手册、日志目录切换</td>
-<td>LIMS 取数、小指标手册、多级 docId</td>
-<td>计量手册、eos-nwf 向导&#x2F;导航、联锁趋势图</td>
-</tr>
-</tbody></table>
-<p>一句话：小指标先把「公式能配全、说明写清楚」做实，再把在线手册铺到计划&#x2F;报表&#x2F;计量，周五顺手把 eos-nwf 安装与联锁图表补上。</p>
-<p>下周待办：小指标公式在现场口径上继续回归（班次 &#x2F; LIMS &#x2F; 条件值级联），手册继续按模块补齐截图与入口；eos-nwf 安装向导与角色权限在目标库走通一遍。</p>
-]]></content>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>eos-nwf</tag>
-        <tag>mes-indicator</tag>
-        <tag>mes-manual</tag>
-        <tag>周报</tag>
       </tags>
   </entry>
   <entry>
@@ -5701,9 +5796,9 @@
 ]]></content>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>eos-nwf</tag>
-        <tag>周报</tag>
         <tag>mes-dispatching</tag>
         <tag>mes-workflow-approval</tag>
         <tag>poi-5</tag>
@@ -5776,9 +5871,9 @@
       </categories>
       <tags>
         <tag>工作小结</tag>
+        <tag>周报</tag>
         <tag>MES</tag>
         <tag>EOS</tag>
-        <tag>周报</tag>
         <tag>工作流</tag>
       </tags>
   </entry>
@@ -5875,256 +5970,6 @@
       <categories>
         <category>技术</category>
       </categories>
-  </entry>
-  <entry>
-    <title>購買注文書システムの業務フロー：注文書生成から入荷検収までの電子化</title>
-    <url>/2026/10/24/purchase-order-workflow-ja/</url>
-    <content><![CDATA[<img src="/2026/10/24/purchase-order-workflow-ja/cover.svg" class="">
-
-<blockquote>
-<p>中文版はこちら → <a href="/2026/10/24/purchase-order-workflow-zh/">采购订单（注文书）系统：从订单生成到到货验收的电子化流程</a></p>
-</blockquote>
-<p>本文は、ある製造企業における購買注文システムの導入過程を整理したものです。実際のシステム名は <strong>POFlow（ピーオーフロー）</strong> で表しています。</p>
-<blockquote>
-<p>一言で言えば：POFlow の購買注文書モジュールは、TPICS システムの Web 拡張（アドオン）です。購買注文書（注文書）の「生成 → 確認 → 承認 → 印刷&#x2F;送信 → 入荷検収」という一連の業務を電子化し、従来の紙による運用を置き換えます。</p>
-</blockquote>
-<h2 id="1-背景と位置づけ"><a href="#1-背景と位置づけ" class="headerlink" title="1. 背景と位置づけ"></a>1. 背景と位置づけ</h2><ul>
-<li><strong>POFlow とは</strong>：独立した Web アプリケーションで、技術的には TPICS システムの「外部拡張（アドオン）」です。TPICS と<strong>同じ業務データベースを共有</strong>し、ログインアカウントと権限も <strong>TPICS のセキュリティ体系を再利用</strong>するため、業務担当者は新たにアカウントを作る必要がありません。</li>
-<li><strong>モジュールは注文書を新規作成しない</strong>：購買注文書は TPICS の MRP（所要量計画）によって自動生成されます。本モジュールはその注文書の<strong>後続処理</strong>（確認・承認・印刷・送信・入荷検収）を担い、ゼロから注文書を作成するものではありません。</li>
-</ul>
-<p>モジュール全体は、システム上では相互に連携する 3 つの機能が一体となって構成されています：<strong>購買注文書の承認</strong>、<strong>注文書と納品書の印刷</strong>、<strong>入荷検収</strong>。</p>
-<h3 id="1-1-システム位置づけ図"><a href="#1-1-システム位置づけ図" class="headerlink" title="1.1 システム位置づけ図"></a>1.1 システム位置づけ図</h3><pre class="mermaid">flowchart LR
-    MRP[&quot;TPICS · MRP&lt;br/&gt;所要量計画&quot;] --&gt;|購買注文書を自動生成| MW[&quot;POFlow&lt;br/&gt;購買注文書モジュール&quot;]
-    SEC[&quot;TPICS · セキュリティ体系&lt;br/&gt;アカウント / 権限&quot;] -.-&gt;|ログイン・権限を再利用| MW
-    MW &lt;--&gt;|同一の業務データを読み書き| DB[(&quot;TPICS 業務データベース&lt;br/&gt;（共有）&quot;)]
-    MW --&gt;|PDF をメール送信| VN[&quot;メーカー（仕入先）&quot;]</pre>
-
-
-<blockquote>
-<p>ポイント：本モジュールは注文書を<strong>新規作成しません</strong>。注文書は MRP が生成し、モジュールは<strong>確認 → 承認 → 印刷&#x2F;送信 → 検収</strong>という後続業務のみを担います。</p>
-</blockquote>
-<h2 id="2-主な機能"><a href="#2-主な機能" class="headerlink" title="2. 主な機能"></a>2. 主な機能</h2><table>
-<thead>
-<tr>
-<th>機能</th>
-<th>説明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>購買注文書の承認</td>
-<td>注文書を複数段階の確認を経て上長へ承認申請。<strong>承認 &#x2F; 却下 &#x2F; 取消</strong>に対応。システムが注文金額に応じて承認者を自動割り当て。</td>
-</tr>
-<tr>
-<td>注文書と納品書の印刷</td>
-<td>承認後に PDF を生成し、承認者の<strong>電子署名</strong>を付与可能。注文書と納品書を<strong>メーカーへメール送信</strong>可能。</td>
-</tr>
-<tr>
-<td>入荷検収</td>
-<td>入荷時に「受入」数量を入力し、注文書と「検収」を照合。期限内に検収されない場合は自動で赤字表示。未完了分は「残伝票」を印刷可能。</td>
-</tr>
-</tbody></table>
-<h2 id="3-業務フロー"><a href="#3-業務フロー" class="headerlink" title="3. 業務フロー"></a>3. 業務フロー</h2><h3 id="3-1-全体業務フロー図"><a href="#3-1-全体業務フロー図" class="headerlink" title="3.1 全体業務フロー図"></a>3.1 全体業務フロー図</h3><pre class="mermaid">flowchart TB
-    subgraph S1[&quot;① 確認段階&quot;]
-        direction TB
-        A1[&quot;調達グループ確認&lt;br/&gt;step1&quot;]
-        A2[&quot;需給グループ確認&lt;br/&gt;step2&lt;br/&gt;備考追記 / 削除フラグ&quot;]
-        A3[&quot;調達グループ再確認&lt;br/&gt;step3 · 承認申請&quot;]
-        A1 --&gt; A2 --&gt; A3
-    end
-
-    subgraph S2[&quot;② 承認段階&quot;]
-        direction TB
-        B1[&quot;上長承認&quot;]
-        B2{&quot;承認結果&quot;}
-        B1 --&gt; B2
-    end
-
-    subgraph S3[&quot;③ 印刷 / 送信段階&quot;]
-        direction TB
-        C1[&quot;PDF 生成&lt;br/&gt;注文書 + 納品書&quot;]
-        C2[&quot;承認者の電子署名&quot;]
-        C3[&quot;メーカーへメール送信&quot;]
-        C1 --&gt; C2 --&gt; C3
-    end
-
-    subgraph S4[&quot;④ 入荷検収段階&quot;]
-        direction TB
-        D1[&quot;受入&lt;br/&gt;入荷数量を入力&quot;]
-        D2[&quot;検収照合（注文書と照合）&quot;]
-        D3{&quot;全数量が完了？&quot;}
-        D4[&quot;残伝票を印刷&lt;br/&gt;追跡を継続&quot;]
-        D5[&quot;検収完了&quot;]
-        D1 --&gt; D2 --&gt; D3
-        D3 --&gt;|はい| D5
-        D3 --&gt;|いいえ| D4
-    end
-
-    A3 --&gt; B1
-    B2 --&gt;|承認| C1
-    B2 --&gt;|却下| A3
-    B2 --&gt;|取消| X[&quot;申請取消&lt;br/&gt;フロー終了&quot;]
-    C3 --&gt; D1</pre>
-
-
-<ol>
-<li><strong>確認段階</strong>：購買注文書はまず調達グループで確認され、次に需給グループで確認（備考の追記・削除フラグの付与が可能）、最後に調達グループが再確認して承認申請します。</li>
-<li><strong>承認段階</strong>：上長が承認します。<strong>承認</strong>なら印刷&#x2F;送信へ進み、<strong>却下</strong>なら再確認へ差し戻します（却下理由の記入が必要）。申請後・承認前に<strong>取消</strong>することも可能です。</li>
-<li><strong>印刷&#x2F;送信段階</strong>：承認後、注文書と納品書が PDF として生成され、承認者の電子署名が付与されたうえで、該当メーカーへメール送信されます。</li>
-<li><strong>検収段階</strong>：入荷時に受入数量を入力し、注文書と検収照合を行います。受入後<strong>3 営業日を超えても検収されていない</strong>記録は赤字表示されます。未完了の注文書は「残伝票」を印刷して追跡を続けられます。</li>
-</ol>
-<h3 id="3-2-承認ステータスの遷移"><a href="#3-2-承認ステータスの遷移" class="headerlink" title="3.2 承認ステータスの遷移"></a>3.2 承認ステータスの遷移</h3><pre class="mermaid">stateDiagram-v2
-    [*] --&gt; 確認待ち
-
-    確認待ち --&gt; 承認申請待ち : 調達 step1 → 需給 step2 → 調達 step3 確認完了
-    承認申請待ち --&gt; 承認中 : 上長へ申請
-    承認中 --&gt; 承認済み : 承認
-    承認中 --&gt; 却下 : 却下（理由の記入が必要）
-    承認中 --&gt; 取消済み : 申請後・承認前の取消
-
-    却下 --&gt; 確認待ち : 再確認へ差し戻し
-
-    承認済み --&gt; 送信済み : 注文書 / 納品書をメーカーへメール送信
-    承認済み --&gt; 承認済み : PDF 印刷 + 電子署名
-
-    送信済み --&gt; [*]
-    取消済み --&gt; [*]</pre>
-
-
-<table>
-<thead>
-<tr>
-<th>ステータス</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>確認待ち</td>
-<td>注文書が調達グループ（または需給グループ）の確認待ち</td>
-</tr>
-<tr>
-<td>承認申請待ち</td>
-<td>確認完了、上長への申請待ち</td>
-</tr>
-<tr>
-<td>承認中</td>
-<td>申請済み、上長の承認待ち</td>
-</tr>
-<tr>
-<td>却下</td>
-<td>承認不成立、再確認へ差し戻し</td>
-</tr>
-<tr>
-<td>承認済み</td>
-<td>承認成立、印刷・メーカー送信が可能</td>
-</tr>
-<tr>
-<td>送信済み</td>
-<td>注文書と納品書をメーカーへメール送信済み</td>
-</tr>
-<tr>
-<td>取消済み</td>
-<td>申請後・承認前に申請者が取り消した状態</td>
-</tr>
-</tbody></table>
-<h3 id="3-3-役割シーケンス図（承認-→-印刷-→-送信）"><a href="#3-3-役割シーケンス図（承認-→-印刷-→-送信）" class="headerlink" title="3.3 役割シーケンス図（承認 → 印刷 → 送信）"></a>3.3 役割シーケンス図（承認 → 印刷 → 送信）</h3><pre class="mermaid">sequenceDiagram
-    autonumber
-    actor T as 調達グループ
-    actor J as 需給グループ
-    actor U as 上長（承認者）
-    participant M as POFlow
-    participant V as メーカー
-
-    T-&gt;&gt;M: 注文書を確認（step1）
-    J-&gt;&gt;M: 注文書を確認 + 備考 / 削除フラグ（step2）
-    T-&gt;&gt;M: 再確認して承認申請（step3）
-    M-&gt;&gt;U: 承認待ちをメール通知
-    U-&gt;&gt;M: 承認 / 却下 / 取消
-    alt 承認
-        M-&gt;&gt;M: PDF 生成 + 電子署名
-        M-&gt;&gt;V: 注文書 + 納品書をメール送信
-        M-&gt;&gt;T: 承認結果をメール通知
-    else 却下
-        M-&gt;&gt;T: 再確認へ差し戻し（却下理由を通知）
-    else 取消
-        M-&gt;&gt;T: 申請取消、フロー終了
-    end</pre>
-
-
-<h2 id="4-役割と責務"><a href="#4-役割と責務" class="headerlink" title="4. 役割と責務"></a>4. 役割と責務</h2><table>
-<thead>
-<tr>
-<th>役割</th>
-<th>責務</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>調達グループ</td>
-<td>初回確認と最終再確認、承認申請</td>
-</tr>
-<tr>
-<td>需給グループ</td>
-<td>中間確認、備考追記・削除フラグ付与</td>
-</tr>
-<tr>
-<td>上長（承認者）</td>
-<td>承認・却下・取消、電子署名</td>
-</tr>
-<tr>
-<td>メーカー（仕入先）</td>
-<td>システムからメール送信された注文書・納品書の受領</td>
-</tr>
-</tbody></table>
-<h2 id="5-対応する注文書種別"><a href="#5-対応する注文書種別" class="headerlink" title="5. 対応する注文書種別"></a>5. 対応する注文書種別</h2><table>
-<thead>
-<tr>
-<th>種別</th>
-<th>説明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>MRP 注文（PO）</td>
-<td>MRP により自動生成された通常の購買注文書</td>
-</tr>
-<tr>
-<td>手書き注文（HD）</td>
-<td>手入力で作成された注文書</td>
-</tr>
-<tr>
-<td>設計注文（SJ）</td>
-<td>設計部門（設計課）の注文書</td>
-</tr>
-<tr>
-<td>破壊品注文（BP）</td>
-<td>破壊部品／破壊品の注文書</td>
-</tr>
-</tbody></table>
-<h2 id="6-導入効果のまとめ"><a href="#6-導入効果のまとめ" class="headerlink" title="6. 導入効果のまとめ"></a>6. 導入効果のまとめ</h2><ul>
-<li><strong>全工程の電子化・トレーサビリティ</strong>：確認・承認・印刷・送信の各ステップが記録され、紙の運用を置き換えます。</li>
-<li><strong>承認の記録と電子署名</strong>：承認結果と署名を電子的に保管し、責任の所在が明確になります。</li>
-<li><strong>自動通知</strong>：申請・承認結果・メーカー送信をメールで関係者へ自動通知します。</li>
-<li><strong>検収の管理</strong>：入荷数量と注文書を照合し、期限内未検収を自動で注意喚起して検収漏れを防ぎます。</li>
-</ul>
-<hr>
-<h2 id="お問い合わせ"><a href="#お問い合わせ" class="headerlink" title="お問い合わせ"></a>お問い合わせ</h2><p>本記事は実際の導入経験をもとに整理したものです。文中のフローについてのご質問、同種システムの導入事例についての情報交換、あるいは記載内容と実運用の相違点などがあれば、お気軽にご連絡ください。</p>
-<ul>
-<li><strong>GitHub</strong>：<a href="https://github.com/eppen">@eppen</a></li>
-<li><strong>ブログ</strong>：<a href="https://eppencn.com/">eppencn.com</a></li>
-</ul>
-<blockquote>
-<p>この記事がお役に立てば、フォローや、必要としている同僚への共有をいただけると嬉しいです。</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>产品介绍</category>
-      </categories>
-      <tags>
-        <tag>製造業</tag>
-        <tag>購買注文書</tag>
-        <tag>注文書</tag>
-        <tag>電子承認</tag>
-        <tag>業務フロー</tag>
-        <tag>Mermaid</tag>
-      </tags>
   </entry>
   <entry>
     <title>采购订单（注文书）系统：从订单生成到到货验收的电子化流程</title>
@@ -6369,12 +6214,262 @@
         <category>产品介绍</category>
       </categories>
       <tags>
-        <tag>Mermaid</tag>
         <tag>制造业</tag>
         <tag>采购订单</tag>
         <tag>注文书</tag>
         <tag>电子审批</tag>
         <tag>业务流程</tag>
+        <tag>Mermaid</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>購買注文書システムの業務フロー：注文書生成から入荷検収までの電子化</title>
+    <url>/2026/10/24/purchase-order-workflow-ja/</url>
+    <content><![CDATA[<img src="/2026/10/24/purchase-order-workflow-ja/cover.svg" class="">
+
+<blockquote>
+<p>中文版はこちら → <a href="/2026/10/24/purchase-order-workflow-zh/">采购订单（注文书）系统：从订单生成到到货验收的电子化流程</a></p>
+</blockquote>
+<p>本文は、ある製造企業における購買注文システムの導入過程を整理したものです。実際のシステム名は <strong>POFlow（ピーオーフロー）</strong> で表しています。</p>
+<blockquote>
+<p>一言で言えば：POFlow の購買注文書モジュールは、TPICS システムの Web 拡張（アドオン）です。購買注文書（注文書）の「生成 → 確認 → 承認 → 印刷&#x2F;送信 → 入荷検収」という一連の業務を電子化し、従来の紙による運用を置き換えます。</p>
+</blockquote>
+<h2 id="1-背景と位置づけ"><a href="#1-背景と位置づけ" class="headerlink" title="1. 背景と位置づけ"></a>1. 背景と位置づけ</h2><ul>
+<li><strong>POFlow とは</strong>：独立した Web アプリケーションで、技術的には TPICS システムの「外部拡張（アドオン）」です。TPICS と<strong>同じ業務データベースを共有</strong>し、ログインアカウントと権限も <strong>TPICS のセキュリティ体系を再利用</strong>するため、業務担当者は新たにアカウントを作る必要がありません。</li>
+<li><strong>モジュールは注文書を新規作成しない</strong>：購買注文書は TPICS の MRP（所要量計画）によって自動生成されます。本モジュールはその注文書の<strong>後続処理</strong>（確認・承認・印刷・送信・入荷検収）を担い、ゼロから注文書を作成するものではありません。</li>
+</ul>
+<p>モジュール全体は、システム上では相互に連携する 3 つの機能が一体となって構成されています：<strong>購買注文書の承認</strong>、<strong>注文書と納品書の印刷</strong>、<strong>入荷検収</strong>。</p>
+<h3 id="1-1-システム位置づけ図"><a href="#1-1-システム位置づけ図" class="headerlink" title="1.1 システム位置づけ図"></a>1.1 システム位置づけ図</h3><pre class="mermaid">flowchart LR
+    MRP[&quot;TPICS · MRP&lt;br/&gt;所要量計画&quot;] --&gt;|購買注文書を自動生成| MW[&quot;POFlow&lt;br/&gt;購買注文書モジュール&quot;]
+    SEC[&quot;TPICS · セキュリティ体系&lt;br/&gt;アカウント / 権限&quot;] -.-&gt;|ログイン・権限を再利用| MW
+    MW &lt;--&gt;|同一の業務データを読み書き| DB[(&quot;TPICS 業務データベース&lt;br/&gt;（共有）&quot;)]
+    MW --&gt;|PDF をメール送信| VN[&quot;メーカー（仕入先）&quot;]</pre>
+
+
+<blockquote>
+<p>ポイント：本モジュールは注文書を<strong>新規作成しません</strong>。注文書は MRP が生成し、モジュールは<strong>確認 → 承認 → 印刷&#x2F;送信 → 検収</strong>という後続業務のみを担います。</p>
+</blockquote>
+<h2 id="2-主な機能"><a href="#2-主な機能" class="headerlink" title="2. 主な機能"></a>2. 主な機能</h2><table>
+<thead>
+<tr>
+<th>機能</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>購買注文書の承認</td>
+<td>注文書を複数段階の確認を経て上長へ承認申請。<strong>承認 &#x2F; 却下 &#x2F; 取消</strong>に対応。システムが注文金額に応じて承認者を自動割り当て。</td>
+</tr>
+<tr>
+<td>注文書と納品書の印刷</td>
+<td>承認後に PDF を生成し、承認者の<strong>電子署名</strong>を付与可能。注文書と納品書を<strong>メーカーへメール送信</strong>可能。</td>
+</tr>
+<tr>
+<td>入荷検収</td>
+<td>入荷時に「受入」数量を入力し、注文書と「検収」を照合。期限内に検収されない場合は自動で赤字表示。未完了分は「残伝票」を印刷可能。</td>
+</tr>
+</tbody></table>
+<h2 id="3-業務フロー"><a href="#3-業務フロー" class="headerlink" title="3. 業務フロー"></a>3. 業務フロー</h2><h3 id="3-1-全体業務フロー図"><a href="#3-1-全体業務フロー図" class="headerlink" title="3.1 全体業務フロー図"></a>3.1 全体業務フロー図</h3><pre class="mermaid">flowchart TB
+    subgraph S1[&quot;① 確認段階&quot;]
+        direction TB
+        A1[&quot;調達グループ確認&lt;br/&gt;step1&quot;]
+        A2[&quot;需給グループ確認&lt;br/&gt;step2&lt;br/&gt;備考追記 / 削除フラグ&quot;]
+        A3[&quot;調達グループ再確認&lt;br/&gt;step3 · 承認申請&quot;]
+        A1 --&gt; A2 --&gt; A3
+    end
+
+    subgraph S2[&quot;② 承認段階&quot;]
+        direction TB
+        B1[&quot;上長承認&quot;]
+        B2{&quot;承認結果&quot;}
+        B1 --&gt; B2
+    end
+
+    subgraph S3[&quot;③ 印刷 / 送信段階&quot;]
+        direction TB
+        C1[&quot;PDF 生成&lt;br/&gt;注文書 + 納品書&quot;]
+        C2[&quot;承認者の電子署名&quot;]
+        C3[&quot;メーカーへメール送信&quot;]
+        C1 --&gt; C2 --&gt; C3
+    end
+
+    subgraph S4[&quot;④ 入荷検収段階&quot;]
+        direction TB
+        D1[&quot;受入&lt;br/&gt;入荷数量を入力&quot;]
+        D2[&quot;検収照合（注文書と照合）&quot;]
+        D3{&quot;全数量が完了？&quot;}
+        D4[&quot;残伝票を印刷&lt;br/&gt;追跡を継続&quot;]
+        D5[&quot;検収完了&quot;]
+        D1 --&gt; D2 --&gt; D3
+        D3 --&gt;|はい| D5
+        D3 --&gt;|いいえ| D4
+    end
+
+    A3 --&gt; B1
+    B2 --&gt;|承認| C1
+    B2 --&gt;|却下| A3
+    B2 --&gt;|取消| X[&quot;申請取消&lt;br/&gt;フロー終了&quot;]
+    C3 --&gt; D1</pre>
+
+
+<ol>
+<li><strong>確認段階</strong>：購買注文書はまず調達グループで確認され、次に需給グループで確認（備考の追記・削除フラグの付与が可能）、最後に調達グループが再確認して承認申請します。</li>
+<li><strong>承認段階</strong>：上長が承認します。<strong>承認</strong>なら印刷&#x2F;送信へ進み、<strong>却下</strong>なら再確認へ差し戻します（却下理由の記入が必要）。申請後・承認前に<strong>取消</strong>することも可能です。</li>
+<li><strong>印刷&#x2F;送信段階</strong>：承認後、注文書と納品書が PDF として生成され、承認者の電子署名が付与されたうえで、該当メーカーへメール送信されます。</li>
+<li><strong>検収段階</strong>：入荷時に受入数量を入力し、注文書と検収照合を行います。受入後<strong>3 営業日を超えても検収されていない</strong>記録は赤字表示されます。未完了の注文書は「残伝票」を印刷して追跡を続けられます。</li>
+</ol>
+<h3 id="3-2-承認ステータスの遷移"><a href="#3-2-承認ステータスの遷移" class="headerlink" title="3.2 承認ステータスの遷移"></a>3.2 承認ステータスの遷移</h3><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; 確認待ち
+
+    確認待ち --&gt; 承認申請待ち : 調達 step1 → 需給 step2 → 調達 step3 確認完了
+    承認申請待ち --&gt; 承認中 : 上長へ申請
+    承認中 --&gt; 承認済み : 承認
+    承認中 --&gt; 却下 : 却下（理由の記入が必要）
+    承認中 --&gt; 取消済み : 申請後・承認前の取消
+
+    却下 --&gt; 確認待ち : 再確認へ差し戻し
+
+    承認済み --&gt; 送信済み : 注文書 / 納品書をメーカーへメール送信
+    承認済み --&gt; 承認済み : PDF 印刷 + 電子署名
+
+    送信済み --&gt; [*]
+    取消済み --&gt; [*]</pre>
+
+
+<table>
+<thead>
+<tr>
+<th>ステータス</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>確認待ち</td>
+<td>注文書が調達グループ（または需給グループ）の確認待ち</td>
+</tr>
+<tr>
+<td>承認申請待ち</td>
+<td>確認完了、上長への申請待ち</td>
+</tr>
+<tr>
+<td>承認中</td>
+<td>申請済み、上長の承認待ち</td>
+</tr>
+<tr>
+<td>却下</td>
+<td>承認不成立、再確認へ差し戻し</td>
+</tr>
+<tr>
+<td>承認済み</td>
+<td>承認成立、印刷・メーカー送信が可能</td>
+</tr>
+<tr>
+<td>送信済み</td>
+<td>注文書と納品書をメーカーへメール送信済み</td>
+</tr>
+<tr>
+<td>取消済み</td>
+<td>申請後・承認前に申請者が取り消した状態</td>
+</tr>
+</tbody></table>
+<h3 id="3-3-役割シーケンス図（承認-→-印刷-→-送信）"><a href="#3-3-役割シーケンス図（承認-→-印刷-→-送信）" class="headerlink" title="3.3 役割シーケンス図（承認 → 印刷 → 送信）"></a>3.3 役割シーケンス図（承認 → 印刷 → 送信）</h3><pre class="mermaid">sequenceDiagram
+    autonumber
+    actor T as 調達グループ
+    actor J as 需給グループ
+    actor U as 上長（承認者）
+    participant M as POFlow
+    participant V as メーカー
+
+    T-&gt;&gt;M: 注文書を確認（step1）
+    J-&gt;&gt;M: 注文書を確認 + 備考 / 削除フラグ（step2）
+    T-&gt;&gt;M: 再確認して承認申請（step3）
+    M-&gt;&gt;U: 承認待ちをメール通知
+    U-&gt;&gt;M: 承認 / 却下 / 取消
+    alt 承認
+        M-&gt;&gt;M: PDF 生成 + 電子署名
+        M-&gt;&gt;V: 注文書 + 納品書をメール送信
+        M-&gt;&gt;T: 承認結果をメール通知
+    else 却下
+        M-&gt;&gt;T: 再確認へ差し戻し（却下理由を通知）
+    else 取消
+        M-&gt;&gt;T: 申請取消、フロー終了
+    end</pre>
+
+
+<h2 id="4-役割と責務"><a href="#4-役割と責務" class="headerlink" title="4. 役割と責務"></a>4. 役割と責務</h2><table>
+<thead>
+<tr>
+<th>役割</th>
+<th>責務</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>調達グループ</td>
+<td>初回確認と最終再確認、承認申請</td>
+</tr>
+<tr>
+<td>需給グループ</td>
+<td>中間確認、備考追記・削除フラグ付与</td>
+</tr>
+<tr>
+<td>上長（承認者）</td>
+<td>承認・却下・取消、電子署名</td>
+</tr>
+<tr>
+<td>メーカー（仕入先）</td>
+<td>システムからメール送信された注文書・納品書の受領</td>
+</tr>
+</tbody></table>
+<h2 id="5-対応する注文書種別"><a href="#5-対応する注文書種別" class="headerlink" title="5. 対応する注文書種別"></a>5. 対応する注文書種別</h2><table>
+<thead>
+<tr>
+<th>種別</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MRP 注文（PO）</td>
+<td>MRP により自動生成された通常の購買注文書</td>
+</tr>
+<tr>
+<td>手書き注文（HD）</td>
+<td>手入力で作成された注文書</td>
+</tr>
+<tr>
+<td>設計注文（SJ）</td>
+<td>設計部門（設計課）の注文書</td>
+</tr>
+<tr>
+<td>破壊品注文（BP）</td>
+<td>破壊部品／破壊品の注文書</td>
+</tr>
+</tbody></table>
+<h2 id="6-導入効果のまとめ"><a href="#6-導入効果のまとめ" class="headerlink" title="6. 導入効果のまとめ"></a>6. 導入効果のまとめ</h2><ul>
+<li><strong>全工程の電子化・トレーサビリティ</strong>：確認・承認・印刷・送信の各ステップが記録され、紙の運用を置き換えます。</li>
+<li><strong>承認の記録と電子署名</strong>：承認結果と署名を電子的に保管し、責任の所在が明確になります。</li>
+<li><strong>自動通知</strong>：申請・承認結果・メーカー送信をメールで関係者へ自動通知します。</li>
+<li><strong>検収の管理</strong>：入荷数量と注文書を照合し、期限内未検収を自動で注意喚起して検収漏れを防ぎます。</li>
+</ul>
+<hr>
+<h2 id="お問い合わせ"><a href="#お問い合わせ" class="headerlink" title="お問い合わせ"></a>お問い合わせ</h2><p>本記事は実際の導入経験をもとに整理したものです。文中のフローについてのご質問、同種システムの導入事例についての情報交換、あるいは記載内容と実運用の相違点などがあれば、お気軽にご連絡ください。</p>
+<ul>
+<li><strong>GitHub</strong>：<a href="https://github.com/eppen">@eppen</a></li>
+<li><strong>ブログ</strong>：<a href="https://eppencn.com/">eppencn.com</a></li>
+</ul>
+<blockquote>
+<p>この記事がお役に立てば、フォローや、必要としている同僚への共有をいただけると嬉しいです。</p>
+</blockquote>
+]]></content>
+      <categories>
+        <category>产品介绍</category>
+      </categories>
+      <tags>
+        <tag>Mermaid</tag>
+        <tag>製造業</tag>
+        <tag>購買注文書</tag>
+        <tag>注文書</tag>
+        <tag>電子承認</tag>
+        <tag>業務フロー</tag>
       </tags>
   </entry>
   <entry>
@@ -6471,6 +6566,67 @@
       </tags>
   </entry>
   <entry>
+    <title>使用tailscale组网 使用家里打印机</title>
+    <url>/2026/03/15/%E4%BD%BF%E7%94%A8tailscale%E7%BB%84%E7%BD%91-%E4%BD%BF%E7%94%A8%E5%AE%B6%E9%87%8C%E6%89%93%E5%8D%B0%E6%9C%BA/</url>
+    <content><![CDATA[<img src="/2026/03/15/%E4%BD%BF%E7%94%A8tailscale%E7%BB%84%E7%BD%91-%E4%BD%BF%E7%94%A8%E5%AE%B6%E9%87%8C%E6%89%93%E5%8D%B0%E6%9C%BA/cover.svg" class="">
+
+<p>在 Ubuntu 上开启子网广播</p>
+<h3 id="第一步"><a href="#第一步" class="headerlink" title="第一步"></a>第一步</h3><p><strong>确定家里的网段：</strong> 通常是 <code>192.168.1.0/24</code> 或 <code>192.168.0.0/24</code></p>
+<p><strong>开启 IP 转发（内核层面）：</strong><br>运行以下命令：</p>
+<p><strong>Bash</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">echo &#x27;net.ipv4.ip_forward = 1&#x27; | sudo tee -a /etc/sysctl.d/99-tailscale.conf</span><br><span class="line">echo &#x27;net.ipv6.conf.all.forwarding = 1&#x27; | sudo tee -a /etc/sysctl.d/99-tailscale.conf</span><br><span class="line">sudo sysctl -p /etc/sysctl.d/99-tailscale.conf</span><br></pre></td></tr></table></figure>
+
+
+<p><strong>启动子网路由：</strong><br>运行以下命令（将 <code>192.168.1.0/24</code> 替换为你家里的实际网段）：</p>
+<p><strong>Bash</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo tailscale up --advertise-routes=192.168.1.0/24</span><br></pre></td></tr></table></figure>
+
+
+
+
+<h3 id="第二步：在-Tailscale-控制面板允许路由"><a href="#第二步：在-Tailscale-控制面板允许路由" class="headerlink" title="第二步：在 Tailscale 控制面板允许路由"></a>第二步：在 Tailscale 控制面板允许路由</h3><p>为了安全，Tailscale 默认不会自动启用路由，需要你手动点一下：</p>
+<ol>
+<li>打开 <a href="https://login.tailscale.com/admin/machines">Tailscale Admin Console</a>。</li>
+<li>找到你的 <strong>Ubuntu</strong> 设备。</li>
+<li>点击右侧的三个点 <code>...</code> -&gt;  <strong>Edit route settings</strong> 。</li>
+<li>在 <strong>Subnet routes</strong> 下，勾选你刚才添加的网段，点击确认。</li>
+</ol>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>查看电脑的电池状态</title>
+    <url>/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/</url>
+    <content><![CDATA[<p>没有特殊软件的情况下，使用powershell命令生成电池使用情况报告</p>
+<p>在 PowerShell（管理员模式）输入 powercfg &#x2F;batteryreport，系统会生成一个 HTML 报告，包含电池设计容量、当前满电容量、充放电历史等信息</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">powercfg /batteryreport</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>运行后生成一个html文件 batteryreport.html</p>
+<p>使用浏览器打开这个html文件  </p>
+<img src="/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/1748070792534.png" class="" width="1748070792534">
+
+
+<img src="/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/1748070821322.png" class="" width="1748070821322">
+
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>浙石化序</title>
+    <url>/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/</url>
+    <content><![CDATA[<img src="/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/cover.svg" class="">
+
+<p>浙东形胜，三衢古郡，舟山新府。襟东海而带杭湾，控岛链而引巨舶。物华天宝，原油映碧海之光;人杰地灵，工匠聚寰宇之智。雄州雾列，塔器参天;货积云屯，管道织地。时维仲夏，序属清和，掌舵人邀宾朋于鱼山，展宏图于海隅。群贤毕至，少长成集，观此化工新城，敢竭鄙诚，恭疏短引。<br>若夫巨浸茫茫，沧波浩荡。昔者荒礁寂寥，渔火零星;今朝钢构峥，银灯璀璨。削峰填壑，六载功成;跨海连洲，百里势就。银罐如林，贮寰球之黑金;铁轨似弦，奏工业之强音。裂解装置耸若剑阁，催化高塔峻比雷峰。火炬凌雪，夜燃不灭之<br>炬;码头枕浪，朝发万吨之舟。<br>至若生产之盛，则见管道蟠空，银蛇舞壑;仪表星罗，明眸察微。中央控室，决胜千里之外;智能系统，运筹方寸之间。<br>原油分馏，轻质化而为汽柴;分子重构，烯烃聚而成塑胶。芳烃织锦衣之梦，PX解化纤之渴。硫黄变废为宝，尾气点石成金。<br>节能减排，树绿色标杆;循环利用，开生态新篇。若乃创新之道，院十工作站藏龙卧虎，博十后基地起凤腾蛟。专利千项，破外邦之垄断;标准百家，立行业之丰泉。纳米催化，巧夺造化;智能炼厂，智领未来。校企联姻，产学研一体;中外合作，技贸融三通。斯诚东海之硅谷，实乃化工之殿<br>早:嗟乎!石化兴衰，关乎国运。昔闻大庆精神，铁人泣血;今见浙石气象，海匠呕心。老牌炼厂，困陈规而式微;新兴基地，乘东风而崛起。屈子求索，路漫漫其修远;愚公移山，志巍巍而不改。岂效守成之辈，坐享其成?敢为天下先，方兄英雄色。<br>掌舵人，精神抖擞，壮志凌云。掌千亿之资，立百年之业。创新驱动，布新局如弈棋;安全为本，守红线若履冰。绿色低碳，岂止合规达标?数字智能，更求行业引领。呜呯!碧海蓝天，岂与黑烟共存?金山银山，终须绿水相伴。所赖转型及时，未雨绸缪。<br>敢竭鄙怀，恭疏短引。一言均赋，四韵俱成:鱼山螺岛起宏图，钢构连云海气殊。裂解千钧轻似羽，合成万象妙如珠。智能已破重洋术，绿色新开双碳途。莫道化工皆浊物，今看白舞银炉。</p>
+]]></content>
+      <categories>
+        <category>生活</category>
+      </categories>
+  </entry>
+  <entry>
     <title>同样写着 48GB，T480 和 MacBook、RTX Spark 差多少钱</title>
     <url>/2026/10/17/t480-48g-vs-mac-rtx-spark/</url>
     <content><![CDATA[<img src="/2026/10/17/t480-48g-vs-mac-rtx-spark/cover.svg" class="">
@@ -6554,56 +6710,6 @@
       </tags>
   </entry>
   <entry>
-    <title>使用tailscale组网 使用家里打印机</title>
-    <url>/2026/03/15/%E4%BD%BF%E7%94%A8tailscale%E7%BB%84%E7%BD%91-%E4%BD%BF%E7%94%A8%E5%AE%B6%E9%87%8C%E6%89%93%E5%8D%B0%E6%9C%BA/</url>
-    <content><![CDATA[<img src="/2026/03/15/%E4%BD%BF%E7%94%A8tailscale%E7%BB%84%E7%BD%91-%E4%BD%BF%E7%94%A8%E5%AE%B6%E9%87%8C%E6%89%93%E5%8D%B0%E6%9C%BA/cover.svg" class="">
-
-<p>在 Ubuntu 上开启子网广播</p>
-<h3 id="第一步"><a href="#第一步" class="headerlink" title="第一步"></a>第一步</h3><p><strong>确定家里的网段：</strong> 通常是 <code>192.168.1.0/24</code> 或 <code>192.168.0.0/24</code></p>
-<p><strong>开启 IP 转发（内核层面）：</strong><br>运行以下命令：</p>
-<p><strong>Bash</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">echo &#x27;net.ipv4.ip_forward = 1&#x27; | sudo tee -a /etc/sysctl.d/99-tailscale.conf</span><br><span class="line">echo &#x27;net.ipv6.conf.all.forwarding = 1&#x27; | sudo tee -a /etc/sysctl.d/99-tailscale.conf</span><br><span class="line">sudo sysctl -p /etc/sysctl.d/99-tailscale.conf</span><br></pre></td></tr></table></figure>
-
-
-<p><strong>启动子网路由：</strong><br>运行以下命令（将 <code>192.168.1.0/24</code> 替换为你家里的实际网段）：</p>
-<p><strong>Bash</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo tailscale up --advertise-routes=192.168.1.0/24</span><br></pre></td></tr></table></figure>
-
-
-
-
-<h3 id="第二步：在-Tailscale-控制面板允许路由"><a href="#第二步：在-Tailscale-控制面板允许路由" class="headerlink" title="第二步：在 Tailscale 控制面板允许路由"></a>第二步：在 Tailscale 控制面板允许路由</h3><p>为了安全，Tailscale 默认不会自动启用路由，需要你手动点一下：</p>
-<ol>
-<li>打开 <a href="https://login.tailscale.com/admin/machines">Tailscale Admin Console</a>。</li>
-<li>找到你的 <strong>Ubuntu</strong> 设备。</li>
-<li>点击右侧的三个点 <code>...</code> -&gt;  <strong>Edit route settings</strong> 。</li>
-<li>在 <strong>Subnet routes</strong> 下，勾选你刚才添加的网段，点击确认。</li>
-</ol>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>查看电脑的电池状态</title>
-    <url>/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/</url>
-    <content><![CDATA[<p>没有特殊软件的情况下，使用powershell命令生成电池使用情况报告</p>
-<p>在 PowerShell（管理员模式）输入 powercfg &#x2F;batteryreport，系统会生成一个 HTML 报告，包含电池设计容量、当前满电容量、充放电历史等信息</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">powercfg /batteryreport</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>运行后生成一个html文件 batteryreport.html</p>
-<p>使用浏览器打开这个html文件  </p>
-<img src="/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/1748070792534.png" class="" width="1748070792534">
-
-
-<img src="/2025/05/24/%E6%9F%A5%E7%9C%8B%E7%94%B5%E8%84%91%E7%9A%84%E7%94%B5%E6%B1%A0%E7%8A%B6%E6%80%81/1748070821322.png" class="" width="1748070821322">
-
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-  </entry>
-  <entry>
     <title>瘦身密码（一）：中国式发福图鉴——14亿人的体重失控现场</title>
     <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/</url>
     <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/cover.svg" class="">
@@ -6674,17 +6780,6 @@
         <tag>体重管理</tag>
         <tag>九体医学</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>浙石化序</title>
-    <url>/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/</url>
-    <content><![CDATA[<img src="/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/cover.svg" class="">
-
-<p>浙东形胜，三衢古郡，舟山新府。襟东海而带杭湾，控岛链而引巨舶。物华天宝，原油映碧海之光;人杰地灵，工匠聚寰宇之智。雄州雾列，塔器参天;货积云屯，管道织地。时维仲夏，序属清和，掌舵人邀宾朋于鱼山，展宏图于海隅。群贤毕至，少长成集，观此化工新城，敢竭鄙诚，恭疏短引。<br>若夫巨浸茫茫，沧波浩荡。昔者荒礁寂寥，渔火零星;今朝钢构峥，银灯璀璨。削峰填壑，六载功成;跨海连洲，百里势就。银罐如林，贮寰球之黑金;铁轨似弦，奏工业之强音。裂解装置耸若剑阁，催化高塔峻比雷峰。火炬凌雪，夜燃不灭之<br>炬;码头枕浪，朝发万吨之舟。<br>至若生产之盛，则见管道蟠空，银蛇舞壑;仪表星罗，明眸察微。中央控室，决胜千里之外;智能系统，运筹方寸之间。<br>原油分馏，轻质化而为汽柴;分子重构，烯烃聚而成塑胶。芳烃织锦衣之梦，PX解化纤之渴。硫黄变废为宝，尾气点石成金。<br>节能减排，树绿色标杆;循环利用，开生态新篇。若乃创新之道，院十工作站藏龙卧虎，博十后基地起凤腾蛟。专利千项，破外邦之垄断;标准百家，立行业之丰泉。纳米催化，巧夺造化;智能炼厂，智领未来。校企联姻，产学研一体;中外合作，技贸融三通。斯诚东海之硅谷，实乃化工之殿<br>早:嗟乎!石化兴衰，关乎国运。昔闻大庆精神，铁人泣血;今见浙石气象，海匠呕心。老牌炼厂，困陈规而式微;新兴基地，乘东风而崛起。屈子求索，路漫漫其修远;愚公移山，志巍巍而不改。岂效守成之辈，坐享其成?敢为天下先，方兄英雄色。<br>掌舵人，精神抖擞，壮志凌云。掌千亿之资，立百年之业。创新驱动，布新局如弈棋;安全为本，守红线若履冰。绿色低碳，岂止合规达标?数字智能，更求行业引领。呜呯!碧海蓝天，岂与黑烟共存?金山银山，终须绿水相伴。所赖转型及时，未雨绸缪。<br>敢竭鄙怀，恭疏短引。一言均赋，四韵俱成:鱼山螺岛起宏图，钢构连云海气殊。裂解千钧轻似羽，合成万象妙如珠。智能已破重洋术，绿色新开双碳途。莫道化工皆浊物，今看白舞银炉。</p>
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
   </entry>
   <entry>
     <title>瘦身密码（三）：九体医学入门——解锁你的体质密码</title>
@@ -7160,168 +7255,6 @@
       </tags>
   </entry>
   <entry>
-    <title>魔方</title>
-    <url>/2025/07/12/%E9%AD%94%E6%96%B9/</url>
-    <content><![CDATA[<h3 id="第一层"><a href="#第一层" class="headerlink" title="第一层"></a>第一层</h3><ol>
-<li><strong>白底十字</strong>：找到黄色中心块朝上，将四个白色棱块拼在黄色周围形成“黄芯白花”。然后对齐侧面中心块颜色，旋转180度到底部。</li>
-<li><strong>底角归位</strong>：将带有白色的角块放在目标位置上方，使用公式 <code>R U R&#39; U&#39;</code> （右手公式）直到白色面朝下。</li>
-</ol>
-<h3 id="第二层"><a href="#第二层" class="headerlink" title="第二层"></a>第二层</h3><p><strong>左手公式</strong>：<code>U&#39; L&#39; U L U F U&#39; F&#39;</code><br>（口诀：远切回回，接孩子放学 - 左手版）</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752365841117.png" class="" width="1752365841117">
-
-<p><strong>右手公式</strong>：<code>U R U&#39; R&#39; U&#39; F&#39; U F</code><br>（口诀：远切回回，接孩子放学 - 右手版）</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752367368372.png" class="" width="1752367368372">
-
-<h2 id="最后一层"><a href="#最后一层" class="headerlink" title="最后一层"></a>最后一层</h2><h3 id="1-顶层十字"><a href="#1-顶层十字" class="headerlink" title="1. 顶层十字"></a>1. 顶层十字</h3><p><strong>公式</strong>：<code>F R U R&#39; U&#39; F&#39;</code><br>（顺时针转前层，做一次右手公式 <code>R U R&#39; U&#39;</code>，逆时针转回前层）</p>
-<ul>
-<li><strong>直角（拐弯）</strong>：放在<strong>左上角</strong>（9点钟方向），做一次公式。</li>
-<li><strong>一字</strong>：横着放，做一次公式。</li>
-<li><strong>点</strong>：做一次公式变成直角，再按直角做。</li>
-</ul>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368255349.png" class="" width="1752368255349">
-
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368275584.png" class="" width="1752368275584">
-
-<p>弄十字</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368048454.png" class="" width="1752368048454">
-
-<h3 id="2-顶层全色（小鱼）"><a href="#2-顶层全色（小鱼）" class="headerlink" title="2. 顶层全色（小鱼）"></a>2. 顶层全色（小鱼）</h3><p>如果不成鱼形，多做几次公式直到出现“小鱼”形状。</p>
-<p><strong>标准小鱼公式（右手）</strong>：<code>R U R&#39; U R U2 R&#39;</code></p>
-<p>左手</p>
-<h3 id="3-顶层角块归位（找双眼）"><a href="#3-顶层角块归位（找双眼）" class="headerlink" title="3. 顶层角块归位（找双眼）"></a>3. 顶层角块归位（找双眼）</h3><p>寻找是否有两个角块在同一面颜色相同（<strong>双眼&#x2F;车灯</strong>）。</p>
-<ul>
-<li><strong>有双眼</strong>：将双眼朝向<strong>背面</strong>（Back），做公式。</li>
-<li><strong>无双眼</strong>：任意方向做一次公式，就会出现双眼。</li>
-</ul>
-<p>**公式 (T-Perm 或 A-Perm 变体)**：<br><code>R B&#39; R F2 R&#39; B R F2 R2</code><br>或者<br><code>R U R&#39; U&#39; R&#39; F R2 U&#39; R&#39; U&#39; R U R&#39; F&#39;</code></p>
-<h3 id="4-最后一层-对棱调换（三棱换）"><a href="#4-最后一层-对棱调换（三棱换）" class="headerlink" title="4. 最后一层 对棱调换（三棱换）"></a>4. 最后一层 对棱调换（三棱换）</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
-<p>**U Perm (三棱换)**：<br>有一个面已经完成之后</p>
-<p>转方向，底朝自己，完成的那面朝<strong>背面</strong>（Back）</p>
-<p><strong>公式</strong>：<code>R U&#39; R U R U R U&#39; R&#39; U&#39; R2</code></p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334150214.png" class="" width="1752334150214">
-
-<h3 id="最后一层-对棱调换"><a href="#最后一层-对棱调换" class="headerlink" title="最后一层 对棱调换"></a>最后一层 对棱调换</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
-<p>相邻棱交换</p>
-<p>有一个面已经完成之后</p>
-<p>转方向，底朝自己，完成的那面朝右手方向</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752366641031.png" class="" width="1752366641031">
-
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334486991.png" class="" width="1752334486991">
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>队列监控页面使用指南</title>
-    <url>/2025/06/12/%E9%98%9F%E5%88%97%E7%9B%91%E6%8E%A7%E9%A1%B5%E9%9D%A2%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</url>
-    <content><![CDATA[<img src="/2025/06/12/%E9%98%9F%E5%88%97%E7%9B%91%E6%8E%A7%E9%A1%B5%E9%9D%A2%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/cover.svg" class="">
-
-<h1 id="队列监控页面使用指南"><a href="#队列监控页面使用指南" class="headerlink" title="队列监控页面使用指南"></a>队列监控页面使用指南</h1><h2 id="页面访问"><a href="#页面访问" class="headerlink" title="页面访问"></a>页面访问</h2><p>队列监控页面位于：<code>/views/modules/mm/queue.html</code></p>
-<h2 id="页面功能"><a href="#页面功能" class="headerlink" title="页面功能"></a>页面功能</h2><h3 id="1-概览统计"><a href="#1-概览统计" class="headerlink" title="1. 概览统计"></a>1. 概览统计</h3><p>页面顶部显示四个关键指标：</p>
-<p>-<strong>活跃队列总数</strong>：当前有请求等待的队列数量</p>
-<p>-<strong>等待请求总数</strong>：所有队列中等待执行的请求总数</p>
-<p>-<strong>执行中请求</strong>：当前正在执行的请求数量</p>
-<p>-<strong>最大队列长度</strong>：所有队列中最长的队列长度</p>
-<h3 id="2-自动刷新功能"><a href="#2-自动刷新功能" class="headerlink" title="2. 自动刷新功能"></a>2. 自动刷新功能</h3><ul>
-<li>点击”开启自动刷新”按钮启用自动刷新（每5秒刷新一次）</li>
-<li>点击”停止自动刷新”按钮关闭自动刷新</li>
-<li>可随时点击”手动刷新”按钮立即更新数据</li>
-</ul>
-<h3 id="3-队列列表"><a href="#3-队列列表" class="headerlink" title="3. 队列列表"></a>3. 队列列表</h3><p>显示所有租户的队列状态，包括：</p>
-<p>-<strong>租户ID</strong>：队列所属的租户标识</p>
-<p>-<strong>队列长度</strong>：当前队列中的请求数量</p>
-<p>-<strong>当前执行请求</strong>：正在执行的请求UUID（显示前16位）</p>
-<p>-<strong>状态</strong>：队列当前状态</p>
-<ul>
-<li>🟢 空闲：队列为空</li>
-<li>🟡 执行中：有请求正在执行</li>
-<li>🔴 异常：队列有请求但没有执行中的请求</li>
-</ul>
-<p>-<strong>操作</strong>：可执行的操作按钮</p>
-<h3 id="4-状态说明"><a href="#4-状态说明" class="headerlink" title="4. 状态说明"></a>4. 状态说明</h3><h4 id="队列状态图标说明"><a href="#队列状态图标说明" class="headerlink" title="队列状态图标说明"></a>队列状态图标说明</h4><p>-**绿色标签 (0)**：队列为空，无等待请求</p>
-<p>-**黄色标签 (数字)**：队列中有等待的请求</p>
-<p>-<strong>蓝色标签</strong>：当前执行的请求ID</p>
-<p>-<strong>灰色文字</strong>：无执行请求</p>
-<h4 id="状态类型"><a href="#状态类型" class="headerlink" title="状态类型"></a>状态类型</h4><p>-<strong>空闲</strong>：队列无任何请求</p>
-<p>-<strong>执行中</strong>：有请求正在执行，可能还有其他请求在等待</p>
-<p>-<strong>异常</strong>：队列中有请求但没有正在执行的请求（可能需要清理）</p>
-<h3 id="5-操作功能"><a href="#5-操作功能" class="headerlink" title="5. 操作功能"></a>5. 操作功能</h3><h4 id="查看详情"><a href="#查看详情" class="headerlink" title="查看详情"></a>查看详情</h4><ul>
-<li><p>点击操作列的”详情”按钮或选中行后点击”查看详情”</p>
-</li>
-<li><p>弹出详情窗口显示：</p>
-<ul>
-<li>租户ID和队列长度</li>
-<li>当前执行请求的完整UUID</li>
-<li>队列中所有请求的列表（按执行顺序排列）</li>
-<li>第一个请求标记为”执行中”，其余为”等待中”</li>
-</ul>
-</li>
-</ul>
-<h4 id="清空队列"><a href="#清空队列" class="headerlink" title="清空队列"></a>清空队列</h4><ul>
-<li>只有当队列长度大于0时才显示”清空”按钮</li>
-<li>点击后会弹出确认对话框</li>
-<li>确认后将清除队列中所有等待的请求</li>
-<li>⚠️ <strong>注意</strong>：此操作会中断所有等待的请求，请谨慎使用</li>
-</ul>
-<h3 id="6-搜索和筛选"><a href="#6-搜索和筛选" class="headerlink" title="6. 搜索和筛选"></a>6. 搜索和筛选</h3><ul>
-<li>可以通过租户ID搜索特定的队列</li>
-<li>点击”重置”按钮清空搜索条件并显示所有队列</li>
-</ul>
-<h2 id="权限说明"><a href="#权限说明" class="headerlink" title="权限说明"></a>权限说明</h2><p>页面需要以下权限：</p>
-<p>-<code>queueManagement:view</code> - 查看队列状态</p>
-<p>-<code>queueManagement:clear</code> - 清空队列</p>
-<p>没有相应权限的用户将无法看到对应的操作按钮。</p>
-<h2 id="使用场景"><a href="#使用场景" class="headerlink" title="使用场景"></a>使用场景</h2><h3 id="1-日常监控"><a href="#1-日常监控" class="headerlink" title="1. 日常监控"></a>1. 日常监控</h3><ul>
-<li>开启自动刷新功能，实时监控队列状态</li>
-<li>关注”等待请求总数”和”最大队列长度”指标</li>
-<li>当看到红色异常状态时及时处理</li>
-</ul>
-<h3 id="2-问题排查"><a href="#2-问题排查" class="headerlink" title="2. 问题排查"></a>2. 问题排查</h3><ul>
-<li>当业务反馈操作缓慢时，查看对应租户的队列长度</li>
-<li>通过队列详情查看具体的请求排队情况</li>
-<li>分析队列积压的原因</li>
-</ul>
-<h3 id="3-紧急处理"><a href="#3-紧急处理" class="headerlink" title="3. 紧急处理"></a>3. 紧急处理</h3><ul>
-<li>当队列出现异常积压时，可以使用清空功能</li>
-<li>清空前建议先查看详情了解具体情况</li>
-<li>清空后通知相关用户重新提交请求</li>
-</ul>
-<h2 id="技术说明"><a href="#技术说明" class="headerlink" title="技术说明"></a>技术说明</h2><h3 id="数据刷新机制"><a href="#数据刷新机制" class="headerlink" title="数据刷新机制"></a>数据刷新机制</h3><ul>
-<li>手动刷新：立即获取最新数据</li>
-<li>自动刷新：每5秒钟自动获取最新数据</li>
-<li>页面加载时自动执行一次查询</li>
-</ul>
-<h3 id="统计计算规则"><a href="#统计计算规则" class="headerlink" title="统计计算规则"></a>统计计算规则</h3><p>-<strong>活跃队列</strong>：队列长度 &gt; 0 的队列数量</p>
-<p>-<strong>等待请求</strong>：所有队列长度之和 - 执行中请求数</p>
-<p>-<strong>执行中请求</strong>：有 currentExecutingRequest 的队列数量</p>
-<p>-<strong>最大队列长度</strong>：所有队列中长度的最大值</p>
-<h3 id="前端技术栈"><a href="#前端技术栈" class="headerlink" title="前端技术栈"></a>前端技术栈</h3><ul>
-<li>Vue.js：数据绑定和组件化</li>
-<li>jQuery jqGrid：表格展示</li>
-<li>Bootstrap：UI框架</li>
-<li>自定义CSS：样式美化</li>
-</ul>
-<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><p>1.<strong>性能考虑</strong>：队列监控会频繁访问Redis，大量租户时注意性能影响</p>
-<p>2.<strong>权限控制</strong>：确保只有授权用户才能访问监控页面</p>
-<p>3.<strong>操作审计</strong>：清空队列等关键操作会记录系统日志</p>
-<p>4.<strong>浏览器兼容</strong>：建议使用现代浏览器以获得最佳体验</p>
-<p>5.<strong>移动端适配</strong>：页面已优化移动端显示效果</p>
-<h2 id="故障处理"><a href="#故障处理" class="headerlink" title="故障处理"></a>故障处理</h2><h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h3><p><strong>Q: 页面显示”获取队列状态失败”</strong></p>
-<p>A: 检查Redis连接状态和后端服务是否正常</p>
-<p><strong>Q: 自动刷新不工作</strong></p>
-<p>A: 检查浏览器是否阻止了定时器，或刷新页面重试</p>
-<p><strong>Q: 清空队列后仍显示有请求</strong></p>
-<p>A: 可能有新请求进入，手动刷新查看最新状态</p>
-<p><strong>Q: 队列状态显示异常</strong></p>
-<p>A: 可能是Redis数据不一致，可以尝试清空队列解决</p>
-<h3 id="联系支持"><a href="#联系支持" class="headerlink" title="联系支持"></a>联系支持</h3><p>如遇到技术问题，请联系系统管理员或查看系统日志获取详细错误信息。</p>
-]]></content>
-      <categories>
-        <category>产品介绍</category>
-      </categories>
-  </entry>
-  <entry>
     <title>OptiPlex + 华为路由 网络图</title>
     <url>/2026/09/22/%E7%BD%91%E7%BB%9C%E5%9B%BE-OptiPlex-%E5%8D%8E%E4%B8%BA%E8%B7%AF%E7%94%B1/</url>
     <content><![CDATA[<img src="/2026/09/22/%E7%BD%91%E7%BB%9C%E5%9B%BE-OptiPlex-%E5%8D%8E%E4%B8%BA%E8%B7%AF%E7%94%B1/cover.svg" class="">
@@ -7451,5 +7384,167 @@
         <tag>OptiPlex</tag>
         <tag>华为路由</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>队列监控页面使用指南</title>
+    <url>/2025/06/12/%E9%98%9F%E5%88%97%E7%9B%91%E6%8E%A7%E9%A1%B5%E9%9D%A2%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</url>
+    <content><![CDATA[<img src="/2025/06/12/%E9%98%9F%E5%88%97%E7%9B%91%E6%8E%A7%E9%A1%B5%E9%9D%A2%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/cover.svg" class="">
+
+<h1 id="队列监控页面使用指南"><a href="#队列监控页面使用指南" class="headerlink" title="队列监控页面使用指南"></a>队列监控页面使用指南</h1><h2 id="页面访问"><a href="#页面访问" class="headerlink" title="页面访问"></a>页面访问</h2><p>队列监控页面位于：<code>/views/modules/mm/queue.html</code></p>
+<h2 id="页面功能"><a href="#页面功能" class="headerlink" title="页面功能"></a>页面功能</h2><h3 id="1-概览统计"><a href="#1-概览统计" class="headerlink" title="1. 概览统计"></a>1. 概览统计</h3><p>页面顶部显示四个关键指标：</p>
+<p>-<strong>活跃队列总数</strong>：当前有请求等待的队列数量</p>
+<p>-<strong>等待请求总数</strong>：所有队列中等待执行的请求总数</p>
+<p>-<strong>执行中请求</strong>：当前正在执行的请求数量</p>
+<p>-<strong>最大队列长度</strong>：所有队列中最长的队列长度</p>
+<h3 id="2-自动刷新功能"><a href="#2-自动刷新功能" class="headerlink" title="2. 自动刷新功能"></a>2. 自动刷新功能</h3><ul>
+<li>点击”开启自动刷新”按钮启用自动刷新（每5秒刷新一次）</li>
+<li>点击”停止自动刷新”按钮关闭自动刷新</li>
+<li>可随时点击”手动刷新”按钮立即更新数据</li>
+</ul>
+<h3 id="3-队列列表"><a href="#3-队列列表" class="headerlink" title="3. 队列列表"></a>3. 队列列表</h3><p>显示所有租户的队列状态，包括：</p>
+<p>-<strong>租户ID</strong>：队列所属的租户标识</p>
+<p>-<strong>队列长度</strong>：当前队列中的请求数量</p>
+<p>-<strong>当前执行请求</strong>：正在执行的请求UUID（显示前16位）</p>
+<p>-<strong>状态</strong>：队列当前状态</p>
+<ul>
+<li>🟢 空闲：队列为空</li>
+<li>🟡 执行中：有请求正在执行</li>
+<li>🔴 异常：队列有请求但没有执行中的请求</li>
+</ul>
+<p>-<strong>操作</strong>：可执行的操作按钮</p>
+<h3 id="4-状态说明"><a href="#4-状态说明" class="headerlink" title="4. 状态说明"></a>4. 状态说明</h3><h4 id="队列状态图标说明"><a href="#队列状态图标说明" class="headerlink" title="队列状态图标说明"></a>队列状态图标说明</h4><p>-**绿色标签 (0)**：队列为空，无等待请求</p>
+<p>-**黄色标签 (数字)**：队列中有等待的请求</p>
+<p>-<strong>蓝色标签</strong>：当前执行的请求ID</p>
+<p>-<strong>灰色文字</strong>：无执行请求</p>
+<h4 id="状态类型"><a href="#状态类型" class="headerlink" title="状态类型"></a>状态类型</h4><p>-<strong>空闲</strong>：队列无任何请求</p>
+<p>-<strong>执行中</strong>：有请求正在执行，可能还有其他请求在等待</p>
+<p>-<strong>异常</strong>：队列中有请求但没有正在执行的请求（可能需要清理）</p>
+<h3 id="5-操作功能"><a href="#5-操作功能" class="headerlink" title="5. 操作功能"></a>5. 操作功能</h3><h4 id="查看详情"><a href="#查看详情" class="headerlink" title="查看详情"></a>查看详情</h4><ul>
+<li><p>点击操作列的”详情”按钮或选中行后点击”查看详情”</p>
+</li>
+<li><p>弹出详情窗口显示：</p>
+<ul>
+<li>租户ID和队列长度</li>
+<li>当前执行请求的完整UUID</li>
+<li>队列中所有请求的列表（按执行顺序排列）</li>
+<li>第一个请求标记为”执行中”，其余为”等待中”</li>
+</ul>
+</li>
+</ul>
+<h4 id="清空队列"><a href="#清空队列" class="headerlink" title="清空队列"></a>清空队列</h4><ul>
+<li>只有当队列长度大于0时才显示”清空”按钮</li>
+<li>点击后会弹出确认对话框</li>
+<li>确认后将清除队列中所有等待的请求</li>
+<li>⚠️ <strong>注意</strong>：此操作会中断所有等待的请求，请谨慎使用</li>
+</ul>
+<h3 id="6-搜索和筛选"><a href="#6-搜索和筛选" class="headerlink" title="6. 搜索和筛选"></a>6. 搜索和筛选</h3><ul>
+<li>可以通过租户ID搜索特定的队列</li>
+<li>点击”重置”按钮清空搜索条件并显示所有队列</li>
+</ul>
+<h2 id="权限说明"><a href="#权限说明" class="headerlink" title="权限说明"></a>权限说明</h2><p>页面需要以下权限：</p>
+<p>-<code>queueManagement:view</code> - 查看队列状态</p>
+<p>-<code>queueManagement:clear</code> - 清空队列</p>
+<p>没有相应权限的用户将无法看到对应的操作按钮。</p>
+<h2 id="使用场景"><a href="#使用场景" class="headerlink" title="使用场景"></a>使用场景</h2><h3 id="1-日常监控"><a href="#1-日常监控" class="headerlink" title="1. 日常监控"></a>1. 日常监控</h3><ul>
+<li>开启自动刷新功能，实时监控队列状态</li>
+<li>关注”等待请求总数”和”最大队列长度”指标</li>
+<li>当看到红色异常状态时及时处理</li>
+</ul>
+<h3 id="2-问题排查"><a href="#2-问题排查" class="headerlink" title="2. 问题排查"></a>2. 问题排查</h3><ul>
+<li>当业务反馈操作缓慢时，查看对应租户的队列长度</li>
+<li>通过队列详情查看具体的请求排队情况</li>
+<li>分析队列积压的原因</li>
+</ul>
+<h3 id="3-紧急处理"><a href="#3-紧急处理" class="headerlink" title="3. 紧急处理"></a>3. 紧急处理</h3><ul>
+<li>当队列出现异常积压时，可以使用清空功能</li>
+<li>清空前建议先查看详情了解具体情况</li>
+<li>清空后通知相关用户重新提交请求</li>
+</ul>
+<h2 id="技术说明"><a href="#技术说明" class="headerlink" title="技术说明"></a>技术说明</h2><h3 id="数据刷新机制"><a href="#数据刷新机制" class="headerlink" title="数据刷新机制"></a>数据刷新机制</h3><ul>
+<li>手动刷新：立即获取最新数据</li>
+<li>自动刷新：每5秒钟自动获取最新数据</li>
+<li>页面加载时自动执行一次查询</li>
+</ul>
+<h3 id="统计计算规则"><a href="#统计计算规则" class="headerlink" title="统计计算规则"></a>统计计算规则</h3><p>-<strong>活跃队列</strong>：队列长度 &gt; 0 的队列数量</p>
+<p>-<strong>等待请求</strong>：所有队列长度之和 - 执行中请求数</p>
+<p>-<strong>执行中请求</strong>：有 currentExecutingRequest 的队列数量</p>
+<p>-<strong>最大队列长度</strong>：所有队列中长度的最大值</p>
+<h3 id="前端技术栈"><a href="#前端技术栈" class="headerlink" title="前端技术栈"></a>前端技术栈</h3><ul>
+<li>Vue.js：数据绑定和组件化</li>
+<li>jQuery jqGrid：表格展示</li>
+<li>Bootstrap：UI框架</li>
+<li>自定义CSS：样式美化</li>
+</ul>
+<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><p>1.<strong>性能考虑</strong>：队列监控会频繁访问Redis，大量租户时注意性能影响</p>
+<p>2.<strong>权限控制</strong>：确保只有授权用户才能访问监控页面</p>
+<p>3.<strong>操作审计</strong>：清空队列等关键操作会记录系统日志</p>
+<p>4.<strong>浏览器兼容</strong>：建议使用现代浏览器以获得最佳体验</p>
+<p>5.<strong>移动端适配</strong>：页面已优化移动端显示效果</p>
+<h2 id="故障处理"><a href="#故障处理" class="headerlink" title="故障处理"></a>故障处理</h2><h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h3><p><strong>Q: 页面显示”获取队列状态失败”</strong></p>
+<p>A: 检查Redis连接状态和后端服务是否正常</p>
+<p><strong>Q: 自动刷新不工作</strong></p>
+<p>A: 检查浏览器是否阻止了定时器，或刷新页面重试</p>
+<p><strong>Q: 清空队列后仍显示有请求</strong></p>
+<p>A: 可能有新请求进入，手动刷新查看最新状态</p>
+<p><strong>Q: 队列状态显示异常</strong></p>
+<p>A: 可能是Redis数据不一致，可以尝试清空队列解决</p>
+<h3 id="联系支持"><a href="#联系支持" class="headerlink" title="联系支持"></a>联系支持</h3><p>如遇到技术问题，请联系系统管理员或查看系统日志获取详细错误信息。</p>
+]]></content>
+      <categories>
+        <category>产品介绍</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>魔方</title>
+    <url>/2025/07/12/%E9%AD%94%E6%96%B9/</url>
+    <content><![CDATA[<h3 id="第一层"><a href="#第一层" class="headerlink" title="第一层"></a>第一层</h3><ol>
+<li><strong>白底十字</strong>：找到黄色中心块朝上，将四个白色棱块拼在黄色周围形成“黄芯白花”。然后对齐侧面中心块颜色，旋转180度到底部。</li>
+<li><strong>底角归位</strong>：将带有白色的角块放在目标位置上方，使用公式 <code>R U R&#39; U&#39;</code> （右手公式）直到白色面朝下。</li>
+</ol>
+<h3 id="第二层"><a href="#第二层" class="headerlink" title="第二层"></a>第二层</h3><p><strong>左手公式</strong>：<code>U&#39; L&#39; U L U F U&#39; F&#39;</code><br>（口诀：远切回回，接孩子放学 - 左手版）</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752365841117.png" class="" width="1752365841117">
+
+<p><strong>右手公式</strong>：<code>U R U&#39; R&#39; U&#39; F&#39; U F</code><br>（口诀：远切回回，接孩子放学 - 右手版）</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752367368372.png" class="" width="1752367368372">
+
+<h2 id="最后一层"><a href="#最后一层" class="headerlink" title="最后一层"></a>最后一层</h2><h3 id="1-顶层十字"><a href="#1-顶层十字" class="headerlink" title="1. 顶层十字"></a>1. 顶层十字</h3><p><strong>公式</strong>：<code>F R U R&#39; U&#39; F&#39;</code><br>（顺时针转前层，做一次右手公式 <code>R U R&#39; U&#39;</code>，逆时针转回前层）</p>
+<ul>
+<li><strong>直角（拐弯）</strong>：放在<strong>左上角</strong>（9点钟方向），做一次公式。</li>
+<li><strong>一字</strong>：横着放，做一次公式。</li>
+<li><strong>点</strong>：做一次公式变成直角，再按直角做。</li>
+</ul>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368255349.png" class="" width="1752368255349">
+
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368275584.png" class="" width="1752368275584">
+
+<p>弄十字</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368048454.png" class="" width="1752368048454">
+
+<h3 id="2-顶层全色（小鱼）"><a href="#2-顶层全色（小鱼）" class="headerlink" title="2. 顶层全色（小鱼）"></a>2. 顶层全色（小鱼）</h3><p>如果不成鱼形，多做几次公式直到出现“小鱼”形状。</p>
+<p><strong>标准小鱼公式（右手）</strong>：<code>R U R&#39; U R U2 R&#39;</code></p>
+<p>左手</p>
+<h3 id="3-顶层角块归位（找双眼）"><a href="#3-顶层角块归位（找双眼）" class="headerlink" title="3. 顶层角块归位（找双眼）"></a>3. 顶层角块归位（找双眼）</h3><p>寻找是否有两个角块在同一面颜色相同（<strong>双眼&#x2F;车灯</strong>）。</p>
+<ul>
+<li><strong>有双眼</strong>：将双眼朝向<strong>背面</strong>（Back），做公式。</li>
+<li><strong>无双眼</strong>：任意方向做一次公式，就会出现双眼。</li>
+</ul>
+<p>**公式 (T-Perm 或 A-Perm 变体)**：<br><code>R B&#39; R F2 R&#39; B R F2 R2</code><br>或者<br><code>R U R&#39; U&#39; R&#39; F R2 U&#39; R&#39; U&#39; R U R&#39; F&#39;</code></p>
+<h3 id="4-最后一层-对棱调换（三棱换）"><a href="#4-最后一层-对棱调换（三棱换）" class="headerlink" title="4. 最后一层 对棱调换（三棱换）"></a>4. 最后一层 对棱调换（三棱换）</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
+<p>**U Perm (三棱换)**：<br>有一个面已经完成之后</p>
+<p>转方向，底朝自己，完成的那面朝<strong>背面</strong>（Back）</p>
+<p><strong>公式</strong>：<code>R U&#39; R U R U R U&#39; R&#39; U&#39; R2</code></p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334150214.png" class="" width="1752334150214">
+
+<h3 id="最后一层-对棱调换"><a href="#最后一层-对棱调换" class="headerlink" title="最后一层 对棱调换"></a>最后一层 对棱调换</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
+<p>相邻棱交换</p>
+<p>有一个面已经完成之后</p>
+<p>转方向，底朝自己，完成的那面朝右手方向</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752366641031.png" class="" width="1752366641031">
+
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334486991.png" class="" width="1752334486991">
+]]></content>
+      <categories>
+        <category>生活</category>
+      </categories>
   </entry>
 </search>
