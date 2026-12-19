@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="BHSK 公司沿革 封面">
+<title>BHSK 公司沿革 封面</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0a1020"/>
+    <stop offset="1" stop-color="#0d1a2e"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#60a5fa" stop-opacity="0.22"/>
+    <stop offset="0.65" stop-color="#60a5fa" stop-opacity="0.06"/>
+    <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0a1020" stop-opacity="0.94"/>
+    <stop offset="1" stop-color="#0a1020" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect width="1280" height="720" fill="url(#grid)"/>
+<circle cx="990" cy="360" r="450" fill="url(#glow)"/>
+<rect x="0" y="0" width="700" height="720" fill="url(#fade)"/>
+
+<g>
+  <g font-family="ui-monospace,Consolas,'Courier New',monospace" font-size="15" fill="#93c5fd" fill-opacity="0.9">
+    <text x="742" y="182">2003</text>
+    <text x="742" y="322">2015</text>
+    <text x="742" y="462">2023</text>
+    <text x="742" y="602">2025</text>
+  </g>
+  <line x1="836" y1="170" x2="836" y2="612" stroke="#60a5fa" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="836" cy="170" r="9" fill="#60a5fa"/>
+  <circle cx="836" cy="310" r="9" fill="#60a5fa"/>
+  <circle cx="836" cy="450" r="9" fill="#34d399"/>
+  <circle cx="836" cy="590" r="9" fill="#f87171"/>
+
+  <g font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" fill="#e2e8f0">
+    <text x="864" y="168">バブ日立ソフト（BHSK）</text>
+    <text x="864" y="308">日立インフォメーションエンジニアリング</text>
+    <text x="864" y="448">システムソリューション事業を移管</text>
+    <text x="864" y="588">日立システムズ へ吸収合併</text>
+  </g>
+  <g font-family="ui-monospace,Consolas,'Courier New',monospace" font-size="14" fill="#6b8fb8">
+    <text x="864" y="192">呉市 · バブコック日立 100%</text>
+    <text x="864" y="332">商号変更 2015-01 · 本社 広島 → 横浜</text>
+    <text x="864" y="472">→ 日立ソリューションズ西日本 · 2024 事業部廃止</text>
+    <text x="864" y="612">登記閉鎖 2025-04-21</text>
+  </g>
+</g>
+
+<g>
+  <rect x="96" y="112" width="82" height="38" rx="19" fill="none" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="137" y="138" text-anchor="middle" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" fill="#60a5fa" letter-spacing="3">沿革</text>
+  <rect x="96" y="287" width="6" height="58" rx="3" fill="#60a5fa"/>
+  <text x="96" y="352" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="72" font-weight="700" fill="#f8fafc" letter-spacing="2">BHSK</text>
+  <text x="96" y="425" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" fill="#94a3b8" letter-spacing="1">バブ日立ソフト → 日立ソリューションズ西日本</text>
+  <text x="96" y="470" font-family="ui-monospace,Consolas,'Courier New',monospace" font-size="17" fill="#4f7ba6" letter-spacing="1">CORPORATE HISTORY</text>
+  <line x1="96" y1="612" x2="196" y2="612" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+  <text x="96" y="654" font-family="ui-monospace,Consolas,'Courier New',monospace" font-size="16" fill="#64748b">eppencn.com</text>
+  <text x="1216" y="654" text-anchor="end" font-family="ui-monospace,Consolas,'Courier New',monospace" font-size="16" fill="#475569">HUALLIANG / BLOG</text>
+</g>
+</svg>
