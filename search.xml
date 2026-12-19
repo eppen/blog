@@ -346,6 +346,62 @@
       </tags>
   </entry>
   <entry>
+    <title>2026 work calendar</title>
+    <url>/2025/12/10/2026-work-calendar/</url>
+    <content><![CDATA[<p>介绍一个非常实用的开源项目：<a href="https://github.com/eppen/2026-work-calendar">2026-work-calendar</a>。</p>
+<p>这个项目的主要功能是将 PDF 格式的 2026 年工作日历转换为通用的 ICS 日历文件，方便导入到 Google Calendar、Outlook 或 Apple Calendar 中。</p>
+<h2 id="项目背景"><a href="#项目背景" class="headerlink" title="项目背景"></a>项目背景</h2><p>每年的工作日历通常以 PDF 或图片形式发布，手动将节假日和调休安排录入到手机或电脑日历中非常繁琐。这个工具通过自动化脚本解决了这个问题。</p>
+<p>pdf格式的日历</p>
+<img src="/2025/12/10/2026-work-calendar/1765374243229.png" class="" width="1765374243229">
+
+<p>2026&#x2F;01</p>
+<img src="/2025/12/10/2026-work-calendar/1765374530671.png" class="" width="1765374530671">
+
+<p>Google calendar</p>
+<img src="/2025/12/10/2026-work-calendar/1765374321988.png" class="" width="1765374321988">
+
+<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
+<li><strong>PDF 解析</strong>：自动解析 PDF 格式的日历表格。</li>
+<li><strong>智能识别</strong>：<ul>
+<li>识别黄色高亮的日期为休息日（节假日）。</li>
+<li>识别周末（周六&#x2F;周日）但没有高亮的日期为工作日（调休上班）。</li>
+</ul>
+</li>
+<li><strong>多格式输出</strong>：<ul>
+<li>生成标准 ICS 日历文件 (<code>calendar_2026.ics</code>)。</li>
+<li>生成 CSV 数据文件 (<code>calendar_2026.csv</code>)，便于二次分析。</li>
+</ul>
+</li>
+</ul>
+<h2 id="如何使用"><a href="#如何使用" class="headerlink" title="如何使用"></a>如何使用</h2><h3 id="1-准备环境"><a href="#1-准备环境" class="headerlink" title="1. 准备环境"></a>1. 准备环境</h3><p>首先克隆项目并安装依赖：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/eppen/2026-work-calendar.git</span><br><span class="line"><span class="built_in">cd</span> 2026-work-calendar</span><br><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+
+<p>主要依赖库包括 <code>pdfplumber</code>（用于 PDF 解析）和 <code>ics</code>（用于生成日历文件）。</p>
+<h3 id="2-运行脚本"><a href="#2-运行脚本" class="headerlink" title="2. 运行脚本"></a>2. 运行脚本</h3><p>确保目录下包含源文件 <code>附件：2026年工作日历表.pdf</code>，然后运行主脚本：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python generate_calendar.py</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-导入日历"><a href="#3-导入日历" class="headerlink" title="3. 导入日历"></a>3. 导入日历</h3><p>运行成功后，会生成 <code>calendar_2026.ics</code> 文件。你可以：</p>
+<ul>
+<li><strong>Google Calendar</strong>: 设置 -&gt; 导入和导出 -&gt; 选择文件导入。</li>
+<li><strong>Apple Calendar &#x2F; Outlook</strong>: 直接双击 ICS 文件即可添加。</li>
+</ul>
+<h2 id="数据处理规则"><a href="#数据处理规则" class="headerlink" title="数据处理规则"></a>数据处理规则</h2><ul>
+<li><strong>休息日</strong>：PDF 中黄色高亮的日期。</li>
+<li><strong>周末工作日</strong>：周六或周日，但未被标记为黄色的日期。</li>
+<li><strong>正常工作日</strong>：周一至周五且无高亮的日期（不会在日历中特别标记）。</li>
+</ul>
+<p>如果你也需要处理 2026 年的排班日历，不妨试试这个工具！</p>
+]]></content>
+      <categories>
+        <category>产品介绍</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>Calendar</tag>
+        <tag>Automation</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Luban 现在能在 Zed 和 JetBrains 里用了：聊聊 ACP 支持</title>
     <url>/2026/11/28/2026-11-28-luban-acp-support/</url>
     <content><![CDATA[<h2 id="一句话"><a href="#一句话" class="headerlink" title="一句话"></a>一句话</h2><p><a href="https://github.com/eppen/luban">Luban</a> 加了 ACP（Agent Client Protocol）支持。同一个内核，现在除了跑在 VS Code &#x2F; VSCodium 侧边栏和终端 CLI 里，也能被 Zed、JetBrains 这类编辑器当成自己的编码 agent 来驱动 —— 正文、思考、工具卡片、计划都是客户端原生渲染，写文件前会把 diff 交给客户端的权限弹窗确认。</p>
@@ -595,59 +651,53 @@
       </tags>
   </entry>
   <entry>
-    <title>2026 work calendar</title>
-    <url>/2025/12/10/2026-work-calendar/</url>
-    <content><![CDATA[<p>介绍一个非常实用的开源项目：<a href="https://github.com/eppen/2026-work-calendar">2026-work-calendar</a>。</p>
-<p>这个项目的主要功能是将 PDF 格式的 2026 年工作日历转换为通用的 ICS 日历文件，方便导入到 Google Calendar、Outlook 或 Apple Calendar 中。</p>
-<h2 id="项目背景"><a href="#项目背景" class="headerlink" title="项目背景"></a>项目背景</h2><p>每年的工作日历通常以 PDF 或图片形式发布，手动将节假日和调休安排录入到手机或电脑日历中非常繁琐。这个工具通过自动化脚本解决了这个问题。</p>
-<p>pdf格式的日历</p>
-<img src="/2025/12/10/2026-work-calendar/1765374243229.png" class="" width="1765374243229">
+    <title>有 AI 之后，人类的学习时间是否可以缩短了？</title>
+    <url>/2026/10/20/ai-learning-time/</url>
+    <content><![CDATA[<img src="/2026/10/20/ai-learning-time/cover.png" class="">
 
-<p>2026&#x2F;01</p>
-<img src="/2025/12/10/2026-work-calendar/1765374530671.png" class="" width="1765374530671">
-
-<p>Google calendar</p>
-<img src="/2025/12/10/2026-work-calendar/1765374321988.png" class="" width="1765374321988">
-
-<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
-<li><strong>PDF 解析</strong>：自动解析 PDF 格式的日历表格。</li>
-<li><strong>智能识别</strong>：<ul>
-<li>识别黄色高亮的日期为休息日（节假日）。</li>
-<li>识别周末（周六&#x2F;周日）但没有高亮的日期为工作日（调休上班）。</li>
+<p>可以缩短，但缩短的是<strong>入门与检索时间</strong>，不是把「真正学会」压缩成捷径。</p>
+<h2 id="能缩短的部分"><a href="#能缩短的部分" class="headerlink" title="能缩短的部分"></a>能缩短的部分</h2><ul>
+<li><strong>找答案、读文档、试错</strong>：以前要翻书、搜论坛、等同事，现在几分钟就能得到方向。</li>
+<li><strong>上手与模仿</strong>：写第一版代码、理解陌生概念、做练习题的反馈更快。</li>
+<li><strong>跨领域摸底</strong>：快速建立地图（有哪些概念、怎么连起来），少走冤枉路。</li>
 </ul>
-</li>
-<li><strong>多格式输出</strong>：<ul>
-<li>生成标准 ICS 日历文件 (<code>calendar_2026.ics</code>)。</li>
-<li>生成 CSV 数据文件 (<code>calendar_2026.csv</code>)，便于二次分析。</li>
+<p>所以「从 0 到能干活」往往确实更快。</p>
+<h2 id="很难缩短的部分"><a href="#很难缩短的部分" class="headerlink" title="很难缩短的部分"></a>很难缩短的部分</h2><ul>
+<li><strong>长期记忆与熟练</strong>：不练、不自己做错题，知识留不住。</li>
+<li><strong>判断力</strong>：知道何时该信 AI、何时要怀疑、如何验证。</li>
+<li><strong>深度与迁移</strong>：能在新场景自己设计方案，而不是只会跟着提示改。</li>
+<li><strong>责任与品味</strong>：工程里的取舍、风格、边界，仍靠经验积累。</li>
 </ul>
-</li>
-</ul>
-<h2 id="如何使用"><a href="#如何使用" class="headerlink" title="如何使用"></a>如何使用</h2><h3 id="1-准备环境"><a href="#1-准备环境" class="headerlink" title="1. 准备环境"></a>1. 准备环境</h3><p>首先克隆项目并安装依赖：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/eppen/2026-work-calendar.git</span><br><span class="line"><span class="built_in">cd</span> 2026-work-calendar</span><br><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
-
-<p>主要依赖库包括 <code>pdfplumber</code>（用于 PDF 解析）和 <code>ics</code>（用于生成日历文件）。</p>
-<h3 id="2-运行脚本"><a href="#2-运行脚本" class="headerlink" title="2. 运行脚本"></a>2. 运行脚本</h3><p>确保目录下包含源文件 <code>附件：2026年工作日历表.pdf</code>，然后运行主脚本：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python generate_calendar.py</span><br></pre></td></tr></table></figure>
-
-<h3 id="3-导入日历"><a href="#3-导入日历" class="headerlink" title="3. 导入日历"></a>3. 导入日历</h3><p>运行成功后，会生成 <code>calendar_2026.ics</code> 文件。你可以：</p>
-<ul>
-<li><strong>Google Calendar</strong>: 设置 -&gt; 导入和导出 -&gt; 选择文件导入。</li>
-<li><strong>Apple Calendar &#x2F; Outlook</strong>: 直接双击 ICS 文件即可添加。</li>
-</ul>
-<h2 id="数据处理规则"><a href="#数据处理规则" class="headerlink" title="数据处理规则"></a>数据处理规则</h2><ul>
-<li><strong>休息日</strong>：PDF 中黄色高亮的日期。</li>
-<li><strong>周末工作日</strong>：周六或周日，但未被标记为黄色的日期。</li>
-<li><strong>正常工作日</strong>：周一至周五且无高亮的日期（不会在日历中特别标记）。</li>
-</ul>
-<p>如果你也需要处理 2026 年的排班日历，不妨试试这个工具！</p>
+<p>AI 像加速器：你踩油门更猛，但车还是你开；不会开的人开得再快也容易撞。</p>
+<h2 id="更准确的说法"><a href="#更准确的说法" class="headerlink" title="更准确的说法"></a>更准确的说法</h2><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>有 AI 后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>「知道大概、能跑通」</td>
+<td>明显更快</td>
+</tr>
+<tr>
+<td>「考试&#x2F;认证级熟练」</td>
+<td>略快，仍靠练习</td>
+</tr>
+<tr>
+<td>「专家级直觉」</td>
+<td>几乎不缩短，甚至可能因过度依赖而变慢</td>
+</tr>
+</tbody></table>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>有 AI 后，人类的学习<strong>时间线可以缩短</strong>，尤其是入门与效率；但若把「学会」理解成形成可靠能力，核心仍是练习、反思、验证。用得好是放大器；只抄答案，学得更浅、更慢。</p>
 ]]></content>
       <categories>
-        <category>产品介绍</category>
+        <category>生活</category>
       </categories>
       <tags>
-        <tag>Python</tag>
-        <tag>Calendar</tag>
-        <tag>Automation</tag>
+        <tag>AI</tag>
+        <tag>学习</tag>
+        <tag>效率</tag>
       </tags>
   </entry>
   <entry>
@@ -735,56 +785,6 @@
         <tag>AI</tag>
         <tag>人工智能</tag>
         <tag>思考</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>有 AI 之后，人类的学习时间是否可以缩短了？</title>
-    <url>/2026/10/20/ai-learning-time/</url>
-    <content><![CDATA[<img src="/2026/10/20/ai-learning-time/cover.png" class="">
-
-<p>可以缩短，但缩短的是<strong>入门与检索时间</strong>，不是把「真正学会」压缩成捷径。</p>
-<h2 id="能缩短的部分"><a href="#能缩短的部分" class="headerlink" title="能缩短的部分"></a>能缩短的部分</h2><ul>
-<li><strong>找答案、读文档、试错</strong>：以前要翻书、搜论坛、等同事，现在几分钟就能得到方向。</li>
-<li><strong>上手与模仿</strong>：写第一版代码、理解陌生概念、做练习题的反馈更快。</li>
-<li><strong>跨领域摸底</strong>：快速建立地图（有哪些概念、怎么连起来），少走冤枉路。</li>
-</ul>
-<p>所以「从 0 到能干活」往往确实更快。</p>
-<h2 id="很难缩短的部分"><a href="#很难缩短的部分" class="headerlink" title="很难缩短的部分"></a>很难缩短的部分</h2><ul>
-<li><strong>长期记忆与熟练</strong>：不练、不自己做错题，知识留不住。</li>
-<li><strong>判断力</strong>：知道何时该信 AI、何时要怀疑、如何验证。</li>
-<li><strong>深度与迁移</strong>：能在新场景自己设计方案，而不是只会跟着提示改。</li>
-<li><strong>责任与品味</strong>：工程里的取舍、风格、边界，仍靠经验积累。</li>
-</ul>
-<p>AI 像加速器：你踩油门更猛，但车还是你开；不会开的人开得再快也容易撞。</p>
-<h2 id="更准确的说法"><a href="#更准确的说法" class="headerlink" title="更准确的说法"></a>更准确的说法</h2><table>
-<thead>
-<tr>
-<th>目标</th>
-<th>有 AI 后</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>「知道大概、能跑通」</td>
-<td>明显更快</td>
-</tr>
-<tr>
-<td>「考试&#x2F;认证级熟练」</td>
-<td>略快，仍靠练习</td>
-</tr>
-<tr>
-<td>「专家级直觉」</td>
-<td>几乎不缩短，甚至可能因过度依赖而变慢</td>
-</tr>
-</tbody></table>
-<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>有 AI 后，人类的学习<strong>时间线可以缩短</strong>，尤其是入门与效率；但若把「学会」理解成形成可靠能力，核心仍是练习、反思、验证。用得好是放大器；只抄答案，学得更浅、更慢。</p>
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
-      <tags>
-        <tag>AI</tag>
-        <tag>学习</tag>
-        <tag>效率</tag>
       </tags>
   </entry>
   <entry>
@@ -1522,113 +1522,6 @@
       </tags>
   </entry>
   <entry>
-    <title>Cursor Agent CLI 报错 No version directories found 的排查与修复</title>
-    <url>/2026/06/19/cursor-agent-no-version-directories-fix/</url>
-    <content><![CDATA[<img src="/2026/06/19/cursor-agent-no-version-directories-fix/cover.svg" class="">
-
-<p>在 Windows 终端执行 <code>agent</code> 或 <code>cursor-agent</code> 时，可能遇到如下错误：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\agent.ps1 : No version directories found in C:\Users\liuhualiang\AppData\Local\cursor-agent</span><br><span class="line">所在位置 行:1 字符: 1</span><br><span class="line">+ agent</span><br><span class="line">+ ~~~~~</span><br><span class="line">    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException</span><br><span class="line">    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,agent.ps1</span><br></pre></td></tr></table></figure>
-
-<p>本文记录该问题的现象、根因、修复方式与临时绕过方法。</p>
-<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><ul>
-<li><code>agent</code>、<code>cursor-agent</code> 命令均无法启动</li>
-<li>报错提示在 <code>%LOCALAPPDATA%\cursor-agent</code> 下找不到版本目录</li>
-<li>但手动查看 <code>versions</code> 子目录，实际存在多个版本文件夹，例如：</li>
-</ul>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\</span><br><span class="line">├── 2026.06.12-19-59-36-f6aba9a</span><br><span class="line">├── 2026.06.15-03-48-54-da23e37</span><br><span class="line">└── 2026.06.16-20-30-07-a07d3ac</span><br></pre></td></tr></table></figure>
-
-<h2 id="根因"><a href="#根因" class="headerlink" title="根因"></a>根因</h2><p><code>agent.ps1</code> 与 <code>cursor-agent.ps1</code> 启动时会扫描 <code>versions</code> 目录，并用正则过滤合法版本名：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<p>该正则只匹配<strong>旧格式</strong>：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-commit</span><br></pre></td></tr></table></figure>
-
-<p>例如：<code>2026.06.16-a07d3ac</code></p>
-<p>而 Cursor Agent 更新后的目录名变为<strong>新格式</strong>，中间多了构建时间：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-HH-MM-SS-commit</span><br></pre></td></tr></table></figure>
-
-<p>例如：<code>2026.06.16-20-30-07-a07d3ac</code></p>
-<p>因此所有现有版本目录都被过滤掉，脚本误判为「没有版本目录」。</p>
-<h2 id="修复方法"><a href="#修复方法" class="headerlink" title="修复方法"></a>修复方法</h2><p>编辑以下两个文件（内容相同，需同步修改）：</p>
-<ul>
-<li><code>%LOCALAPPDATA%\cursor-agent\agent.ps1</code></li>
-<li><code>%LOCALAPPDATA%\cursor-agent\cursor-agent.ps1</code></li>
-</ul>
-<h3 id="1-更新版本目录匹配正则"><a href="#1-更新版本目录匹配正则" class="headerlink" title="1. 更新版本目录匹配正则"></a>1. 更新版本目录匹配正则</h3><p>将原来的：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<p>改为同时兼容新旧格式：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;(-\d&#123;1,2&#125;-\d&#123;1,2&#125;-\d&#123;1,2&#125;)?-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<h3 id="2-改进版本排序逻辑（可选但推荐）"><a href="#2-改进版本排序逻辑（可选但推荐）" class="headerlink" title="2. 改进版本排序逻辑（可选但推荐）"></a>2. 改进版本排序逻辑（可选但推荐）</h3><p><code>Parse-VersionString</code> 函数原先只按日期 <code>YYYY.MM.DD</code> 排序。若同一天存在多个构建，建议解析时间戳后再比较：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Parse-VersionString</span></span> &#123;</span><br><span class="line">    <span class="keyword">param</span> (</span><br><span class="line">        [<span class="built_in">string</span>]<span class="variable">$versionString</span></span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="variable">$segments</span> = <span class="variable">$versionString</span>.Split(<span class="string">&#x27;-&#x27;</span>)</span><br><span class="line">    <span class="variable">$datePart</span> = <span class="variable">$segments</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$parts</span> = <span class="variable">$datePart</span>.Split(<span class="string">&#x27;.&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$parts</span>.Length <span class="operator">-ne</span> <span class="number">3</span>) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="string">&quot;Invalid version format. Expected format: YYYY.MM.DD[-HH-MM-SS]-commit&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="variable">$year</span> = <span class="variable">$parts</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$month</span> = <span class="variable">$parts</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$day</span> = <span class="variable">$parts</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$timeSuffix</span> = <span class="string">&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$segments</span>.Length <span class="operator">-ge</span> <span class="number">5</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">1</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">2</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">3</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span>) &#123;</span><br><span class="line">        <span class="variable">$timeSuffix</span> = <span class="variable">$segments</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">3</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> [<span class="built_in">long</span>](<span class="variable">$year</span> + <span class="variable">$month</span> + <span class="variable">$day</span> + <span class="variable">$timeSuffix</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<h3 id="3-验证修复"><a href="#3-验证修复" class="headerlink" title="3. 验证修复"></a>3. 验证修复</h3><figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">agent <span class="literal">--version</span></span><br><span class="line">agent status</span><br></pre></td></tr></table></figure>
-
-<p>预期输出示例：</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">2026.06.16-20-30-07-a07d3ac</span><br><span class="line">✓ Logged in as your@email.com</span><br></pre></td></tr></table></figure>
-
-<h2 id="临时绕过（不修改脚本）"><a href="#临时绕过（不修改脚本）" class="headerlink" title="临时绕过（不修改脚本）"></a>临时绕过（不修改脚本）</h2><p>若暂时不想改启动脚本，可直接调用最新版本目录下的 <code>node.exe</code> 与 <code>index.js</code>：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$v</span> = <span class="string">&quot;C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\2026.06.16-20-30-07-a07d3ac&quot;</span></span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> status</span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> <span class="literal">--help</span></span><br></pre></td></tr></table></figure>
-
-<p>将 <code>$v</code> 替换为 <code>versions</code> 下实际存在的最新目录名即可。</p>
-<h2 id="一键修复工具"><a href="#一键修复工具" class="headerlink" title="一键修复工具"></a>一键修复工具</h2><p>仓库内提供了自动修复脚本，下次 <code>agent update</code> 覆盖修复后可直接运行：</p>
-<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 首次安装（写入 %USERPROFILE%\bin 并加入 PATH）</span></span><br><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> D:\blog\github\tools\<span class="built_in">install-fix</span><span class="literal">-cursor-agent</span>.ps1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修复</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 仅检查是否需要修复（退出码 2 表示需要修复）</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span> <span class="literal">-CheckOnly</span></span><br></pre></td></tr></table></figure>
-
-<p>脚本位置：</p>
-<ul>
-<li><code>D:\blog\github\tools\fix-cursor-agent.ps1</code></li>
-<li><code>D:\blog\github\tools\fix-cursor-agent.cmd</code></li>
-<li><code>D:\blog\github\tools\install-fix-cursor-agent.ps1</code></li>
-</ul>
-<p>修复前会自动备份为 <code>agent.ps1.bak-YYYYMMDD-HHMMSS</code>，并尝试执行 <code>agent --version</code> 验证。</p>
-<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ol>
-<li><strong>更新可能覆盖修复</strong>：执行 <code>agent update</code> 或 Cursor 自动更新 Agent CLI 后，<code>agent.ps1</code> 可能被还原，问题会复现，需重新应用上述修改。</li>
-<li><strong>IDE CLI 与 Agent CLI 是两套工具</strong>：<ul>
-<li><code>cursor</code>：Cursor IDE 自带 CLI（打开文件、diff、tunnel 等），路径通常在 <code>%LOCALAPPDATA%\Programs\cursor\resources\app\bin\</code></li>
-<li><code>agent</code> &#x2F; <code>cursor-agent</code>：终端 Agent CLI，安装在 <code>%LOCALAPPDATA%\cursor-agent\</code></li>
-</ul>
-</li>
-<li><strong><code>cursor agent</code> 子命令</strong>：IDE CLI 也注册了 <code>agent</code> 子命令，但日常使用的 <code>agent</code> 命令通常来自 PATH 中的 <code>cursor-agent</code> 包装脚本。</li>
-</ol>
-<h2 id="相关环境信息（排查参考）"><a href="#相关环境信息（排查参考）" class="headerlink" title="相关环境信息（排查参考）"></a>相关环境信息（排查参考）</h2><table>
-<thead>
-<tr>
-<th>项目</th>
-<th>值</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Cursor IDE 版本</td>
-<td>3.8.11</td>
-</tr>
-<tr>
-<td>Agent CLI 版本</td>
-<td>2026.06.16-20-30-07-a07d3ac</td>
-</tr>
-<tr>
-<td>操作系统</td>
-<td>Windows 10&#x2F;11 x64</td>
-</tr>
-<tr>
-<td>安装路径</td>
-<td><code>%LOCALAPPDATA%\cursor-agent\</code></td>
-</tr>
-</tbody></table>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p><code>No version directories found</code> 并非版本文件缺失，而是 <strong>PowerShell 启动脚本的版本名正则未跟上 Cursor Agent 新的目录命名规范</strong>。更新正则后即可恢复正常；若再次被更新覆盖，按本文步骤重新修复即可。</p>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>Cursor</tag>
-        <tag>CLI</tag>
-        <tag>Agent</tag>
-        <tag>Windows</tag>
-        <tag>PowerShell</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>classical chinese translation</title>
     <url>/2025/06/23/classical-chinese-translation/</url>
     <content><![CDATA[<img src="/2025/06/23/classical-chinese-translation/cover.svg" class="">
@@ -1929,6 +1822,113 @@
       <categories>
         <category>产品介绍</category>
       </categories>
+  </entry>
+  <entry>
+    <title>Cursor Agent CLI 报错 No version directories found 的排查与修复</title>
+    <url>/2026/06/19/cursor-agent-no-version-directories-fix/</url>
+    <content><![CDATA[<img src="/2026/06/19/cursor-agent-no-version-directories-fix/cover.svg" class="">
+
+<p>在 Windows 终端执行 <code>agent</code> 或 <code>cursor-agent</code> 时，可能遇到如下错误：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\agent.ps1 : No version directories found in C:\Users\liuhualiang\AppData\Local\cursor-agent</span><br><span class="line">所在位置 行:1 字符: 1</span><br><span class="line">+ agent</span><br><span class="line">+ ~~~~~</span><br><span class="line">    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException</span><br><span class="line">    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,agent.ps1</span><br></pre></td></tr></table></figure>
+
+<p>本文记录该问题的现象、根因、修复方式与临时绕过方法。</p>
+<h2 id="现象"><a href="#现象" class="headerlink" title="现象"></a>现象</h2><ul>
+<li><code>agent</code>、<code>cursor-agent</code> 命令均无法启动</li>
+<li>报错提示在 <code>%LOCALAPPDATA%\cursor-agent</code> 下找不到版本目录</li>
+<li>但手动查看 <code>versions</code> 子目录，实际存在多个版本文件夹，例如：</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\</span><br><span class="line">├── 2026.06.12-19-59-36-f6aba9a</span><br><span class="line">├── 2026.06.15-03-48-54-da23e37</span><br><span class="line">└── 2026.06.16-20-30-07-a07d3ac</span><br></pre></td></tr></table></figure>
+
+<h2 id="根因"><a href="#根因" class="headerlink" title="根因"></a>根因</h2><p><code>agent.ps1</code> 与 <code>cursor-agent.ps1</code> 启动时会扫描 <code>versions</code> 目录，并用正则过滤合法版本名：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>该正则只匹配<strong>旧格式</strong>：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-commit</span><br></pre></td></tr></table></figure>
+
+<p>例如：<code>2026.06.16-a07d3ac</code></p>
+<p>而 Cursor Agent 更新后的目录名变为<strong>新格式</strong>，中间多了构建时间：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">YYYY.MM.DD-HH-MM-SS-commit</span><br></pre></td></tr></table></figure>
+
+<p>例如：<code>2026.06.16-20-30-07-a07d3ac</code></p>
+<p>因此所有现有版本目录都被过滤掉，脚本误判为「没有版本目录」。</p>
+<h2 id="修复方法"><a href="#修复方法" class="headerlink" title="修复方法"></a>修复方法</h2><p>编辑以下两个文件（内容相同，需同步修改）：</p>
+<ul>
+<li><code>%LOCALAPPDATA%\cursor-agent\agent.ps1</code></li>
+<li><code>%LOCALAPPDATA%\cursor-agent\cursor-agent.ps1</code></li>
+</ul>
+<h3 id="1-更新版本目录匹配正则"><a href="#1-更新版本目录匹配正则" class="headerlink" title="1. 更新版本目录匹配正则"></a>1. 更新版本目录匹配正则</h3><p>将原来的：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>改为同时兼容新旧格式：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$name</span> <span class="operator">-match</span> <span class="string">&#x27;^\d&#123;4&#125;\.\d&#123;1,2&#125;\.\d&#123;1,2&#125;(-\d&#123;1,2&#125;-\d&#123;1,2&#125;-\d&#123;1,2&#125;)?-[a-f0-9]+$&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-改进版本排序逻辑（可选但推荐）"><a href="#2-改进版本排序逻辑（可选但推荐）" class="headerlink" title="2. 改进版本排序逻辑（可选但推荐）"></a>2. 改进版本排序逻辑（可选但推荐）</h3><p><code>Parse-VersionString</code> 函数原先只按日期 <code>YYYY.MM.DD</code> 排序。若同一天存在多个构建，建议解析时间戳后再比较：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Parse-VersionString</span></span> &#123;</span><br><span class="line">    <span class="keyword">param</span> (</span><br><span class="line">        [<span class="built_in">string</span>]<span class="variable">$versionString</span></span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="variable">$segments</span> = <span class="variable">$versionString</span>.Split(<span class="string">&#x27;-&#x27;</span>)</span><br><span class="line">    <span class="variable">$datePart</span> = <span class="variable">$segments</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$parts</span> = <span class="variable">$datePart</span>.Split(<span class="string">&#x27;.&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$parts</span>.Length <span class="operator">-ne</span> <span class="number">3</span>) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="string">&quot;Invalid version format. Expected format: YYYY.MM.DD[-HH-MM-SS]-commit&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="variable">$year</span> = <span class="variable">$parts</span>[<span class="number">0</span>]</span><br><span class="line">    <span class="variable">$month</span> = <span class="variable">$parts</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$day</span> = <span class="variable">$parts</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    <span class="variable">$timeSuffix</span> = <span class="string">&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$segments</span>.Length <span class="operator">-ge</span> <span class="number">5</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">1</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">2</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span> <span class="operator">-and</span> <span class="variable">$segments</span>[<span class="number">3</span>] <span class="operator">-match</span> <span class="string">&#x27;^\d+$&#x27;</span>) &#123;</span><br><span class="line">        <span class="variable">$timeSuffix</span> = <span class="variable">$segments</span>[<span class="number">1</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">2</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>) + <span class="variable">$segments</span>[<span class="number">3</span>].PadLeft(<span class="number">2</span>, <span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> [<span class="built_in">long</span>](<span class="variable">$year</span> + <span class="variable">$month</span> + <span class="variable">$day</span> + <span class="variable">$timeSuffix</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-验证修复"><a href="#3-验证修复" class="headerlink" title="3. 验证修复"></a>3. 验证修复</h3><figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">agent <span class="literal">--version</span></span><br><span class="line">agent status</span><br></pre></td></tr></table></figure>
+
+<p>预期输出示例：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">2026.06.16-20-30-07-a07d3ac</span><br><span class="line">✓ Logged in as your@email.com</span><br></pre></td></tr></table></figure>
+
+<h2 id="临时绕过（不修改脚本）"><a href="#临时绕过（不修改脚本）" class="headerlink" title="临时绕过（不修改脚本）"></a>临时绕过（不修改脚本）</h2><p>若暂时不想改启动脚本，可直接调用最新版本目录下的 <code>node.exe</code> 与 <code>index.js</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$v</span> = <span class="string">&quot;C:\Users\liuhualiang\AppData\Local\cursor-agent\versions\2026.06.16-20-30-07-a07d3ac&quot;</span></span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> status</span><br><span class="line">&amp; <span class="string">&quot;<span class="variable">$v</span>\node.exe&quot;</span> <span class="string">&quot;<span class="variable">$v</span>\index.js&quot;</span> <span class="literal">--help</span></span><br></pre></td></tr></table></figure>
+
+<p>将 <code>$v</code> 替换为 <code>versions</code> 下实际存在的最新目录名即可。</p>
+<h2 id="一键修复工具"><a href="#一键修复工具" class="headerlink" title="一键修复工具"></a>一键修复工具</h2><p>仓库内提供了自动修复脚本，下次 <code>agent update</code> 覆盖修复后可直接运行：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 首次安装（写入 %USERPROFILE%\bin 并加入 PATH）</span></span><br><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> D:\blog\github\tools\<span class="built_in">install-fix</span><span class="literal">-cursor-agent</span>.ps1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修复</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 仅检查是否需要修复（退出码 2 表示需要修复）</span></span><br><span class="line">fix<span class="literal">-cursor-agent</span> <span class="literal">-CheckOnly</span></span><br></pre></td></tr></table></figure>
+
+<p>脚本位置：</p>
+<ul>
+<li><code>D:\blog\github\tools\fix-cursor-agent.ps1</code></li>
+<li><code>D:\blog\github\tools\fix-cursor-agent.cmd</code></li>
+<li><code>D:\blog\github\tools\install-fix-cursor-agent.ps1</code></li>
+</ul>
+<p>修复前会自动备份为 <code>agent.ps1.bak-YYYYMMDD-HHMMSS</code>，并尝试执行 <code>agent --version</code> 验证。</p>
+<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ol>
+<li><strong>更新可能覆盖修复</strong>：执行 <code>agent update</code> 或 Cursor 自动更新 Agent CLI 后，<code>agent.ps1</code> 可能被还原，问题会复现，需重新应用上述修改。</li>
+<li><strong>IDE CLI 与 Agent CLI 是两套工具</strong>：<ul>
+<li><code>cursor</code>：Cursor IDE 自带 CLI（打开文件、diff、tunnel 等），路径通常在 <code>%LOCALAPPDATA%\Programs\cursor\resources\app\bin\</code></li>
+<li><code>agent</code> &#x2F; <code>cursor-agent</code>：终端 Agent CLI，安装在 <code>%LOCALAPPDATA%\cursor-agent\</code></li>
+</ul>
+</li>
+<li><strong><code>cursor agent</code> 子命令</strong>：IDE CLI 也注册了 <code>agent</code> 子命令，但日常使用的 <code>agent</code> 命令通常来自 PATH 中的 <code>cursor-agent</code> 包装脚本。</li>
+</ol>
+<h2 id="相关环境信息（排查参考）"><a href="#相关环境信息（排查参考）" class="headerlink" title="相关环境信息（排查参考）"></a>相关环境信息（排查参考）</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cursor IDE 版本</td>
+<td>3.8.11</td>
+</tr>
+<tr>
+<td>Agent CLI 版本</td>
+<td>2026.06.16-20-30-07-a07d3ac</td>
+</tr>
+<tr>
+<td>操作系统</td>
+<td>Windows 10&#x2F;11 x64</td>
+</tr>
+<tr>
+<td>安装路径</td>
+<td><code>%LOCALAPPDATA%\cursor-agent\</code></td>
+</tr>
+</tbody></table>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p><code>No version directories found</code> 并非版本文件缺失，而是 <strong>PowerShell 启动脚本的版本名正则未跟上 Cursor Agent 新的目录命名规范</strong>。更新正则后即可恢复正常；若再次被更新覆盖，按本文步骤重新修复即可。</p>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>Cursor</tag>
+        <tag>CLI</tag>
+        <tag>Agent</tag>
+        <tag>Windows</tag>
+        <tag>PowerShell</tag>
+      </tags>
   </entry>
   <entry>
     <title>EOS 菜单与角色关联关系说明</title>
@@ -2622,6 +2622,185 @@
       </tags>
   </entry>
   <entry>
+    <title>Flash 三国杀：DeepSeek / MiniMax / 小米 MiMo 轻量旗舰对比</title>
+    <url>/2026/11/11/flash-model-showdown-deepseek-minimax-mimo/</url>
+    <content><![CDATA[<p>2026 年底，三家国产厂商几乎同时把「Flash」档推到台前：DeepSeek 的 V4.1-Flash、MiniMax 的 M3.1 Flash、小米的 MiMo-V2.6-Flash。它们都主打「快 + 便宜」，但定位并不重合——一个押注极致成本，一个押注 Agent 能力，一个押注多模态。本文把三家的官方规格、benchmark、价格和速度摆在一起，帮你按场景选。</p>
+<h2 id="一句话定位"><a href="#一句话定位" class="headerlink" title="一句话定位"></a>一句话定位</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>一句话定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DeepSeek V4.1-Flash</td>
+<td>极致成本 + 高并发，缓存命中近乎免费</td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td>Agent &#x2F; 编程 &#x2F; 电脑操作，速度最快</td>
+</tr>
+<tr>
+<td>小米 MiMo-V2.6-Flash</td>
+<td>多模态（含音频），输出价最低</td>
+</tr>
+</tbody></table>
+<h2 id="规格对比"><a href="#规格对比" class="headerlink" title="规格对比"></a>规格对比</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>DeepSeek V4.1-Flash</th>
+<th>MiniMax M3.1 Flash</th>
+<th>MiMo-V2.6-Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上下文窗口</td>
+<td>256K</td>
+<td>200K</td>
+<td>256K</td>
+</tr>
+<tr>
+<td>最大输出</td>
+<td>384K</td>
+<td>128K</td>
+<td>128K</td>
+</tr>
+<tr>
+<td>思考模式</td>
+<td>可开关</td>
+<td>常开（不可关）</td>
+<td>可开关</td>
+</tr>
+<tr>
+<td>多模态输入</td>
+<td>文本</td>
+<td>文本</td>
+<td>文本 + 图像 + 音频</td>
+</tr>
+<tr>
+<td>并发上限</td>
+<td>2500</td>
+<td>未公开</td>
+<td>未公开</td>
+</tr>
+</tbody></table>
+<p>几点值得注意：</p>
+<ul>
+<li><strong>DeepSeek 的输出上限 384K 是三者中最长</strong>，适合超长生成任务；并发 2500 也是公开数据里最高的，适合高并发批量场景。</li>
+<li><strong>MiniMax 的思考模式常开、不可关闭</strong>，意味着每一轮都会产生思考 token，成本和延迟都吃这一点；换来的是推理能力的稳定发挥。</li>
+<li><strong>只有 MiMo 支持音频输入</strong>，是三者里唯一能做语音相关任务的原生多模态模型。</li>
+</ul>
+<h2 id="Benchmark-对比"><a href="#Benchmark-对比" class="headerlink" title="Benchmark 对比"></a>Benchmark 对比</h2><p>这里必须先说明一个数据缺口：<strong>只有 MiniMax 公开了 Flash 档的完整 benchmark</strong>，DeepSeek 和小米对 Flash 档都只给了规格、没给详细分数（DeepSeek 的详表只覆盖 Pro &#x2F; R1，小米只宣传了 Pro 的 Artificial Analysis 46.32 分）。所以下面的对比对 MiniMax 是「实测」，对另两家是「未披露」。</p>
+<p>MiniMax M3.1 Flash 官方公布的成绩：</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>M3.1 Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DeepSWE（编程）</td>
+<td>73.7%</td>
+</tr>
+<tr>
+<td>Terminal-Bench Pro</td>
+<td>51.6%</td>
+</tr>
+<tr>
+<td>BrowseComp</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>AgentCompany</td>
+<td>76.0%</td>
+</tr>
+<tr>
+<td>OSWorld（电脑操作）</td>
+<td>61.7</td>
+</tr>
+<tr>
+<td>CyberGym</td>
+<td>82.0%</td>
+</tr>
+<tr>
+<td>Vending-Bench 2</td>
+<td>2393</td>
+</tr>
+</tbody></table>
+<p>从这份表能看出 MiniMax 的重心非常明确：<strong>Agent、编程、电脑操作、网络安全</strong>这几类任务全面领先，尤其 OSWorld 61.7 和 CyberGym 82% 在 Flash 档里是稀缺的。代价是它没有把「通用对话 &#x2F; 写作」作为宣传重点。</p>
+<p>DeepSeek 和 MiMo 的 Flash 档没有对应分数可比，这是官方未披露，不是本文遗漏。若要横向比编程或 Agent 能力，目前只能参考它们 Pro 档的成绩，但那已经不是「Flash 对 Flash」的公平对比了。</p>
+<h2 id="价格与速度"><a href="#价格与速度" class="headerlink" title="价格与速度"></a>价格与速度</h2><p>以官方 API 定价为准，单位为每百万 token（¥ &#x2F; $）：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>DeepSeek V4.1-Flash</th>
+<th>MiniMax M3.1 Flash</th>
+<th>MiMo-V2.6-Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入（缓存未命中）</td>
+<td>$0.034</td>
+<td>¥1.5（≈$0.21）</td>
+<td>¥1.2（≈$0.17）</td>
+</tr>
+<tr>
+<td>输入（缓存命中）</td>
+<td>$0.003</td>
+<td>未公开</td>
+<td>未公开</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>$0.12</td>
+<td>¥4（≈$0.56）</td>
+<td>¥2（≈$0.28）</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>未公开</td>
+<td>200+ TPS</td>
+<td>未公开</td>
+</tr>
+</tbody></table>
+<p>价格上有几个反差点：</p>
+<ul>
+<li><strong>DeepSeek 的缓存命中价 $0.003&#x2F;M 几乎等于免费</strong>，对重复前缀多的场景（如长 system prompt、RAG、多轮对话）成本优势碾压级。</li>
+<li><strong>MiMo 的输出价 ¥2&#x2F;M 是三者最低</strong>，输出密集型任务（长文生成、代码补全）更划算。</li>
+<li><strong>MiniMax 输出价 ¥4&#x2F;M 最贵</strong>，叠加「思考常开」带来的额外思考 token，实际单次成本会明显高于标价。</li>
+<li><strong>速度上只有 MiniMax 公开了 200+ TPS</strong>，是三者里唯一有明确速度数据的，对延迟敏感的交互式 Agent 场景是加分项。</li>
+</ul>
+<h2 id="怎么选"><a href="#怎么选" class="headerlink" title="怎么选"></a>怎么选</h2><p>按场景给结论：</p>
+<ul>
+<li><strong>Agent &#x2F; 编程 &#x2F; 电脑操作 &#x2F; 网络安全</strong> → <strong>MiniMax M3.1 Flash</strong>。它是唯一有完整公开成绩且在 DeepSWE、OSWorld、CyberGym 上领先的，200+ TPS 也最快。代价是思考不可关、输出价最贵，预算敏感时要掂量。</li>
+<li><strong>多模态（尤其音频 &#x2F; 视频）</strong> → <strong>MiMo-V2.6-Flash</strong>。唯一原生音频输入，输出价最低，适合语音交互、音视频理解类应用。</li>
+<li><strong>极致成本 &#x2F; 高并发批量</strong> → <strong>DeepSeek V4.1-Flash</strong>。缓存命中 $0.003&#x2F;M 近乎免费，输出上限 384K 最长，并发 2500 最高，适合大批量、重复前缀多的离线或半离线任务。</li>
+</ul>
+<p>如果只能记一句话：<strong>要 Agent 能力选 MiniMax，要多模态选 MiMo，要省钱选 DeepSeek。</strong></p>
+<h2 id="数据来源"><a href="#数据来源" class="headerlink" title="数据来源"></a>数据来源</h2><ul>
+<li>DeepSeek：官方定价与模型文档（V4.1-Flash 规格、价格、并发；benchmark 详表仅覆盖 Pro &#x2F; R1）。</li>
+<li>MiniMax：官方博客《MiniMax M3.1 Flash：为 Agent 而生的轻量旗舰》（规格、benchmark、价格、200+ TPS）。</li>
+<li>小米 MiMo：官方文档（MiMo-V2.6-Flash 规格、价格、多模态能力；Pro 档 Artificial Analysis 46.32 分）。</li>
+</ul>
+<blockquote>
+<p>说明：三家对 Flash 档的信息披露程度不同，MiniMax 最完整，DeepSeek 与小米未公布 Flash 档详细 benchmark。本文所有数据均来自各厂商官方渠道，未混入第三方评测。</p>
+</blockquote>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>DeepSeek</tag>
+        <tag>MiniMax</tag>
+        <tag>MiMo</tag>
+        <tag>LLM</tag>
+        <tag>模型对比</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>EOS 菜单树 NodeID 与 ObjectID 说明</title>
     <url>/2026/07/31/eos-role-tree-nodeid-objectid/</url>
     <content><![CDATA[<img src="/2026/07/31/eos-role-tree-nodeid-objectid/cover.svg" class="">
@@ -3163,185 +3342,6 @@
       </tags>
   </entry>
   <entry>
-    <title>Flash 三国杀：DeepSeek / MiniMax / 小米 MiMo 轻量旗舰对比</title>
-    <url>/2026/11/11/flash-model-showdown-deepseek-minimax-mimo/</url>
-    <content><![CDATA[<p>2026 年底，三家国产厂商几乎同时把「Flash」档推到台前：DeepSeek 的 V4.1-Flash、MiniMax 的 M3.1 Flash、小米的 MiMo-V2.6-Flash。它们都主打「快 + 便宜」，但定位并不重合——一个押注极致成本，一个押注 Agent 能力，一个押注多模态。本文把三家的官方规格、benchmark、价格和速度摆在一起，帮你按场景选。</p>
-<h2 id="一句话定位"><a href="#一句话定位" class="headerlink" title="一句话定位"></a>一句话定位</h2><table>
-<thead>
-<tr>
-<th>模型</th>
-<th>一句话定位</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>DeepSeek V4.1-Flash</td>
-<td>极致成本 + 高并发，缓存命中近乎免费</td>
-</tr>
-<tr>
-<td>MiniMax M3.1 Flash</td>
-<td>Agent &#x2F; 编程 &#x2F; 电脑操作，速度最快</td>
-</tr>
-<tr>
-<td>小米 MiMo-V2.6-Flash</td>
-<td>多模态（含音频），输出价最低</td>
-</tr>
-</tbody></table>
-<h2 id="规格对比"><a href="#规格对比" class="headerlink" title="规格对比"></a>规格对比</h2><table>
-<thead>
-<tr>
-<th>维度</th>
-<th>DeepSeek V4.1-Flash</th>
-<th>MiniMax M3.1 Flash</th>
-<th>MiMo-V2.6-Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>上下文窗口</td>
-<td>256K</td>
-<td>200K</td>
-<td>256K</td>
-</tr>
-<tr>
-<td>最大输出</td>
-<td>384K</td>
-<td>128K</td>
-<td>128K</td>
-</tr>
-<tr>
-<td>思考模式</td>
-<td>可开关</td>
-<td>常开（不可关）</td>
-<td>可开关</td>
-</tr>
-<tr>
-<td>多模态输入</td>
-<td>文本</td>
-<td>文本</td>
-<td>文本 + 图像 + 音频</td>
-</tr>
-<tr>
-<td>并发上限</td>
-<td>2500</td>
-<td>未公开</td>
-<td>未公开</td>
-</tr>
-</tbody></table>
-<p>几点值得注意：</p>
-<ul>
-<li><strong>DeepSeek 的输出上限 384K 是三者中最长</strong>，适合超长生成任务；并发 2500 也是公开数据里最高的，适合高并发批量场景。</li>
-<li><strong>MiniMax 的思考模式常开、不可关闭</strong>，意味着每一轮都会产生思考 token，成本和延迟都吃这一点；换来的是推理能力的稳定发挥。</li>
-<li><strong>只有 MiMo 支持音频输入</strong>，是三者里唯一能做语音相关任务的原生多模态模型。</li>
-</ul>
-<h2 id="Benchmark-对比"><a href="#Benchmark-对比" class="headerlink" title="Benchmark 对比"></a>Benchmark 对比</h2><p>这里必须先说明一个数据缺口：<strong>只有 MiniMax 公开了 Flash 档的完整 benchmark</strong>，DeepSeek 和小米对 Flash 档都只给了规格、没给详细分数（DeepSeek 的详表只覆盖 Pro &#x2F; R1，小米只宣传了 Pro 的 Artificial Analysis 46.32 分）。所以下面的对比对 MiniMax 是「实测」，对另两家是「未披露」。</p>
-<p>MiniMax M3.1 Flash 官方公布的成绩：</p>
-<table>
-<thead>
-<tr>
-<th>Benchmark</th>
-<th>M3.1 Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>DeepSWE（编程）</td>
-<td>73.7%</td>
-</tr>
-<tr>
-<td>Terminal-Bench Pro</td>
-<td>51.6%</td>
-</tr>
-<tr>
-<td>BrowseComp</td>
-<td>50.0%</td>
-</tr>
-<tr>
-<td>AgentCompany</td>
-<td>76.0%</td>
-</tr>
-<tr>
-<td>OSWorld（电脑操作）</td>
-<td>61.7</td>
-</tr>
-<tr>
-<td>CyberGym</td>
-<td>82.0%</td>
-</tr>
-<tr>
-<td>Vending-Bench 2</td>
-<td>2393</td>
-</tr>
-</tbody></table>
-<p>从这份表能看出 MiniMax 的重心非常明确：<strong>Agent、编程、电脑操作、网络安全</strong>这几类任务全面领先，尤其 OSWorld 61.7 和 CyberGym 82% 在 Flash 档里是稀缺的。代价是它没有把「通用对话 &#x2F; 写作」作为宣传重点。</p>
-<p>DeepSeek 和 MiMo 的 Flash 档没有对应分数可比，这是官方未披露，不是本文遗漏。若要横向比编程或 Agent 能力，目前只能参考它们 Pro 档的成绩，但那已经不是「Flash 对 Flash」的公平对比了。</p>
-<h2 id="价格与速度"><a href="#价格与速度" class="headerlink" title="价格与速度"></a>价格与速度</h2><p>以官方 API 定价为准，单位为每百万 token（¥ &#x2F; $）：</p>
-<table>
-<thead>
-<tr>
-<th>项目</th>
-<th>DeepSeek V4.1-Flash</th>
-<th>MiniMax M3.1 Flash</th>
-<th>MiMo-V2.6-Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>输入（缓存未命中）</td>
-<td>$0.034</td>
-<td>¥1.5（≈$0.21）</td>
-<td>¥1.2（≈$0.17）</td>
-</tr>
-<tr>
-<td>输入（缓存命中）</td>
-<td>$0.003</td>
-<td>未公开</td>
-<td>未公开</td>
-</tr>
-<tr>
-<td>输出</td>
-<td>$0.12</td>
-<td>¥4（≈$0.56）</td>
-<td>¥2（≈$0.28）</td>
-</tr>
-<tr>
-<td>速度</td>
-<td>未公开</td>
-<td>200+ TPS</td>
-<td>未公开</td>
-</tr>
-</tbody></table>
-<p>价格上有几个反差点：</p>
-<ul>
-<li><strong>DeepSeek 的缓存命中价 $0.003&#x2F;M 几乎等于免费</strong>，对重复前缀多的场景（如长 system prompt、RAG、多轮对话）成本优势碾压级。</li>
-<li><strong>MiMo 的输出价 ¥2&#x2F;M 是三者最低</strong>，输出密集型任务（长文生成、代码补全）更划算。</li>
-<li><strong>MiniMax 输出价 ¥4&#x2F;M 最贵</strong>，叠加「思考常开」带来的额外思考 token，实际单次成本会明显高于标价。</li>
-<li><strong>速度上只有 MiniMax 公开了 200+ TPS</strong>，是三者里唯一有明确速度数据的，对延迟敏感的交互式 Agent 场景是加分项。</li>
-</ul>
-<h2 id="怎么选"><a href="#怎么选" class="headerlink" title="怎么选"></a>怎么选</h2><p>按场景给结论：</p>
-<ul>
-<li><strong>Agent &#x2F; 编程 &#x2F; 电脑操作 &#x2F; 网络安全</strong> → <strong>MiniMax M3.1 Flash</strong>。它是唯一有完整公开成绩且在 DeepSWE、OSWorld、CyberGym 上领先的，200+ TPS 也最快。代价是思考不可关、输出价最贵，预算敏感时要掂量。</li>
-<li><strong>多模态（尤其音频 &#x2F; 视频）</strong> → <strong>MiMo-V2.6-Flash</strong>。唯一原生音频输入，输出价最低，适合语音交互、音视频理解类应用。</li>
-<li><strong>极致成本 &#x2F; 高并发批量</strong> → <strong>DeepSeek V4.1-Flash</strong>。缓存命中 $0.003&#x2F;M 近乎免费，输出上限 384K 最长，并发 2500 最高，适合大批量、重复前缀多的离线或半离线任务。</li>
-</ul>
-<p>如果只能记一句话：<strong>要 Agent 能力选 MiniMax，要多模态选 MiMo，要省钱选 DeepSeek。</strong></p>
-<h2 id="数据来源"><a href="#数据来源" class="headerlink" title="数据来源"></a>数据来源</h2><ul>
-<li>DeepSeek：官方定价与模型文档（V4.1-Flash 规格、价格、并发；benchmark 详表仅覆盖 Pro &#x2F; R1）。</li>
-<li>MiniMax：官方博客《MiniMax M3.1 Flash：为 Agent 而生的轻量旗舰》（规格、benchmark、价格、200+ TPS）。</li>
-<li>小米 MiMo：官方文档（MiMo-V2.6-Flash 规格、价格、多模态能力；Pro 档 Artificial Analysis 46.32 分）。</li>
-</ul>
-<blockquote>
-<p>说明：三家对 Flash 档的信息披露程度不同，MiniMax 最完整，DeepSeek 与小米未公布 Flash 档详细 benchmark。本文所有数据均来自各厂商官方渠道，未混入第三方评测。</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>DeepSeek</tag>
-        <tag>MiniMax</tag>
-        <tag>MiMo</tag>
-        <tag>LLM</tag>
-        <tag>模型对比</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>用 GraphHopper 把一个坐标定位到道路，并顺带拿到限速</title>
     <url>/2026/12/01/graphhopper-coordinate-to-road-and-speed/</url>
     <content><![CDATA[<p>最近有个需求：给一个经纬度，想知道它落在哪条道路上，最好还能拿到这条路的限速。第一反应是「反向地理编码」，但查下来发现 GraphHopper 和我想的不太一样，记录一下。</p>
@@ -3522,6 +3522,94 @@
       </categories>
   </entry>
   <entry>
+    <title>海康威视薪酬研究：系列索引</title>
+    <url>/2026/11/28/hikvision-compensation-series/</url>
+    <content><![CDATA[<p>一套三篇的薪酬拆解。写于 2026 年 11 月 28 日 —— 海康新作息试行前夜。</p>
+<span id="more"></span>
+
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><table>
+<thead>
+<tr>
+<th>#</th>
+<th>标题</th>
+<th>核心结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="/2026/11/28/hikvision-salary-structure/">一个「总包」能差出十万块</a></td>
+<td>「总包」无统一定义；「15 薪」里的 3 个月就是年终奖且是上限；公积金 12% 但基数只算基本工资</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="/2026/11/28/hikvision-bonus-performance/">年终奖与绩效：总包里最不确定的那部分</a></td>
+<td>名义 2–6 个月，实际普遍 3 个月且连续两年打折；问「去年发了几薪」而不是「一般几个月」</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="/2026/11/28/hikvision-schedule-subsidy/">利润涨 39% 的公司，为什么在省这 870 元</a></td>
+<td>「少 3000 元」应拆为 870 元实发 + 1200–2000 元时间成本；新增 1 小时折算单价约 54.4 元，低于正常时薪</td>
+</tr>
+</tbody></table>
+<h2 id="阅读顺序"><a href="#阅读顺序" class="headerlink" title="阅读顺序"></a>阅读顺序</h2><p><strong>求职者</strong>：先看 1（谈 offer 的逐条清单在第七节），再看 2（年终奖的算法），第 3 篇可选。</p>
+<p><strong>关注这次舆论事件</strong>：直接看 3。</p>
+<p><strong>只想看一个结论</strong>：三篇的「小结」加各自的加粗句，五分钟能读完。</p>
+<h2 id="数据可信度分级"><a href="#数据可信度分级" class="headerlink" title="数据可信度分级"></a>数据可信度分级</h2><p>本系列全程标注来源等级：</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>[A]</strong></td>
+<td>官方财报 &#x2F; 公告原文</td>
+<td>三季报营收 740.44 亿、净利 +38.55%</td>
+</tr>
+<tr>
+<td><strong>[B]</strong></td>
+<td>署名媒体采访</td>
+<td>新京报 11-27 采访、律师意见、高管回应</td>
+</tr>
+<tr>
+<td><strong>[C]</strong></td>
+<td>员工本人爆料（具体到职级&#x2F;年份&#x2F;城市）</td>
+<td>牛客&#x2F;知乎&#x2F;头条的个人帖</td>
+</tr>
+<tr>
+<td><strong>[D]</strong></td>
+<td>自媒体汇总转述（无法溯源）</td>
+<td>公众号「校招 15–25k」类说法</td>
+</tr>
+</tbody></table>
+<p><strong>[C]、[D] 只能当区间参考，不能当事实。</strong></p>
+<h2 id="三处我没有解决的矛盾"><a href="#三处我没有解决的矛盾" class="headerlink" title="三处我没有解决的矛盾"></a>三处我没有解决的矛盾</h2><p>写这套文章的诚实成本在这里 —— 以下问题我查了多轮，仍然无解：</p>
+<ol>
+<li><strong>「硕士总包 22–28 万」vs「月薪 20–28k × 15 薪 &#x3D; 30–42 万」</strong>，同一人群差近一倍，无第三份材料可判定。</li>
+<li><strong>「8 月全员涨薪」vs「11 月全员调薪（降）」</strong>，同一半年内两条报道方向相反。</li>
+<li><strong>「每天多 1 小时」这一说法本身</strong>，我只有员工口径，没有内部通知原文，因此第 3 篇第四节的周工时对比属于推算，标注了不确定性。</li>
+</ol>
+<h2 id="一处我明确放弃的渠道"><a href="#一处我明确放弃的渠道" class="headerlink" title="一处我明确放弃的渠道"></a>一处我明确放弃的渠道</h2><p><strong>x.com。</strong> 尝试过直连、nitter&#x2F;xcancel 镜像、搜索引擎 site 限定、无头浏览器，全部失败：x.com 强制登录、公开镜像多已关停、搜索引擎不索引站内搜索页。英文社区（Blind &#x2F; Reddit &#x2F; levels.fyi）亦无有效数据；Glassdoor 中国区工程师仅 7 个样本且自相矛盾。</p>
+<p>所以本系列<strong>没有一条 x.com 或海外社区来源</strong> —— 这不是遗漏，是这条路不通。中文社区（牛客、知乎、公众号、V2EX）才是唯一有密度的信息源。</p>
+<h2 id="免责"><a href="#免责" class="headerlink" title="免责"></a>免责</h2><p>全部薪酬数据非官方口径，海康威视有薪酬保密制度，从未公开任何薪酬数字。本文不构成求职建议或法律意见。涉及对具体企业的评价，仅代表所引材料原作者观点。</p>
+<h2 id="后续可挖的方向"><a href="#后续可挖的方向" class="headerlink" title="后续可挖的方向"></a>后续可挖的方向</h2><ul>
+<li><strong>年终奖兑现率</strong>：牛客搜「海康 年终奖 打折 2026」，拿员工晒的实际月数做样本统计，目前只有零散案例，缺分布。</li>
+<li><strong>「下半年全员调薪公告」的具体幅度</strong>：目前只有分公司工作人员一句「降幅不大」，无任何数字。</li>
+<li><strong>更高职级（专家&#x2F;管理岗）薪酬区间</strong>：目前只有「资深专家 40–50k」这种 [D] 级说法。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>薪酬研究</category>
+      </categories>
+      <tags>
+        <tag>薪酬</tag>
+        <tag>海康威视</tag>
+        <tag>系列索引</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>海康威视薪酬研究（二）：年终奖才是真正的战场</title>
     <url>/2026/11/28/hikvision-bonus-performance/</url>
     <content><![CDATA[<blockquote>
@@ -3657,94 +3745,6 @@
         <tag>海康威视</tag>
         <tag>年终奖</tag>
         <tag>绩效</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>海康威视薪酬研究：系列索引</title>
-    <url>/2026/11/28/hikvision-compensation-series/</url>
-    <content><![CDATA[<p>一套三篇的薪酬拆解。写于 2026 年 11 月 28 日 —— 海康新作息试行前夜。</p>
-<span id="more"></span>
-
-<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><table>
-<thead>
-<tr>
-<th>#</th>
-<th>标题</th>
-<th>核心结论</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td><a href="/2026/11/28/hikvision-salary-structure/">一个「总包」能差出十万块</a></td>
-<td>「总包」无统一定义；「15 薪」里的 3 个月就是年终奖且是上限；公积金 12% 但基数只算基本工资</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a href="/2026/11/28/hikvision-bonus-performance/">年终奖与绩效：总包里最不确定的那部分</a></td>
-<td>名义 2–6 个月，实际普遍 3 个月且连续两年打折；问「去年发了几薪」而不是「一般几个月」</td>
-</tr>
-<tr>
-<td>3</td>
-<td><a href="/2026/11/28/hikvision-schedule-subsidy/">利润涨 39% 的公司，为什么在省这 870 元</a></td>
-<td>「少 3000 元」应拆为 870 元实发 + 1200–2000 元时间成本；新增 1 小时折算单价约 54.4 元，低于正常时薪</td>
-</tr>
-</tbody></table>
-<h2 id="阅读顺序"><a href="#阅读顺序" class="headerlink" title="阅读顺序"></a>阅读顺序</h2><p><strong>求职者</strong>：先看 1（谈 offer 的逐条清单在第七节），再看 2（年终奖的算法），第 3 篇可选。</p>
-<p><strong>关注这次舆论事件</strong>：直接看 3。</p>
-<p><strong>只想看一个结论</strong>：三篇的「小结」加各自的加粗句，五分钟能读完。</p>
-<h2 id="数据可信度分级"><a href="#数据可信度分级" class="headerlink" title="数据可信度分级"></a>数据可信度分级</h2><p>本系列全程标注来源等级：</p>
-<table>
-<thead>
-<tr>
-<th>等级</th>
-<th>含义</th>
-<th>示例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>[A]</strong></td>
-<td>官方财报 &#x2F; 公告原文</td>
-<td>三季报营收 740.44 亿、净利 +38.55%</td>
-</tr>
-<tr>
-<td><strong>[B]</strong></td>
-<td>署名媒体采访</td>
-<td>新京报 11-27 采访、律师意见、高管回应</td>
-</tr>
-<tr>
-<td><strong>[C]</strong></td>
-<td>员工本人爆料（具体到职级&#x2F;年份&#x2F;城市）</td>
-<td>牛客&#x2F;知乎&#x2F;头条的个人帖</td>
-</tr>
-<tr>
-<td><strong>[D]</strong></td>
-<td>自媒体汇总转述（无法溯源）</td>
-<td>公众号「校招 15–25k」类说法</td>
-</tr>
-</tbody></table>
-<p><strong>[C]、[D] 只能当区间参考，不能当事实。</strong></p>
-<h2 id="三处我没有解决的矛盾"><a href="#三处我没有解决的矛盾" class="headerlink" title="三处我没有解决的矛盾"></a>三处我没有解决的矛盾</h2><p>写这套文章的诚实成本在这里 —— 以下问题我查了多轮，仍然无解：</p>
-<ol>
-<li><strong>「硕士总包 22–28 万」vs「月薪 20–28k × 15 薪 &#x3D; 30–42 万」</strong>，同一人群差近一倍，无第三份材料可判定。</li>
-<li><strong>「8 月全员涨薪」vs「11 月全员调薪（降）」</strong>，同一半年内两条报道方向相反。</li>
-<li><strong>「每天多 1 小时」这一说法本身</strong>，我只有员工口径，没有内部通知原文，因此第 3 篇第四节的周工时对比属于推算，标注了不确定性。</li>
-</ol>
-<h2 id="一处我明确放弃的渠道"><a href="#一处我明确放弃的渠道" class="headerlink" title="一处我明确放弃的渠道"></a>一处我明确放弃的渠道</h2><p><strong>x.com。</strong> 尝试过直连、nitter&#x2F;xcancel 镜像、搜索引擎 site 限定、无头浏览器，全部失败：x.com 强制登录、公开镜像多已关停、搜索引擎不索引站内搜索页。英文社区（Blind &#x2F; Reddit &#x2F; levels.fyi）亦无有效数据；Glassdoor 中国区工程师仅 7 个样本且自相矛盾。</p>
-<p>所以本系列<strong>没有一条 x.com 或海外社区来源</strong> —— 这不是遗漏，是这条路不通。中文社区（牛客、知乎、公众号、V2EX）才是唯一有密度的信息源。</p>
-<h2 id="免责"><a href="#免责" class="headerlink" title="免责"></a>免责</h2><p>全部薪酬数据非官方口径，海康威视有薪酬保密制度，从未公开任何薪酬数字。本文不构成求职建议或法律意见。涉及对具体企业的评价，仅代表所引材料原作者观点。</p>
-<h2 id="后续可挖的方向"><a href="#后续可挖的方向" class="headerlink" title="后续可挖的方向"></a>后续可挖的方向</h2><ul>
-<li><strong>年终奖兑现率</strong>：牛客搜「海康 年终奖 打折 2026」，拿员工晒的实际月数做样本统计，目前只有零散案例，缺分布。</li>
-<li><strong>「下半年全员调薪公告」的具体幅度</strong>：目前只有分公司工作人员一句「降幅不大」，无任何数字。</li>
-<li><strong>更高职级（专家&#x2F;管理岗）薪酬区间</strong>：目前只有「资深专家 40–50k」这种 [D] 级说法。</li>
-</ul>
-]]></content>
-      <categories>
-        <category>薪酬研究</category>
-      </categories>
-      <tags>
-        <tag>薪酬</tag>
-        <tag>海康威视</tag>
-        <tag>系列索引</tag>
       </tags>
   </entry>
   <entry>
@@ -4452,6 +4452,140 @@
       </tags>
   </entry>
   <entry>
+    <title>认识 Luban：嵌在 VSCodium 侧边栏里的编码 Agent</title>
+    <url>/2026/11/05/luban-vscodium-coding-agent/</url>
+    <content><![CDATA[<img src="/2026/11/05/luban-vscodium-coding-agent/cover.svg" class="">
+
+<p>最近在日常开发里一直在用一个嵌在 VSCodium 侧边栏里的编码 agent，名字叫 <strong>Luban（鲁班）</strong>。名字取自古代工匠，寓意很直白：一个帮你”干活”的工匠。这篇文章介绍一下它是什么、能做什么、以及我在 MES 项目里实际用它的方式。</p>
+<h2 id="它是什么"><a href="#它是什么" class="headerlink" title="它是什么"></a>它是什么</h2><p>Luban 是一个嵌在 VSCodium 侧边栏里的编码 agent：</p>
+<ul>
+<li><strong>底层模型可配置</strong>：由用户配置的 provider 决定，不绑定某一家模型；</li>
+<li><strong>直接读写本机文件</strong>：不是”给你一段代码你自己贴”，而是直接在工作区里增删改文件；</li>
+<li><strong>可以执行 shell 命令</strong>：写完代码能自己跑 <code>mvn</code>、<code>node</code>、<code>git</code> 验证，把真实输出作为结论依据；</li>
+<li><strong>支持 MCP 外部工具</strong>：通过 <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> 形式接入外部能力，比如数据库查询。</li>
+</ul>
+<p>它和”聊天式 AI 助手”最大的区别在于：它默认以<strong>完成任务</strong>为目标，而不是以<strong>回答问题</strong>为目标。你给它一个任务，它会自己拆步骤、查代码、改文件、跑验证，最后用中文汇报改了哪些文件、做了什么、验证结果如何。</p>
+<h2 id="核心能力"><a href="#核心能力" class="headerlink" title="核心能力"></a>核心能力</h2><h3 id="1-代码检索：先定位，再精读"><a href="#1-代码检索：先定位，再精读" class="headerlink" title="1. 代码检索：先定位，再精读"></a>1. 代码检索：先定位，再精读</h3><p>大仓库里直接全量扫文件是灾难。Luban 内置了分层检索工具：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按内容关键词 &#x2F; 标识符找</td>
+<td><code>search_code</code>（BM25 词法索引，最省 token）</td>
+</tr>
+<tr>
+<td>按文件名找文件</td>
+<td><code>glob</code>（如 <code>**/*config*</code>）</td>
+</tr>
+<tr>
+<td>正则 &#x2F; 精确串匹配</td>
+<td><code>grep</code>（对标 ripgrep）</td>
+</tr>
+</tbody></table>
+<p>定位到文件与行号后再 <code>read_file</code> 精读。这套”先索引后精读”的流程，让它在一个上万文件的 MES 仓库里也能快速找到目标代码。</p>
+<h3 id="2-文件修改：局部替换优先"><a href="#2-文件修改：局部替换优先" class="headerlink" title="2. 文件修改：局部替换优先"></a>2. 文件修改：局部替换优先</h3><ul>
+<li>修改已有文件前<strong>必须先读原文</strong>，再用 <code>replace_in_file</code> 做局部替换（容忍行尾 CRLF&#x2F;LF、缩进差异）；</li>
+<li>跨多个文件的重构 &#x2F; 批量改名用 <code>apply_patch</code>，<strong>一次提交多文件增 &#x2F; 改 &#x2F; 删，全成功才落盘</strong>，任一文件校验失败则整体不写；</li>
+<li>改完代码后可以 <code>read_lints</code> 读语言服务器报的 error &#x2F; warning，自己发现类型错 &#x2F; 语法错，而不是等用户贴报错。</li>
+</ul>
+<h3 id="3-命令执行：短命令同步，长构建异步"><a href="#3-命令执行：短命令同步，长构建异步" class="headerlink" title="3. 命令执行：短命令同步，长构建异步"></a>3. 命令执行：短命令同步，长构建异步</h3><ul>
+<li>预计 60 秒内的验证用 <code>run_command</code> 同步执行；</li>
+<li>长测 &#x2F; 长构建（如全量 Maven install）用 <code>run_command_start</code> 后台启动，再 <code>run_command_poll</code> 看进度，取消用 <code>run_command_stop</code>。</li>
+</ul>
+<p>这意味着”改完代码 → 自己编译 → 自己看报错 → 再修”这个闭环可以在一次对话里完成。</p>
+<h3 id="4-MCP-外部工具：以数据库为例"><a href="#4-MCP-外部工具：以数据库为例" class="headerlink" title="4. MCP 外部工具：以数据库为例"></a>4. MCP 外部工具：以数据库为例</h3><p>Luban 接入了两个 SQL Server MCP server：</p>
+<ul>
+<li><code>mssql-mesdata</code>：MES 业务数据库</li>
+<li><code>mssql-messys</code>：MES 系统管理库</li>
+</ul>
+<p>每个 server 提供 14 个工具：查表结构（<code>describe_table</code>）、只读查询（<code>read_data</code>）、执行计划（<code>explain_query</code>）、表画像（<code>profile_table</code>）、依赖分析（<code>inspect_dependencies</code>）等。</p>
+<p>配合项目规则，Luban 对数据库的写操作有严格约束：<strong>非 Docker 环境禁止自动执行写库 SQL</strong>，只做只读 SELECT 排查、改仓库内 <code>.sql</code> 文件、给出完整可复制的执行命令。数据库口令放在 <code>.luban/mcp.json</code>（已 gitignore），模板是 <code>.luban/mcp.json.example</code>。</p>
+<h3 id="5-技能（Skills）：把重复流程沉淀成文档"><a href="#5-技能（Skills）：把重复流程沉淀成文档" class="headerlink" title="5. 技能（Skills）：把重复流程沉淀成文档"></a>5. 技能（Skills）：把重复流程沉淀成文档</h3><p>Luban 支持”技能”：一个目录 + 一份 <code>SKILL.md</code>，把某类任务的完整流程写成文档，真正要用时先读 <code>SKILL.md</code> 全文再按步骤执行。</p>
+<p>在 MES 项目里已经沉淀了一批技能：</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mes-maven-pack</code></td>
+<td>全量 Maven install + 打 WAR</td>
+</tr>
+<tr>
+<td><code>mes-hot-patch</code></td>
+<td>制作 Tomcat exploded 热补丁包</td>
+</tr>
+<tr>
+<td><code>mes-log-analyze</code></td>
+<td>分析服务器下载的 MES 运行日志，提取 ERROR&#x2F;WARN、堆栈聚类</td>
+</tr>
+<tr>
+<td><code>mes-count-loc</code></td>
+<td>统计 Java &#x2F; JS &#x2F; HTML 有效代码行数</td>
+</tr>
+<tr>
+<td><code>mes-flowable-publish</code></td>
+<td>把本地 BPMN 导入 Flowable Modeler 并发布</td>
+</tr>
+<tr>
+<td><code>mes-git-release-tag</code></td>
+<td>在 master 打 annotated release tag 并推送</td>
+</tr>
+<tr>
+<td><code>mes-work-summary-blog</code></td>
+<td>从 git 历史归纳周报&#x2F;月报，生成 Hexo 文章并发布到个人博客</td>
+</tr>
+<tr>
+<td><code>mes-xss-pentest</code></td>
+<td>在本地 Docker MES 上做 XSS 渗透&#x2F;回归验证</td>
+</tr>
+</tbody></table>
+<p>技能的价值在于：流程、命令、坑点都固化在文档里，agent 每次执行都按同一套标准走，不靠”记忆”。</p>
+<h3 id="6-任务跟踪与交互"><a href="#6-任务跟踪与交互" class="headerlink" title="6. 任务跟踪与交互"></a>6. 任务跟踪与交互</h3><ul>
+<li><code>todo_write</code>：任务拆成多步时维护任务清单，同时只能有一个 in_progress，完成一项再标下一项；</li>
+<li><code>ask_question</code>：出现实质分叉、需要人拍板时，给出可点选项等用户选择，而不是把开放问题写进长文末尾；</li>
+<li><code>web_search</code> &#x2F; <code>web_fetch</code>：需要外部最新信息（版本号、官方文档、报错原因）时可以联网查，引用时标注来源。</li>
+</ul>
+<h2 id="项目级规则：CLAUDE-md"><a href="#项目级规则：CLAUDE-md" class="headerlink" title="项目级规则：CLAUDE.md"></a>项目级规则：CLAUDE.md</h2><p>Luban 会读取项目根目录的 <code>CLAUDE.md</code>（与 <code>.cursor/rules/</code>、<code>.claude/rules/</code> 内容同源）。MES 项目里这份规则覆盖了：</p>
+<ol>
+<li><strong>数据库安全（最高优先级）</strong>：非 Docker 环境禁止自动写库；存储过程必须交付完整文件，禁止补丁式改写；</li>
+<li><strong>后端约定</strong>：Service 继承 <code>BaseService&lt;T, ID&gt;</code> 基类；Jackson 时间格式统一 <code>GMT+8</code> &#x2F; <code>yyyy-MM-dd HH:mm:ss</code>；</li>
+<li><strong>前端约定</strong>：改 JS 必须升 <code>?v=</code> 版本号；CRUD 列表默认带导出；操作提示统一走 <code>common.js</code> 封装；</li>
+<li><strong>部署约定</strong>：Docker 镜像未挂载 resources，改前端后必须重新 <code>mvn install</code> + <code>docker compose up -d --build</code> + <code>restart nginx</code>；</li>
+<li><strong>Git 约定</strong>：合并必须 <code>--no-ff</code>；执行过 git 操作后必须回显实际命令；</li>
+<li><strong>语言约定</strong>：所有回答、解释、计划、总结一律使用中文（简体），代码标识符与报错原文保持原文。</li>
+</ol>
+<p>这些规则让 agent 的行为和项目规范对齐，而不是每次都要口头交代。</p>
+<h2 id="实际使用感受"><a href="#实际使用感受" class="headerlink" title="实际使用感受"></a>实际使用感受</h2><p>在 MES 项目里，Luban 承担的主要工作：</p>
+<ul>
+<li><strong>日常开发</strong>：前后端 CRUD、导出、页面布局，按项目规则一次做齐；</li>
+<li><strong>排查问题</strong>：连数据库只读查询 + 日志分析技能，定位线上问题；</li>
+<li><strong>发布运维</strong>：打 release tag、做热补丁包、Maven 打包；</li>
+<li><strong>文档与博客</strong>：从 git 历史归纳周报&#x2F;月报，自动生成 Hexo 文章并发布到 <a href="https://eppencn.com/">eppencn.com</a>——这篇文章本身就是它写的。</li>
+</ul>
+<p>几点体会：</p>
+<ol>
+<li><strong>规则文件是杠杆</strong>。把项目约定写进 <code>CLAUDE.md</code> 和技能文档后，agent 的输出质量提升非常明显，返工变少；</li>
+<li><strong>验证闭环很关键</strong>。能自己跑命令、自己看 lint 的 agent，和只能”给建议”的助手是两种生产力；</li>
+<li><strong>安全边界要显式声明</strong>。数据库写操作、git push 这类动作，规则里写死”仅当用户明确要求”，比事后补救可靠得多。</li>
+</ol>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>Luban 是一个”嵌在编辑器里、能读写文件、能跑命令、能连数据库、能按技能文档干活”的编码 agent。名字取自鲁班，定位也很鲁班：不是设计师，是工匠——把活干完，把验证结果摆出来。</p>
+<p>如果你也在用 VSCodium &#x2F; VS Code 做日常开发，可以关注一下侧边栏 agent + MCP + 技能文档这套组合，它正在把”AI 辅助编码”从”问答”推进到”交付”。</p>
+]]></content>
+      <tags>
+        <tag>CodingAgent</tag>
+        <tag>MCP</tag>
+        <tag>Agent</tag>
+        <tag>VSCodium</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Luban vs DeepSeek Harness：同一批任务跑 56 次，成本差距到底在哪</title>
     <url>/2026/11/10/luban-vs-deepseek-harness-benchmark/</url>
     <content><![CDATA[<p>手上有两个编码 Agent：自己写的 <strong>Luban</strong>（VS Code 侧边栏那套），和 DeepSeek 官方的 <strong>dsh</strong>（DeepSeek Harness 的命令行版）。一直想搞清楚一个很实际的问题——</p>
@@ -4913,208 +5047,6 @@
       </tags>
   </entry>
   <entry>
-    <title>认识 Luban：嵌在 VSCodium 侧边栏里的编码 Agent</title>
-    <url>/2026/11/05/luban-vscodium-coding-agent/</url>
-    <content><![CDATA[<img src="/2026/11/05/luban-vscodium-coding-agent/cover.svg" class="">
-
-<p>最近在日常开发里一直在用一个嵌在 VSCodium 侧边栏里的编码 agent，名字叫 <strong>Luban（鲁班）</strong>。名字取自古代工匠，寓意很直白：一个帮你”干活”的工匠。这篇文章介绍一下它是什么、能做什么、以及我在 MES 项目里实际用它的方式。</p>
-<h2 id="它是什么"><a href="#它是什么" class="headerlink" title="它是什么"></a>它是什么</h2><p>Luban 是一个嵌在 VSCodium 侧边栏里的编码 agent：</p>
-<ul>
-<li><strong>底层模型可配置</strong>：由用户配置的 provider 决定，不绑定某一家模型；</li>
-<li><strong>直接读写本机文件</strong>：不是”给你一段代码你自己贴”，而是直接在工作区里增删改文件；</li>
-<li><strong>可以执行 shell 命令</strong>：写完代码能自己跑 <code>mvn</code>、<code>node</code>、<code>git</code> 验证，把真实输出作为结论依据；</li>
-<li><strong>支持 MCP 外部工具</strong>：通过 <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> 形式接入外部能力，比如数据库查询。</li>
-</ul>
-<p>它和”聊天式 AI 助手”最大的区别在于：它默认以<strong>完成任务</strong>为目标，而不是以<strong>回答问题</strong>为目标。你给它一个任务，它会自己拆步骤、查代码、改文件、跑验证，最后用中文汇报改了哪些文件、做了什么、验证结果如何。</p>
-<h2 id="核心能力"><a href="#核心能力" class="headerlink" title="核心能力"></a>核心能力</h2><h3 id="1-代码检索：先定位，再精读"><a href="#1-代码检索：先定位，再精读" class="headerlink" title="1. 代码检索：先定位，再精读"></a>1. 代码检索：先定位，再精读</h3><p>大仓库里直接全量扫文件是灾难。Luban 内置了分层检索工具：</p>
-<table>
-<thead>
-<tr>
-<th>场景</th>
-<th>工具</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>按内容关键词 &#x2F; 标识符找</td>
-<td><code>search_code</code>（BM25 词法索引，最省 token）</td>
-</tr>
-<tr>
-<td>按文件名找文件</td>
-<td><code>glob</code>（如 <code>**/*config*</code>）</td>
-</tr>
-<tr>
-<td>正则 &#x2F; 精确串匹配</td>
-<td><code>grep</code>（对标 ripgrep）</td>
-</tr>
-</tbody></table>
-<p>定位到文件与行号后再 <code>read_file</code> 精读。这套”先索引后精读”的流程，让它在一个上万文件的 MES 仓库里也能快速找到目标代码。</p>
-<h3 id="2-文件修改：局部替换优先"><a href="#2-文件修改：局部替换优先" class="headerlink" title="2. 文件修改：局部替换优先"></a>2. 文件修改：局部替换优先</h3><ul>
-<li>修改已有文件前<strong>必须先读原文</strong>，再用 <code>replace_in_file</code> 做局部替换（容忍行尾 CRLF&#x2F;LF、缩进差异）；</li>
-<li>跨多个文件的重构 &#x2F; 批量改名用 <code>apply_patch</code>，<strong>一次提交多文件增 &#x2F; 改 &#x2F; 删，全成功才落盘</strong>，任一文件校验失败则整体不写；</li>
-<li>改完代码后可以 <code>read_lints</code> 读语言服务器报的 error &#x2F; warning，自己发现类型错 &#x2F; 语法错，而不是等用户贴报错。</li>
-</ul>
-<h3 id="3-命令执行：短命令同步，长构建异步"><a href="#3-命令执行：短命令同步，长构建异步" class="headerlink" title="3. 命令执行：短命令同步，长构建异步"></a>3. 命令执行：短命令同步，长构建异步</h3><ul>
-<li>预计 60 秒内的验证用 <code>run_command</code> 同步执行；</li>
-<li>长测 &#x2F; 长构建（如全量 Maven install）用 <code>run_command_start</code> 后台启动，再 <code>run_command_poll</code> 看进度，取消用 <code>run_command_stop</code>。</li>
-</ul>
-<p>这意味着”改完代码 → 自己编译 → 自己看报错 → 再修”这个闭环可以在一次对话里完成。</p>
-<h3 id="4-MCP-外部工具：以数据库为例"><a href="#4-MCP-外部工具：以数据库为例" class="headerlink" title="4. MCP 外部工具：以数据库为例"></a>4. MCP 外部工具：以数据库为例</h3><p>Luban 接入了两个 SQL Server MCP server：</p>
-<ul>
-<li><code>mssql-mesdata</code>：MES 业务数据库</li>
-<li><code>mssql-messys</code>：MES 系统管理库</li>
-</ul>
-<p>每个 server 提供 14 个工具：查表结构（<code>describe_table</code>）、只读查询（<code>read_data</code>）、执行计划（<code>explain_query</code>）、表画像（<code>profile_table</code>）、依赖分析（<code>inspect_dependencies</code>）等。</p>
-<p>配合项目规则，Luban 对数据库的写操作有严格约束：<strong>非 Docker 环境禁止自动执行写库 SQL</strong>，只做只读 SELECT 排查、改仓库内 <code>.sql</code> 文件、给出完整可复制的执行命令。数据库口令放在 <code>.luban/mcp.json</code>（已 gitignore），模板是 <code>.luban/mcp.json.example</code>。</p>
-<h3 id="5-技能（Skills）：把重复流程沉淀成文档"><a href="#5-技能（Skills）：把重复流程沉淀成文档" class="headerlink" title="5. 技能（Skills）：把重复流程沉淀成文档"></a>5. 技能（Skills）：把重复流程沉淀成文档</h3><p>Luban 支持”技能”：一个目录 + 一份 <code>SKILL.md</code>，把某类任务的完整流程写成文档，真正要用时先读 <code>SKILL.md</code> 全文再按步骤执行。</p>
-<p>在 MES 项目里已经沉淀了一批技能：</p>
-<table>
-<thead>
-<tr>
-<th>技能</th>
-<th>用途</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>mes-maven-pack</code></td>
-<td>全量 Maven install + 打 WAR</td>
-</tr>
-<tr>
-<td><code>mes-hot-patch</code></td>
-<td>制作 Tomcat exploded 热补丁包</td>
-</tr>
-<tr>
-<td><code>mes-log-analyze</code></td>
-<td>分析服务器下载的 MES 运行日志，提取 ERROR&#x2F;WARN、堆栈聚类</td>
-</tr>
-<tr>
-<td><code>mes-count-loc</code></td>
-<td>统计 Java &#x2F; JS &#x2F; HTML 有效代码行数</td>
-</tr>
-<tr>
-<td><code>mes-flowable-publish</code></td>
-<td>把本地 BPMN 导入 Flowable Modeler 并发布</td>
-</tr>
-<tr>
-<td><code>mes-git-release-tag</code></td>
-<td>在 master 打 annotated release tag 并推送</td>
-</tr>
-<tr>
-<td><code>mes-work-summary-blog</code></td>
-<td>从 git 历史归纳周报&#x2F;月报，生成 Hexo 文章并发布到个人博客</td>
-</tr>
-<tr>
-<td><code>mes-xss-pentest</code></td>
-<td>在本地 Docker MES 上做 XSS 渗透&#x2F;回归验证</td>
-</tr>
-</tbody></table>
-<p>技能的价值在于：流程、命令、坑点都固化在文档里，agent 每次执行都按同一套标准走，不靠”记忆”。</p>
-<h3 id="6-任务跟踪与交互"><a href="#6-任务跟踪与交互" class="headerlink" title="6. 任务跟踪与交互"></a>6. 任务跟踪与交互</h3><ul>
-<li><code>todo_write</code>：任务拆成多步时维护任务清单，同时只能有一个 in_progress，完成一项再标下一项；</li>
-<li><code>ask_question</code>：出现实质分叉、需要人拍板时，给出可点选项等用户选择，而不是把开放问题写进长文末尾；</li>
-<li><code>web_search</code> &#x2F; <code>web_fetch</code>：需要外部最新信息（版本号、官方文档、报错原因）时可以联网查，引用时标注来源。</li>
-</ul>
-<h2 id="项目级规则：CLAUDE-md"><a href="#项目级规则：CLAUDE-md" class="headerlink" title="项目级规则：CLAUDE.md"></a>项目级规则：CLAUDE.md</h2><p>Luban 会读取项目根目录的 <code>CLAUDE.md</code>（与 <code>.cursor/rules/</code>、<code>.claude/rules/</code> 内容同源）。MES 项目里这份规则覆盖了：</p>
-<ol>
-<li><strong>数据库安全（最高优先级）</strong>：非 Docker 环境禁止自动写库；存储过程必须交付完整文件，禁止补丁式改写；</li>
-<li><strong>后端约定</strong>：Service 继承 <code>BaseService&lt;T, ID&gt;</code> 基类；Jackson 时间格式统一 <code>GMT+8</code> &#x2F; <code>yyyy-MM-dd HH:mm:ss</code>；</li>
-<li><strong>前端约定</strong>：改 JS 必须升 <code>?v=</code> 版本号；CRUD 列表默认带导出；操作提示统一走 <code>common.js</code> 封装；</li>
-<li><strong>部署约定</strong>：Docker 镜像未挂载 resources，改前端后必须重新 <code>mvn install</code> + <code>docker compose up -d --build</code> + <code>restart nginx</code>；</li>
-<li><strong>Git 约定</strong>：合并必须 <code>--no-ff</code>；执行过 git 操作后必须回显实际命令；</li>
-<li><strong>语言约定</strong>：所有回答、解释、计划、总结一律使用中文（简体），代码标识符与报错原文保持原文。</li>
-</ol>
-<p>这些规则让 agent 的行为和项目规范对齐，而不是每次都要口头交代。</p>
-<h2 id="实际使用感受"><a href="#实际使用感受" class="headerlink" title="实际使用感受"></a>实际使用感受</h2><p>在 MES 项目里，Luban 承担的主要工作：</p>
-<ul>
-<li><strong>日常开发</strong>：前后端 CRUD、导出、页面布局，按项目规则一次做齐；</li>
-<li><strong>排查问题</strong>：连数据库只读查询 + 日志分析技能，定位线上问题；</li>
-<li><strong>发布运维</strong>：打 release tag、做热补丁包、Maven 打包；</li>
-<li><strong>文档与博客</strong>：从 git 历史归纳周报&#x2F;月报，自动生成 Hexo 文章并发布到 <a href="https://eppencn.com/">eppencn.com</a>——这篇文章本身就是它写的。</li>
-</ul>
-<p>几点体会：</p>
-<ol>
-<li><strong>规则文件是杠杆</strong>。把项目约定写进 <code>CLAUDE.md</code> 和技能文档后，agent 的输出质量提升非常明显，返工变少；</li>
-<li><strong>验证闭环很关键</strong>。能自己跑命令、自己看 lint 的 agent，和只能”给建议”的助手是两种生产力；</li>
-<li><strong>安全边界要显式声明</strong>。数据库写操作、git push 这类动作，规则里写死”仅当用户明确要求”，比事后补救可靠得多。</li>
-</ol>
-<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>Luban 是一个”嵌在编辑器里、能读写文件、能跑命令、能连数据库、能按技能文档干活”的编码 agent。名字取自鲁班，定位也很鲁班：不是设计师，是工匠——把活干完，把验证结果摆出来。</p>
-<p>如果你也在用 VSCodium &#x2F; VS Code 做日常开发，可以关注一下侧边栏 agent + MCP + 技能文档这套组合，它正在把”AI 辅助编码”从”问答”推进到”交付”。</p>
-]]></content>
-      <tags>
-        <tag>CodingAgent</tag>
-        <tag>MCP</tag>
-        <tag>Agent</tag>
-        <tag>VSCodium</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>I Put an AI Coding Agent in the VSCodium Sidebar and Let It Run the Tests Itself</title>
-    <url>/2026/11/14/luban-vscodium-sidebar-agent-en/</url>
-    <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent-en/cover.jpg" class="">
-
-<p>Luban is a VS Code &#x2F; VSCodium extension that puts a coding agent in the sidebar: it reads and writes files in your workspace, runs commands, uses <code>browser</code> to look at pages and <code>computer</code> to drive the desktop to verify its own work, then reports back to you.</p>
-<p>This is an updated take on “<a href="/2026/11/05/luban-vscodium-coding-agent/">Meet Luban: a Coding Agent in the VSCodium Sidebar</a>“ — that post covered what it is and how I used it on an MES project. Since then three modes, the <code>browser</code> &#x2F; <code>computer</code> tools and the plugin system have landed, and they deserve a post of their own. The command-line face of the same thing has its own post, “<a href="/2026/11/07/luban-cli-headless-agent/">Meet Luban CLI: a Coding Agent in the Terminal</a>“.</p>
-<span id="more"></span>
-
-<h2 id="1-Local-models-first"><a href="#1-Local-models-first" class="headerlink" title="1. Local models first"></a>1. Local models first</h2><p>Most AI coding tools go through a third-party API key, so requests are relayed through the vendor’s servers. That breaks local models in two different ways. First, the network path doesn’t work: Ollama &#x2F; llama.cpp &#x2F; vLLM on <code>localhost</code> simply can’t be reached, so you end up tunneling the service onto the public internet — your code still leaves the machine. Second, the token budget isn’t there: a small-window model (4k &#x2F; 8k) may connect but can’t actually run an agent, because the fixed overhead eats the window first — system prompt plus tool definitions alone run 3k+ tokens, leaving no room for code on the first turn.</p>
-<p>Luban is designed around local models on both counts.</p>
-<p><strong>It connects.</strong> Requests go out from the extension process directly, with no intermediary service and no telemetry. Point the config at <code>http://127.0.0.1:11434/v1</code> and you’re done — a loopback address doesn’t even need a key. Switching models means editing a JSON block; any OpenAI-compatible endpoint works: DeepSeek in the cloud, Ollama, llama.cpp or vLLM locally. API keys live in the editor’s SecretStorage and are never written to disk.</p>
-<p><strong>It runs.</strong> Several concrete things keep the fixed overhead down:</p>
-<ul>
-<li>The tool layer is tiered by context window. Below 16k you get the “small-window tier”: tools drop from 20 to 17 and the fixed cost falls from 3.8k to about 2.2k tokens.</li>
-<li>Message layout is aligned for prefix caching; from the second turn you typically see 95%+ cache hits.</li>
-<li>Every turn shows input &#x2F; output &#x2F; cache hits &#x2F; context usage &#x2F; request count right under the answer.</li>
-<li>The tool loop’s real constraints are the context window and wall-clock time, with a loop detector added; the turn cap is only a safety valve (200 by default, configurable). Forty-odd settings are editable, and there’s a local ledger plus a usage dashboard.</li>
-</ul>
-<h2 id="2-Three-modes-Plan-Agent-Chat"><a href="#2-Three-modes-Plan-Agent-Chat" class="headerlink" title="2. Three modes: Plan &#x2F; Agent &#x2F; Chat"></a>2. Three modes: Plan &#x2F; Agent &#x2F; Chat</h2><p>A dropdown at the bottom of the panel switches between three modes; <code>Shift+Tab</code> cycles through them.</p>
-<ul>
-<li><strong>Plan</strong>: the file-writing tools are <strong>not registered at all</strong> — it isn’t talked out of writing via a prompt, it literally can’t call them; <code>run_command</code> additionally goes through a per-segment read-only check. Research results land in a Markdown plan (goal &#x2F; current state &#x2F; steps &#x2F; how to verify &#x2F; risks) that opens automatically; edit it, click “execute this plan”, and it follows your edited version.</li>
-<li><strong>Agent</strong>: the full toolset. Read and write files, run commands to verify itself, long tests via start &#x2F; poll so the loop isn’t blocked, multi-step tasks tracked with <code>todo_write</code>, and <code>ask_question</code> with clickable options when a real decision needs a human.</li>
-<li><strong>Chat</strong>: not a single tool, pure Q&amp;A, not one tool call issued. Use it for “what does this code do” or “why this error”; a message containing <code>@web</code> searches first, then answers.</li>
-</ul>
-<h2 id="3-Review-happens-in-the-editor"><a href="#3-Review-happens-in-the-editor" class="headerlink" title="3. Review happens in the editor"></a>3. Review happens in the editor</h2><p>After writing a file, Luban opens a native diff right in the editor: the title bar has “keep all &#x2F; revert all”, CodeLens on both sides lets you decide each hunk separately, and the chat area keeps only a one-line summary. Edits go through “read the original → precise local replacement”.</p>
-<h2 id="4-One-kernel-several-ways-in"><a href="#4-One-kernel-several-ways-in" class="headerlink" title="4. One kernel, several ways in"></a>4. One kernel, several ways in</h2><p>The same tool loop can be driven from elsewhere:</p>
-<ul>
-<li><strong>CLI</strong>: <code>npm i -g @luban-code/luban-code</code>, then <code>luban --plan &quot;survey the src/ directory&quot;</code>, <code>luban --agent --apply &quot;create utils.js and write tests&quot;</code>, with a unified diff to confirm before each write to disk;</li>
-<li><strong>ACP</strong>: in Zed &#x2F; JetBrains, use Luban as the agent itself — body text, thinking and tool cards all render natively;</li>
-<li><strong>MCP &#x2F; plugins &#x2F; skills</strong>: tools from a local stdio MCP server join the same tool loop (<code>mcp__&lt;server&gt;__&lt;tool&gt;</code>), local plugins join it with a <code>pl__</code> prefix, and SKILL.md files under <code>~/.claude/skills</code> and <code>~/.cursor/skills</code> can be read too.</li>
-</ul>
-<p>A few smaller things along the way: a hand-written Markdown preview (code highlighting, local images by relative path, scrolling with the editor), and a status-bar line like <code>(o.o) run_command npm test</code> — the little carpenter “Banban”‘s face plus the current state, turning into <code>-_-</code> on its own after idling too long.</p>
-<h2 id="5-Two-hands-browser-use-computer-use"><a href="#5-Two-hands-browser-use-computer-use" class="headerlink" title="5. Two hands: browser use, computer use"></a>5. Two hands: browser use, computer use</h2><p>Both tools are off by default, which is why many people install it and never notice them.</p>
-<ul>
-<li><strong><code>browser</code> (looking at pages)</strong>: starts a headless instance of your local Chrome &#x2F; Edge, then <code>open</code> → <code>snapshot</code> (an accessibility-tree outline, far cheaper in tokens than raw HTML) → <code>screenshot</code> &#x2F; <code>console</code> &#x2F; <code>network</code>. In Agent mode it can also <code>click</code> &#x2F; <code>type</code> &#x2F; <code>scroll</code> for real. No Playwright — the CDP layer is a hand-written minimal WebSocket, zero new dependencies; a temporary profile, so it never carries your login state; and there is no “run arbitrary JS” entry point, the three interaction actions go through fixed channels. You can open a preview panel that shows a screenshot of the page the agent is working on once a second — same instance, not a second one.</li>
-<li><strong><code>computer</code> (driving the desktop)</strong>: screenshot, read text off the screen, list windows, plus click &#x2F; double-click &#x2F; drag &#x2F; scroll &#x2F; type &#x2F; key combos. On macOS it uses <code>screencapture</code> + <code>CGEvent</code> + Vision; on Windows an embedded C# helper — likewise no third-party dependencies. Linux has a path too, via the system’s <code>xdotool</code> and <code>ffmpeg</code>, with OCR through <code>tesseract-ocr</code>; under a Wayland session only XWayland apps can be driven. Coordinates are logical screen points; if the image was downscaled the tool reports the ratio, and you can pass <code>imageCoords</code> to have it converted. It asks once before touching your mouse and keyboard for the first time.</li>
-</ul>
-<p>Two boundaries are written in code, not in a prompt: <code>computer</code> is withheld entirely in Plan mode, and <code>browser</code> allows its read-only actions but not its interactive ones — clicking and typing change external state, so you can’t open the whole tool just because some of its actions are read-only. Cost needs restraint too: a full-screen desktop screenshot is about 3000 tokens, so if <code>run_command</code> and <code>browser</code> can do the job, leave the desktop alone.</p>
-<p>Reading and writing files, running commands, looking at pages, driving the desktop — the extension does all of these itself. One layer further out are plugins.</p>
-<h2 id="6-Plugins"><a href="#6-Plugins" class="headerlink" title="6. Plugins"></a>6. Plugins</h2><p>Three kinds are supported:</p>
-<ul>
-<li><strong>Tool plugins</strong>: the sample <code>demo</code> plugin provides <code>now</code> (local time and timezone) and <code>disk_free</code> (free disk space).</li>
-<li><strong>Theme plugins</strong>: once installed, pick the color scheme in the panel. <code>theme-midnight</code> and <code>theme-sakura</code> ship ready-made.</li>
-<li><strong>Skills</strong>: a <code>SKILL.md</code> instruction sheet the model reads and follows.</li>
-</ul>
-<p><strong>Plugin repository: <a href="https://github.com/eppen/luban-plugins">eppen&#x2F;luban-plugins</a>.</strong> You can use the existing plugins and themes as references to build your own.</p>
-<p>Install location: globally at <code>~/.luban/plugins/</code> or per-workspace at <code>&lt;workspace&gt;/.luban/plugins/</code> (a same-named project-level one overrides the global), or <code>luban plugin add &lt;name&gt;</code> to install from the index.</p>
-<p>A note: tool plugins run code, so they’re off by default (<code>luban.plugins.enabled</code>), with one prompt on first load and one on directory content changes; theme plugins execute nothing and aren’t affected by that switch.</p>
-<h2 id="Install"><a href="#Install" class="headerlink" title="Install"></a>Install</h2><ul>
-<li>Search <code>Luban</code> in the VS Code Marketplace &#x2F; Open VSX extension panel</li>
-<li>Or grab the VSIX from GitHub Releases, then in the extension panel <code>⋯</code> → Install from VSIX</li>
-</ul>
-<p>Prerequisites: VS Code &#x2F; VSCodium 1.104+, and a provider configured in <code>~/.luban/providers.json</code>.</p>
-<p>If you want to try it, a good first task is this prompt:<br><code>Create utils.js exporting debounce(fn, ms) and throttle(fn, ms), then test both behaviors with node</code>.</p>
-]]></content>
-      <categories>
-        <category>Tech</category>
-      </categories>
-      <tags>
-        <tag>Luban</tag>
-        <tag>AI</tag>
-        <tag>Agent</tag>
-        <tag>VSCodium</tag>
-        <tag>Coding Assistant</tag>
-        <tag>Local Models</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>AI コーディングエージェントを VSCodium のサイドバーに組み込んで、テストまで自分で走らせさせた</title>
     <url>/2026/11/14/luban-vscodium-sidebar-agent-ja/</url>
     <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent-ja/cover.jpg" class="">
@@ -5183,71 +5115,71 @@
       </tags>
   </entry>
   <entry>
-    <title>我把 AI 编码助手塞进了 VSCodium 侧边栏，还让它自己跑测试</title>
-    <url>/2026/11/14/luban-vscodium-sidebar-agent/</url>
-    <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent/cover.jpg" class="">
+    <title>I Put an AI Coding Agent in the VSCodium Sidebar and Let It Run the Tests Itself</title>
+    <url>/2026/11/14/luban-vscodium-sidebar-agent-en/</url>
+    <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent-en/cover.jpg" class="">
 
-<p>Luban 是 VS Code &#x2F; VSCodium 的一个扩展，把编码 agent 放在侧边栏里：它读写工作区里的文件、跑命令，会用 <code>browser</code> 看页面、<code>computer</code> 动桌面自己验证，最后汇总给你。</p>
-<p>这篇是《<a href="/2026/11/05/luban-vscodium-coding-agent/">认识 Luban：嵌在 VSCodium 侧边栏里的编码 Agent</a>》的更新版——那篇写了它是什么、我在 MES 项目里怎么用它；这段时间补上来的三档模式、<code>browser</code> &#x2F; <code>computer</code> 两个工具、插件系统，值得单独讲一遍。命令行那副面孔另有一篇《<a href="/2026/11/07/luban-cli-headless-agent/">认识 Luban CLI：把编码 Agent 搬进终端</a>》。</p>
+<p>Luban is a VS Code &#x2F; VSCodium extension that puts a coding agent in the sidebar: it reads and writes files in your workspace, runs commands, uses <code>browser</code> to look at pages and <code>computer</code> to drive the desktop to verify its own work, then reports back to you.</p>
+<p>This is an updated take on “<a href="/2026/11/05/luban-vscodium-coding-agent/">Meet Luban: a Coding Agent in the VSCodium Sidebar</a>“ — that post covered what it is and how I used it on an MES project. Since then three modes, the <code>browser</code> &#x2F; <code>computer</code> tools and the plugin system have landed, and they deserve a post of their own. The command-line face of the same thing has its own post, “<a href="/2026/11/07/luban-cli-headless-agent/">Meet Luban CLI: a Coding Agent in the Terminal</a>“.</p>
 <span id="more"></span>
 
-<h2 id="一、支持本地模型"><a href="#一、支持本地模型" class="headerlink" title="一、支持本地模型"></a>一、支持本地模型</h2><p>大多数 AI 编码工具走第三方 API key，请求要在厂商服务器中转。这对本地模型有两个不同的问题：一是网络路径不通，<code>localhost</code> 上的 Ollama &#x2F; llama.cpp &#x2F; vLLM 根本打不通，只能靠隧道把服务暴露成公网——代码照样出网；二是 token 预算不够，小窗口模型（4k &#x2F; 8k）即使连上了也跑不动 agent，固定开销先把窗口吃完了——系统提示加工具定义动辄 3k+ token，第一轮就没地方放代码。</p>
-<p>Luban 在这两件事上都按本地模型来设计。</p>
-<p><strong>连得上。</strong> 请求由扩展进程直接发出，不经过任何中间服务，也不带遥测。配置里写 <code>http://127.0.0.1:11434/v1</code> 就行，回环地址连 key 都不用填。要换模型就换一段 JSON，任何 OpenAI 兼容端点都能接：云端的 DeepSeek，本地的 Ollama、llama.cpp、vLLM。API key 存在编辑器的 SecretStorage 里，不落盘。</p>
-<p><strong>跑得动。</strong> 为省固定开销做了几件具体的事：</p>
+<h2 id="1-Local-models-first"><a href="#1-Local-models-first" class="headerlink" title="1. Local models first"></a>1. Local models first</h2><p>Most AI coding tools go through a third-party API key, so requests are relayed through the vendor’s servers. That breaks local models in two different ways. First, the network path doesn’t work: Ollama &#x2F; llama.cpp &#x2F; vLLM on <code>localhost</code> simply can’t be reached, so you end up tunneling the service onto the public internet — your code still leaves the machine. Second, the token budget isn’t there: a small-window model (4k &#x2F; 8k) may connect but can’t actually run an agent, because the fixed overhead eats the window first — system prompt plus tool definitions alone run 3k+ tokens, leaving no room for code on the first turn.</p>
+<p>Luban is designed around local models on both counts.</p>
+<p><strong>It connects.</strong> Requests go out from the extension process directly, with no intermediary service and no telemetry. Point the config at <code>http://127.0.0.1:11434/v1</code> and you’re done — a loopback address doesn’t even need a key. Switching models means editing a JSON block; any OpenAI-compatible endpoint works: DeepSeek in the cloud, Ollama, llama.cpp or vLLM locally. API keys live in the editor’s SecretStorage and are never written to disk.</p>
+<p><strong>It runs.</strong> Several concrete things keep the fixed overhead down:</p>
 <ul>
-<li>工具层按窗口分档，窗口小于 16k 时进入「小窗口档」，工具从 20 个收到 17 个，固定开销从 3.8k 降到约 2.2k token；</li>
-<li>消息排布对齐前缀缓存，第二轮起通常能拿到 95%+ 的缓存命中；</li>
-<li>每轮回答下面直接显示输入 &#x2F; 输出 &#x2F; 缓存命中 &#x2F; 上下文占用 &#x2F; 请求数；</li>
-<li>工具循环的主约束是上下文窗口和墙钟，加了死循环检测，轮数上限只当安全阀（默认 200，可配）；四十多项配置都能改，另有一份本地账本和用量看板。</li>
+<li>The tool layer is tiered by context window. Below 16k you get the “small-window tier”: tools drop from 20 to 17 and the fixed cost falls from 3.8k to about 2.2k tokens.</li>
+<li>Message layout is aligned for prefix caching; from the second turn you typically see 95%+ cache hits.</li>
+<li>Every turn shows input &#x2F; output &#x2F; cache hits &#x2F; context usage &#x2F; request count right under the answer.</li>
+<li>The tool loop’s real constraints are the context window and wall-clock time, with a loop detector added; the turn cap is only a safety valve (200 by default, configurable). Forty-odd settings are editable, and there’s a local ledger plus a usage dashboard.</li>
 </ul>
-<h2 id="二、三种模式：Plan-Agent-Chat"><a href="#二、三种模式：Plan-Agent-Chat" class="headerlink" title="二、三种模式：Plan &#x2F; Agent &#x2F; Chat"></a>二、三种模式：Plan &#x2F; Agent &#x2F; Chat</h2><p>面板底部的下拉框切三个模式，快捷键 <code>Shift+Tab</code> 在三个模式间循环切换。</p>
+<h2 id="2-Three-modes-Plan-Agent-Chat"><a href="#2-Three-modes-Plan-Agent-Chat" class="headerlink" title="2. Three modes: Plan &#x2F; Agent &#x2F; Chat"></a>2. Three modes: Plan &#x2F; Agent &#x2F; Chat</h2><p>A dropdown at the bottom of the panel switches between three modes; <code>Shift+Tab</code> cycles through them.</p>
 <ul>
-<li><strong>Plan（制定计划）</strong>：写文件的工具<strong>根本没有注册</strong>——不是靠提示词劝它别写，是它调不到；<code>run_command</code> 还要再过一道逐段只读校验。调研结果落成一份 Markdown 计划（目标 &#x2F; 现状 &#x2F; 步骤 &#x2F; 验证方式 &#x2F; 风险）并自动打开，你改完点「执行这个计划」，它就按你改后的版本走。</li>
-<li><strong>Agent（修改文件）</strong>：全套工具。读写文件、跑命令自己验证、长测用 start &#x2F; poll 不堵住循环、多步任务用 <code>todo_write</code> 跟踪、遇到真正需要人拍板的分叉就用 <code>ask_question</code> 给你几个可点选项。</li>
-<li><strong>Chat（只是聊天）</strong>：一个工具都不给，纯问答，不发出一条工具调用。「这段代码什么意思」「这个报错什么原因」用它，消息里带 <code>@web</code> 会先搜再答。</li>
+<li><strong>Plan</strong>: the file-writing tools are <strong>not registered at all</strong> — it isn’t talked out of writing via a prompt, it literally can’t call them; <code>run_command</code> additionally goes through a per-segment read-only check. Research results land in a Markdown plan (goal &#x2F; current state &#x2F; steps &#x2F; how to verify &#x2F; risks) that opens automatically; edit it, click “execute this plan”, and it follows your edited version.</li>
+<li><strong>Agent</strong>: the full toolset. Read and write files, run commands to verify itself, long tests via start &#x2F; poll so the loop isn’t blocked, multi-step tasks tracked with <code>todo_write</code>, and <code>ask_question</code> with clickable options when a real decision needs a human.</li>
+<li><strong>Chat</strong>: not a single tool, pure Q&amp;A, not one tool call issued. Use it for “what does this code do” or “why this error”; a message containing <code>@web</code> searches first, then answers.</li>
 </ul>
-<h2 id="三、审阅在编辑器里"><a href="#三、审阅在编辑器里" class="headerlink" title="三、审阅在编辑器里"></a>三、审阅在编辑器里</h2><p>写完一个文件，Luban 直接在编辑器里开原生 diff，标题栏是「全部保留 &#x2F; 全部撤销」，两侧有逐块 CodeLens 让你对每个 hunk 单独决定，聊天区只留一行摘要。修改走「读原文 → 精确局部替换」。</p>
-<h2 id="四、一个内核，多访问入口"><a href="#四、一个内核，多访问入口" class="headerlink" title="四、一个内核，多访问入口"></a>四、一个内核，多访问入口</h2><p>同一套工具循环还能被别处驱动：</p>
+<h2 id="3-Review-happens-in-the-editor"><a href="#3-Review-happens-in-the-editor" class="headerlink" title="3. Review happens in the editor"></a>3. Review happens in the editor</h2><p>After writing a file, Luban opens a native diff right in the editor: the title bar has “keep all &#x2F; revert all”, CodeLens on both sides lets you decide each hunk separately, and the chat area keeps only a one-line summary. Edits go through “read the original → precise local replacement”.</p>
+<h2 id="4-One-kernel-several-ways-in"><a href="#4-One-kernel-several-ways-in" class="headerlink" title="4. One kernel, several ways in"></a>4. One kernel, several ways in</h2><p>The same tool loop can be driven from elsewhere:</p>
 <ul>
-<li><strong>CLI</strong>：<code>npm i -g @luban-code/luban-code</code>，<code>luban --plan &quot;调研 src/ 目录结构&quot;</code>，<code>luban --agent --apply &quot;新建 utils.js 并写测试&quot;</code>，落盘前逐次给 unified diff 确认；</li>
-<li><strong>ACP</strong>：Zed &#x2F; JetBrains 里把 Luban 当自己的 agent 用，正文、思考、工具卡片都是原生渲染；</li>
-<li><strong>MCP &#x2F; 插件 &#x2F; 技能</strong>：本地 stdio MCP server 的工具并进同一个工具循环（<code>mcp__&lt;server&gt;__&lt;tool&gt;</code>），本地插件用 <code>pl__</code> 前缀进同一个循环，<code>~/.claude/skills</code>、<code>~/.cursor/skills</code> 里的 SKILL.md 也能被读。</li>
+<li><strong>CLI</strong>: <code>npm i -g @luban-code/luban-code</code>, then <code>luban --plan &quot;survey the src/ directory&quot;</code>, <code>luban --agent --apply &quot;create utils.js and write tests&quot;</code>, with a unified diff to confirm before each write to disk;</li>
+<li><strong>ACP</strong>: in Zed &#x2F; JetBrains, use Luban as the agent itself — body text, thinking and tool cards all render natively;</li>
+<li><strong>MCP &#x2F; plugins &#x2F; skills</strong>: tools from a local stdio MCP server join the same tool loop (<code>mcp__&lt;server&gt;__&lt;tool&gt;</code>), local plugins join it with a <code>pl__</code> prefix, and SKILL.md files under <code>~/.claude/skills</code> and <code>~/.cursor/skills</code> can be read too.</li>
 </ul>
-<p>顺带还有几个小功能：自己写的 Markdown 预览（代码高亮、本地图片按相对路径显示、跟着编辑器滚动），以及状态栏一行 <code>(o.o) run_command npm test</code> —— 小木匠「班班」的脸加当前状态，挂机久了它自己变成 <code>-_-</code>。</p>
-<h2 id="五、两只手：browser-use，computer-use"><a href="#五、两只手：browser-use，computer-use" class="headerlink" title="五、两只手：browser use，computer use"></a>五、两只手：browser use，computer use</h2><p>两个工具默认都关着，所以很多人装完没发现有这两个工具。</p>
+<p>A few smaller things along the way: a hand-written Markdown preview (code highlighting, local images by relative path, scrolling with the editor), and a status-bar line like <code>(o.o) run_command npm test</code> — the little carpenter “Banban”‘s face plus the current state, turning into <code>-_-</code> on its own after idling too long.</p>
+<h2 id="5-Two-hands-browser-use-computer-use"><a href="#5-Two-hands-browser-use-computer-use" class="headerlink" title="5. Two hands: browser use, computer use"></a>5. Two hands: browser use, computer use</h2><p>Both tools are off by default, which is why many people install it and never notice them.</p>
 <ul>
-<li><strong><code>browser</code>（看页面）</strong>：用本机 Chrome &#x2F; Edge 起无头实例，<code>open</code> → <code>snapshot</code>（取可访问性树大纲，比裸 HTML 省一大截 token）→ <code>screenshot</code> &#x2F; <code>console</code> &#x2F; <code>network</code>。Agent 模式下还能 <code>click</code> &#x2F; <code>type</code> &#x2F; <code>scroll</code> 真去点。没引 Playwright，CDP 是手写的极简 WebSocket，零新增依赖；临时 profile，不带你的登录态；也没有「执行任意 JS」的入口，三个交互动作走固定通道。可以开个预览面板，每秒看一张 agent 正在操作的页面截图——同一个实例，不是另开一个。</li>
-<li><strong><code>computer</code>（动桌面）</strong>：截屏、读屏上文字、列窗口，以及点击 &#x2F; 双击 &#x2F; 拖动 &#x2F; 滚动 &#x2F; 输入 &#x2F; 组合键。macOS 走 <code>screencapture</code> + <code>CGEvent</code> + Vision，Windows 走内嵌的 C# helper，一样没有第三方依赖；Linux 也有一套，靠系统的 <code>xdotool</code> 与 <code>ffmpeg</code>，OCR 用 <code>tesseract-ocr</code>，Wayland 会话下只能操作 XWayland 应用。坐标是「屏幕逻辑点」，图被压过会回报倍率，也可以传 <code>imageCoords</code> 让工具换算。第一次动鼠标键盘前问你一次。</li>
+<li><strong><code>browser</code> (looking at pages)</strong>: starts a headless instance of your local Chrome &#x2F; Edge, then <code>open</code> → <code>snapshot</code> (an accessibility-tree outline, far cheaper in tokens than raw HTML) → <code>screenshot</code> &#x2F; <code>console</code> &#x2F; <code>network</code>. In Agent mode it can also <code>click</code> &#x2F; <code>type</code> &#x2F; <code>scroll</code> for real. No Playwright — the CDP layer is a hand-written minimal WebSocket, zero new dependencies; a temporary profile, so it never carries your login state; and there is no “run arbitrary JS” entry point, the three interaction actions go through fixed channels. You can open a preview panel that shows a screenshot of the page the agent is working on once a second — same instance, not a second one.</li>
+<li><strong><code>computer</code> (driving the desktop)</strong>: screenshot, read text off the screen, list windows, plus click &#x2F; double-click &#x2F; drag &#x2F; scroll &#x2F; type &#x2F; key combos. On macOS it uses <code>screencapture</code> + <code>CGEvent</code> + Vision; on Windows an embedded C# helper — likewise no third-party dependencies. Linux has a path too, via the system’s <code>xdotool</code> and <code>ffmpeg</code>, with OCR through <code>tesseract-ocr</code>; under a Wayland session only XWayland apps can be driven. Coordinates are logical screen points; if the image was downscaled the tool reports the ratio, and you can pass <code>imageCoords</code> to have it converted. It asks once before touching your mouse and keyboard for the first time.</li>
 </ul>
-<p>两条边界写在代码里，不在提示词里：<code>computer</code> 在 Plan 模式下整支不给，<code>browser</code> 的只读动作能用、交互动作不给——点击和输入会改外部状态，不能因为其中几个动作只读就整支放行。成本上也得克制：一张全屏桌面截图约 3000 token，能用 <code>run_command</code> 和 <code>browser</code> 解决的就别动桌面。</p>
-<p>读写文件、跑命令、看页面、动桌面，这些都是扩展自己在做。再往外扩一层，才是插件。</p>
-<h2 id="六、插件"><a href="#六、插件" class="headerlink" title="六、插件"></a>六、插件</h2><p>现在支持三类：</p>
+<p>Two boundaries are written in code, not in a prompt: <code>computer</code> is withheld entirely in Plan mode, and <code>browser</code> allows its read-only actions but not its interactive ones — clicking and typing change external state, so you can’t open the whole tool just because some of its actions are read-only. Cost needs restraint too: a full-screen desktop screenshot is about 3000 tokens, so if <code>run_command</code> and <code>browser</code> can do the job, leave the desktop alone.</p>
+<p>Reading and writing files, running commands, looking at pages, driving the desktop — the extension does all of these itself. One layer further out are plugins.</p>
+<h2 id="6-Plugins"><a href="#6-Plugins" class="headerlink" title="6. Plugins"></a>6. Plugins</h2><p>Three kinds are supported:</p>
 <ul>
-<li><strong>工具插件</strong>：示例插件 <code>demo</code> 的功能：<code>now</code> 报本机时间和时区，<code>disk_free</code> 报磁盘剩余空间。</li>
-<li><strong>主题插件</strong>：装完在面板里选配色。现成有 <code>theme-midnight</code>、<code>theme-sakura</code>。</li>
-<li><strong>技能</strong>：一份 <code>SKILL.md</code> 说明书，模型读了照着做。</li>
+<li><strong>Tool plugins</strong>: the sample <code>demo</code> plugin provides <code>now</code> (local time and timezone) and <code>disk_free</code> (free disk space).</li>
+<li><strong>Theme plugins</strong>: once installed, pick the color scheme in the panel. <code>theme-midnight</code> and <code>theme-sakura</code> ship ready-made.</li>
+<li><strong>Skills</strong>: a <code>SKILL.md</code> instruction sheet the model reads and follows.</li>
 </ul>
-<p><strong>插件仓库：<a href="https://github.com/eppen/luban-plugins">eppen&#x2F;luban-plugins</a>。</strong> 可以参考已有插件、主题制作自己的插件、主题。</p>
-<p>安装位置：全局 <code>~/.luban/plugins/</code> 或 <code>&lt;工作区&gt;/.luban/plugins/</code>（同名时项目级覆盖全局），也可以 <code>luban plugin add &lt;名字&gt;</code> 从索引里装。</p>
-<p>提醒：工具插件跑的是代码，所以默认关着（<code>luban.plugins.enabled</code>），首次加载和目录内容变化各问一次；主题插件不执行任何东西，不受这个开关影响。</p>
-<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><ul>
-<li>VS Code 市场 &#x2F; Open VSX 扩展面板搜 <code>Luban</code></li>
-<li>VSIX 从 GitHub Releases 下载，扩展面板 <code>⋯</code> → Install from VSIX</li>
+<p><strong>Plugin repository: <a href="https://github.com/eppen/luban-plugins">eppen&#x2F;luban-plugins</a>.</strong> You can use the existing plugins and themes as references to build your own.</p>
+<p>Install location: globally at <code>~/.luban/plugins/</code> or per-workspace at <code>&lt;workspace&gt;/.luban/plugins/</code> (a same-named project-level one overrides the global), or <code>luban plugin add &lt;name&gt;</code> to install from the index.</p>
+<p>A note: tool plugins run code, so they’re off by default (<code>luban.plugins.enabled</code>), with one prompt on first load and one on directory content changes; theme plugins execute nothing and aren’t affected by that switch.</p>
+<h2 id="Install"><a href="#Install" class="headerlink" title="Install"></a>Install</h2><ul>
+<li>Search <code>Luban</code> in the VS Code Marketplace &#x2F; Open VSX extension panel</li>
+<li>Or grab the VSIX from GitHub Releases, then in the extension panel <code>⋯</code> → Install from VSIX</li>
 </ul>
-<p>前置条件：VS Code &#x2F; VSCodium 1.104+，并在 <code>~/.luban/providers.json</code> 里配好一个 provider。</p>
-<p>想试的话建议第一个任务，提示词：<br><code>新建 utils.js，导出 debounce(fn, ms) 和 throttle(fn, ms)，然后用 node 测一下两者行为</code>。</p>
+<p>Prerequisites: VS Code &#x2F; VSCodium 1.104+, and a provider configured in <code>~/.luban/providers.json</code>.</p>
+<p>If you want to try it, a good first task is this prompt:<br><code>Create utils.js exporting debounce(fn, ms) and throttle(fn, ms), then test both behaviors with node</code>.</p>
 ]]></content>
       <categories>
-        <category>技术</category>
+        <category>Tech</category>
       </categories>
       <tags>
         <tag>Luban</tag>
         <tag>AI</tag>
-        <tag>编码助手</tag>
         <tag>Agent</tag>
         <tag>VSCodium</tag>
-        <tag>本地模型</tag>
+        <tag>Coding Assistant</tag>
+        <tag>Local Models</tag>
       </tags>
   </entry>
   <entry>
@@ -5346,6 +5278,74 @@
         <tag>侣行</tag>
         <tag>罗布泊</tag>
         <tag>中东</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>我把 AI 编码助手塞进了 VSCodium 侧边栏，还让它自己跑测试</title>
+    <url>/2026/11/14/luban-vscodium-sidebar-agent/</url>
+    <content><![CDATA[<img src="/2026/11/14/luban-vscodium-sidebar-agent/cover.jpg" class="">
+
+<p>Luban 是 VS Code &#x2F; VSCodium 的一个扩展，把编码 agent 放在侧边栏里：它读写工作区里的文件、跑命令，会用 <code>browser</code> 看页面、<code>computer</code> 动桌面自己验证，最后汇总给你。</p>
+<p>这篇是《<a href="/2026/11/05/luban-vscodium-coding-agent/">认识 Luban：嵌在 VSCodium 侧边栏里的编码 Agent</a>》的更新版——那篇写了它是什么、我在 MES 项目里怎么用它；这段时间补上来的三档模式、<code>browser</code> &#x2F; <code>computer</code> 两个工具、插件系统，值得单独讲一遍。命令行那副面孔另有一篇《<a href="/2026/11/07/luban-cli-headless-agent/">认识 Luban CLI：把编码 Agent 搬进终端</a>》。</p>
+<span id="more"></span>
+
+<h2 id="一、支持本地模型"><a href="#一、支持本地模型" class="headerlink" title="一、支持本地模型"></a>一、支持本地模型</h2><p>大多数 AI 编码工具走第三方 API key，请求要在厂商服务器中转。这对本地模型有两个不同的问题：一是网络路径不通，<code>localhost</code> 上的 Ollama &#x2F; llama.cpp &#x2F; vLLM 根本打不通，只能靠隧道把服务暴露成公网——代码照样出网；二是 token 预算不够，小窗口模型（4k &#x2F; 8k）即使连上了也跑不动 agent，固定开销先把窗口吃完了——系统提示加工具定义动辄 3k+ token，第一轮就没地方放代码。</p>
+<p>Luban 在这两件事上都按本地模型来设计。</p>
+<p><strong>连得上。</strong> 请求由扩展进程直接发出，不经过任何中间服务，也不带遥测。配置里写 <code>http://127.0.0.1:11434/v1</code> 就行，回环地址连 key 都不用填。要换模型就换一段 JSON，任何 OpenAI 兼容端点都能接：云端的 DeepSeek，本地的 Ollama、llama.cpp、vLLM。API key 存在编辑器的 SecretStorage 里，不落盘。</p>
+<p><strong>跑得动。</strong> 为省固定开销做了几件具体的事：</p>
+<ul>
+<li>工具层按窗口分档，窗口小于 16k 时进入「小窗口档」，工具从 20 个收到 17 个，固定开销从 3.8k 降到约 2.2k token；</li>
+<li>消息排布对齐前缀缓存，第二轮起通常能拿到 95%+ 的缓存命中；</li>
+<li>每轮回答下面直接显示输入 &#x2F; 输出 &#x2F; 缓存命中 &#x2F; 上下文占用 &#x2F; 请求数；</li>
+<li>工具循环的主约束是上下文窗口和墙钟，加了死循环检测，轮数上限只当安全阀（默认 200，可配）；四十多项配置都能改，另有一份本地账本和用量看板。</li>
+</ul>
+<h2 id="二、三种模式：Plan-Agent-Chat"><a href="#二、三种模式：Plan-Agent-Chat" class="headerlink" title="二、三种模式：Plan &#x2F; Agent &#x2F; Chat"></a>二、三种模式：Plan &#x2F; Agent &#x2F; Chat</h2><p>面板底部的下拉框切三个模式，快捷键 <code>Shift+Tab</code> 在三个模式间循环切换。</p>
+<ul>
+<li><strong>Plan（制定计划）</strong>：写文件的工具<strong>根本没有注册</strong>——不是靠提示词劝它别写，是它调不到；<code>run_command</code> 还要再过一道逐段只读校验。调研结果落成一份 Markdown 计划（目标 &#x2F; 现状 &#x2F; 步骤 &#x2F; 验证方式 &#x2F; 风险）并自动打开，你改完点「执行这个计划」，它就按你改后的版本走。</li>
+<li><strong>Agent（修改文件）</strong>：全套工具。读写文件、跑命令自己验证、长测用 start &#x2F; poll 不堵住循环、多步任务用 <code>todo_write</code> 跟踪、遇到真正需要人拍板的分叉就用 <code>ask_question</code> 给你几个可点选项。</li>
+<li><strong>Chat（只是聊天）</strong>：一个工具都不给，纯问答，不发出一条工具调用。「这段代码什么意思」「这个报错什么原因」用它，消息里带 <code>@web</code> 会先搜再答。</li>
+</ul>
+<h2 id="三、审阅在编辑器里"><a href="#三、审阅在编辑器里" class="headerlink" title="三、审阅在编辑器里"></a>三、审阅在编辑器里</h2><p>写完一个文件，Luban 直接在编辑器里开原生 diff，标题栏是「全部保留 &#x2F; 全部撤销」，两侧有逐块 CodeLens 让你对每个 hunk 单独决定，聊天区只留一行摘要。修改走「读原文 → 精确局部替换」。</p>
+<h2 id="四、一个内核，多访问入口"><a href="#四、一个内核，多访问入口" class="headerlink" title="四、一个内核，多访问入口"></a>四、一个内核，多访问入口</h2><p>同一套工具循环还能被别处驱动：</p>
+<ul>
+<li><strong>CLI</strong>：<code>npm i -g @luban-code/luban-code</code>，<code>luban --plan &quot;调研 src/ 目录结构&quot;</code>，<code>luban --agent --apply &quot;新建 utils.js 并写测试&quot;</code>，落盘前逐次给 unified diff 确认；</li>
+<li><strong>ACP</strong>：Zed &#x2F; JetBrains 里把 Luban 当自己的 agent 用，正文、思考、工具卡片都是原生渲染；</li>
+<li><strong>MCP &#x2F; 插件 &#x2F; 技能</strong>：本地 stdio MCP server 的工具并进同一个工具循环（<code>mcp__&lt;server&gt;__&lt;tool&gt;</code>），本地插件用 <code>pl__</code> 前缀进同一个循环，<code>~/.claude/skills</code>、<code>~/.cursor/skills</code> 里的 SKILL.md 也能被读。</li>
+</ul>
+<p>顺带还有几个小功能：自己写的 Markdown 预览（代码高亮、本地图片按相对路径显示、跟着编辑器滚动），以及状态栏一行 <code>(o.o) run_command npm test</code> —— 小木匠「班班」的脸加当前状态，挂机久了它自己变成 <code>-_-</code>。</p>
+<h2 id="五、两只手：browser-use，computer-use"><a href="#五、两只手：browser-use，computer-use" class="headerlink" title="五、两只手：browser use，computer use"></a>五、两只手：browser use，computer use</h2><p>两个工具默认都关着，所以很多人装完没发现有这两个工具。</p>
+<ul>
+<li><strong><code>browser</code>（看页面）</strong>：用本机 Chrome &#x2F; Edge 起无头实例，<code>open</code> → <code>snapshot</code>（取可访问性树大纲，比裸 HTML 省一大截 token）→ <code>screenshot</code> &#x2F; <code>console</code> &#x2F; <code>network</code>。Agent 模式下还能 <code>click</code> &#x2F; <code>type</code> &#x2F; <code>scroll</code> 真去点。没引 Playwright，CDP 是手写的极简 WebSocket，零新增依赖；临时 profile，不带你的登录态；也没有「执行任意 JS」的入口，三个交互动作走固定通道。可以开个预览面板，每秒看一张 agent 正在操作的页面截图——同一个实例，不是另开一个。</li>
+<li><strong><code>computer</code>（动桌面）</strong>：截屏、读屏上文字、列窗口，以及点击 &#x2F; 双击 &#x2F; 拖动 &#x2F; 滚动 &#x2F; 输入 &#x2F; 组合键。macOS 走 <code>screencapture</code> + <code>CGEvent</code> + Vision，Windows 走内嵌的 C# helper，一样没有第三方依赖；Linux 也有一套，靠系统的 <code>xdotool</code> 与 <code>ffmpeg</code>，OCR 用 <code>tesseract-ocr</code>，Wayland 会话下只能操作 XWayland 应用。坐标是「屏幕逻辑点」，图被压过会回报倍率，也可以传 <code>imageCoords</code> 让工具换算。第一次动鼠标键盘前问你一次。</li>
+</ul>
+<p>两条边界写在代码里，不在提示词里：<code>computer</code> 在 Plan 模式下整支不给，<code>browser</code> 的只读动作能用、交互动作不给——点击和输入会改外部状态，不能因为其中几个动作只读就整支放行。成本上也得克制：一张全屏桌面截图约 3000 token，能用 <code>run_command</code> 和 <code>browser</code> 解决的就别动桌面。</p>
+<p>读写文件、跑命令、看页面、动桌面，这些都是扩展自己在做。再往外扩一层，才是插件。</p>
+<h2 id="六、插件"><a href="#六、插件" class="headerlink" title="六、插件"></a>六、插件</h2><p>现在支持三类：</p>
+<ul>
+<li><strong>工具插件</strong>：示例插件 <code>demo</code> 的功能：<code>now</code> 报本机时间和时区，<code>disk_free</code> 报磁盘剩余空间。</li>
+<li><strong>主题插件</strong>：装完在面板里选配色。现成有 <code>theme-midnight</code>、<code>theme-sakura</code>。</li>
+<li><strong>技能</strong>：一份 <code>SKILL.md</code> 说明书，模型读了照着做。</li>
+</ul>
+<p><strong>插件仓库：<a href="https://github.com/eppen/luban-plugins">eppen&#x2F;luban-plugins</a>。</strong> 可以参考已有插件、主题制作自己的插件、主题。</p>
+<p>安装位置：全局 <code>~/.luban/plugins/</code> 或 <code>&lt;工作区&gt;/.luban/plugins/</code>（同名时项目级覆盖全局），也可以 <code>luban plugin add &lt;名字&gt;</code> 从索引里装。</p>
+<p>提醒：工具插件跑的是代码，所以默认关着（<code>luban.plugins.enabled</code>），首次加载和目录内容变化各问一次；主题插件不执行任何东西，不受这个开关影响。</p>
+<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><ul>
+<li>VS Code 市场 &#x2F; Open VSX 扩展面板搜 <code>Luban</code></li>
+<li>VSIX 从 GitHub Releases 下载，扩展面板 <code>⋯</code> → Install from VSIX</li>
+</ul>
+<p>前置条件：VS Code &#x2F; VSCodium 1.104+，并在 <code>~/.luban/providers.json</code> 里配好一个 provider。</p>
+<p>想试的话建议第一个任务，提示词：<br><code>新建 utils.js，导出 debounce(fn, ms) 和 throttle(fn, ms)，然后用 node 测一下两者行为</code>。</p>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>Luban</tag>
+        <tag>AI</tag>
+        <tag>编码助手</tag>
+        <tag>Agent</tag>
+        <tag>VSCodium</tag>
+        <tag>本地模型</tag>
       </tags>
   </entry>
   <entry>
@@ -5552,69 +5552,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年 5 月工作小结</title>
-    <url>/2026/08/01/mes-monthly-2026-05/</url>
-    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-05/cover.png" class="">
-
-<p>5 月（约 <strong>220+ 次提交</strong>、合并 PR <strong>#239–#281</strong>）主线落在业务现场能力：交接班 Docx 模型导入、液体码头&#x2F;船舶作业增强、仪表位号与报表关联，以及 RTDB&#x2F;ISYS 采集链路。改动最集中的是 <code>mes-operation</code>、<code>mes-measure</code>、<code>mes-vessel-operation</code>，辅以 <code>mes-web</code> &#x2F; <code>mes-rtdb</code>。</p>
-<h2 id="一、交接班-ShiftLog（中下旬主线）"><a href="#一、交接班-ShiftLog（中下旬主线）" class="headerlink" title="一、交接班 ShiftLog（中下旬主线）"></a>一、交接班 ShiftLog（中下旬主线）</h2><ul>
-<li>Docx 模型导入与解析预览（#263）：锚点注入、单元格模式、输入类型与公式处理。</li>
-<li>跳过孤儿锚点（#270）、批量删除与归属校验、调度日志预览。</li>
-<li>Docx 解析器持续增强（#278）：条目类型、标签推断、TABLE_STR_BC 批量生成等。</li>
-<li>月末补齐 docx_code 唯一性校验（#281）。</li>
-</ul>
-<h2 id="二、船舶-液体码头作业"><a href="#二、船舶-液体码头作业" class="headerlink" title="二、船舶 &#x2F; 液体码头作业"></a>二、船舶 &#x2F; 液体码头作业</h2><ul>
-<li>内外贸字段、管线名称、货种筛选与泊位告警（#239&#x2F;#241&#x2F;#246&#x2F;#248）。</li>
-<li>收发油罐按物料多选（#244）；船名模糊检索等终端体验。</li>
-<li>船舶动态导入：到港时间格式与提示信息修复（#258&#x2F;#276）。</li>
-<li>排船页接入真实 LLM 辅助（#275）。</li>
-</ul>
-<h2 id="三、仪表位号与报表"><a href="#三、仪表位号与报表" class="headerlink" title="三、仪表位号与报表"></a>三、仪表位号与报表</h2><ul>
-<li>手动采集按钮（#254）；位号配置、导入导出、唯一性与时间处理（#267）。</li>
-<li>关联报表模板展示与批量查询、模板维度（#252&#x2F;#265）。</li>
-<li>报表&#x2F;位号侧过滤与 jqGrid 行范围选择。</li>
-</ul>
-<h2 id="四、实时库与工程体验"><a href="#四、实时库与工程体验" class="headerlink" title="四、实时库与工程体验"></a>四、实时库与工程体验</h2><ul>
-<li>RTDB ISYS SDK RMI 回调（#271）；ISYS 配置与 HTTP 客户端增强。</li>
-<li>SpringDoc OpenAPI &#x2F; Swagger UI 接入。</li>
-<li>多 Tab 溢出箭头滚动（#273）、滚动条样式、模态间菜单切换；菜单关键词逗号 OR 搜索（#269）。</li>
-<li>反馈排程关闭&#x2F;驳回态隐藏按钮等细节（#250）。</li>
-</ul>
-<h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>重点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>上旬</td>
-<td>液体码头罐&#x2F;管线&#x2F;货种、位号手动采集、报表模板维度</td>
-</tr>
-<tr>
-<td>中旬</td>
-<td>交接班 Docx 导入起步、位号关联报表、菜单搜索与 UI 修复</td>
-</tr>
-<tr>
-<td>下旬</td>
-<td>ShiftLog 解析深化、RTDB RMI、排船 AI、到港时间导入、docx 唯一性</td>
-</tr>
-</tbody></table>
-<hr>
-<p><strong>一句话</strong>：5 月把交接班 Docx 导入做成可用链路，并加强液体码头作业与仪表采集&#x2F;报表关联；实时库回调与若干前端体验同步落地，为 6 月平台化（AI&#x2F;能耗&#x2F;图表）腾出业务底座。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>交接班</tag>
-        <tag>船舶作业</tag>
-        <tag>月报</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 计划范围文档：Excel 绿色区块解析核心</title>
     <url>/2026/09/10/mes-jhfwdoc-excel-green-import/</url>
     <content><![CDATA[<img src="/2026/09/10/mes-jhfwdoc-excel-green-import/cover.png" class="">
@@ -5750,10 +5687,10 @@
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>月报</tag>
         <tag>mes-ai</tag>
         <tag>mes-energy</tag>
         <tag>mes-chart</tag>
+        <tag>月报</tag>
       </tags>
   </entry>
   <entry>
@@ -5814,35 +5751,40 @@
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>月报</tag>
         <tag>mes-ai</tag>
+        <tag>月报</tag>
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年 8 月工作小结</title>
-    <url>/2026/08/25/mes-monthly-2026-08/</url>
-    <content><![CDATA[<img src="/2026/08/25/mes-monthly-2026-08/cover.png" class="">
+    <title>MES 2026 年 5 月工作小结</title>
+    <url>/2026/08/01/mes-monthly-2026-05/</url>
+    <content><![CDATA[<img src="/2026/08/01/mes-monthly-2026-05/cover.png" class="">
 
-<p>8 月（截至 8&#x2F;25，约 <strong>320 次提交</strong>、合并 PR <strong>#360 &#x2F; #368–#381</strong>，另有多条功能分支直接合入）主线是把 <strong>mes-ai</strong> 从「能出表&#x2F;图」推进到 <strong>配方化 SQL 查询、双区间对比与 AgentScope 子运行时</strong>，并同步加深看板下钻、工艺符号面板与 EOS 权限移除能力。改动最集中的模块是 <code>mes-ai</code>，其次 <code>mes-chart</code> &#x2F; <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-security</code>；月末打上 <code>release-2026-08-25</code>。</p>
-<h2 id="一、MES-AI：sql-compose、双区间图与-AgentScope"><a href="#一、MES-AI：sql-compose、双区间图与-AgentScope" class="headerlink" title="一、MES-AI：sql_compose、双区间图与 AgentScope"></a>一、MES-AI：sql_compose、双区间图与 AgentScope</h2><ul>
-<li><strong>sql_compose</strong>：配方化查询生成、别名&#x2F;LIKE&#x2F;单位校验、产耗默认负号、双区间对比图与 <code>[区间1]</code>&#x2F;<code>[区间2]</code> 列标签；「回溯起算」日期解析与 TOP&#x2F;CTE 安全注入。</li>
-<li><strong>AgentScope</strong>：新增 <code>mes-agentscope</code> 子模块，子 Agent 配置、权限模式、表格块与图表抽取、token usage 写入运行日志；管理端与协作编排联动。</li>
-<li><strong>对话体验</strong>：Markdown&#x2F;语法高亮、思考步骤、会话搜索与历史内嵌图表、运行日志反馈&#x2F;复测、相对月份 SQL 参数、选项回答与工具移交编辑。</li>
-<li><strong>能耗工具链</strong>：日表多装置、同比环比&#x2F;趋势&#x2F;饼图、存储过程工具出图、<code>excludeFromUiTable</code>、列组与汇总行、多日均值查询、当前时间预调用。</li>
+<p>5 月（约 <strong>220+ 次提交</strong>、合并 PR <strong>#239–#281</strong>）主线落在业务现场能力：交接班 Docx 模型导入、液体码头&#x2F;船舶作业增强、仪表位号与报表关联，以及 RTDB&#x2F;ISYS 采集链路。改动最集中的是 <code>mes-operation</code>、<code>mes-measure</code>、<code>mes-vessel-operation</code>，辅以 <code>mes-web</code> &#x2F; <code>mes-rtdb</code>。</p>
+<h2 id="一、交接班-ShiftLog（中下旬主线）"><a href="#一、交接班-ShiftLog（中下旬主线）" class="headerlink" title="一、交接班 ShiftLog（中下旬主线）"></a>一、交接班 ShiftLog（中下旬主线）</h2><ul>
+<li>Docx 模型导入与解析预览（#263）：锚点注入、单元格模式、输入类型与公式处理。</li>
+<li>跳过孤儿锚点（#270）、批量删除与归属校验、调度日志预览。</li>
+<li>Docx 解析器持续增强（#278）：条目类型、标签推断、TABLE_STR_BC 批量生成等。</li>
+<li>月末补齐 docx_code 唯一性校验（#281）。</li>
 </ul>
-<h2 id="二、看板与可视化"><a href="#二、看板与可视化" class="headerlink" title="二、看板与可视化"></a>二、看板与可视化</h2><ul>
-<li><strong>下钻</strong>：饼图&#x2F;柱图弹层明细 → 行级二级详情；能耗模块明细 SQL 与多看板下钻文档补齐；多柱图支持。</li>
-<li><strong>嵌套饼图</strong>：色相微调、固定品类配色、零值过滤与高亮；看板树展开、月份筛选与图表包导入导出。</li>
-<li><strong>工艺工程</strong>：ISA 5.1 仪表符号面板、P&amp;ID 工艺符号面板与生成脚本；设计图&#x2F;图形资产页交互规范。</li>
-<li><strong>项目甘特</strong>：可拖拽分栏、布局与基线&#x2F;排程相关增强（<code>mes-project</code>）。</li>
+<h2 id="二、船舶-液体码头作业"><a href="#二、船舶-液体码头作业" class="headerlink" title="二、船舶 &#x2F; 液体码头作业"></a>二、船舶 &#x2F; 液体码头作业</h2><ul>
+<li>内外贸字段、管线名称、货种筛选与泊位告警（#239&#x2F;#241&#x2F;#246&#x2F;#248）。</li>
+<li>收发油罐按物料多选（#244）；船名模糊检索等终端体验。</li>
+<li>船舶动态导入：到港时间格式与提示信息修复（#258&#x2F;#276）。</li>
+<li>排船页接入真实 LLM 辅助（#275）。</li>
 </ul>
-<h2 id="三、权限安全与其它业务"><a href="#三、权限安全与其它业务" class="headerlink" title="三、权限安全与其它业务"></a>三、权限安全与其它业务</h2><ul>
-<li><strong>EOS</strong>：角色权限移除授权模式、孤立目录剪枝、菜单树拖拽重排、角色管理 UI 与菜单详情刷新交互。</li>
-<li><strong>船舶 &#x2F; 工作台</strong>：码头船舶待办 Provider；联锁强制投用率相关查询。</li>
-<li><strong>计量</strong>：恒值监测状态持久化与告警联动、仪表型号管理、监测规则按电表批量查询。</li>
-<li><strong>基础设施</strong>：Docker 本地直连端口映射、Flowable schema 自动升级；UI 查询区对齐与成功 <code>msg</code>&#x2F;失败 <code>alert</code> 规范落地。</li>
+<h2 id="三、仪表位号与报表"><a href="#三、仪表位号与报表" class="headerlink" title="三、仪表位号与报表"></a>三、仪表位号与报表</h2><ul>
+<li>手动采集按钮（#254）；位号配置、导入导出、唯一性与时间处理（#267）。</li>
+<li>关联报表模板展示与批量查询、模板维度（#252&#x2F;#265）。</li>
+<li>报表&#x2F;位号侧过滤与 jqGrid 行范围选择。</li>
 </ul>
-<h2 id="四、月度节奏"><a href="#四、月度节奏" class="headerlink" title="四、月度节奏"></a>四、月度节奏</h2><table>
+<h2 id="四、实时库与工程体验"><a href="#四、实时库与工程体验" class="headerlink" title="四、实时库与工程体验"></a>四、实时库与工程体验</h2><ul>
+<li>RTDB ISYS SDK RMI 回调（#271）；ISYS 配置与 HTTP 客户端增强。</li>
+<li>SpringDoc OpenAPI &#x2F; Swagger UI 接入。</li>
+<li>多 Tab 溢出箭头滚动（#273）、滚动条样式、模态间菜单切换；菜单关键词逗号 OR 搜索（#269）。</li>
+<li>反馈排程关闭&#x2F;驳回态隐藏按钮等细节（#250）。</li>
+</ul>
+<h2 id="五、月度节奏"><a href="#五、月度节奏" class="headerlink" title="五、月度节奏"></a>五、月度节奏</h2><table>
 <thead>
 <tr>
 <th>阶段</th>
@@ -5851,19 +5793,19 @@
 </thead>
 <tbody><tr>
 <td>上旬</td>
-<td>协作子 Agent &#x2F; 工具移交、相对月份参数、运行日志反馈复测、对话内图表合入（#360）</td>
+<td>液体码头罐&#x2F;管线&#x2F;货种、位号手动采集、报表模板维度</td>
 </tr>
 <tr>
 <td>中旬</td>
-<td>存储过程出图、能耗趋势&#x2F;饼图&#x2F;同比、嵌套饼与下钻、Eos 菜单拖拽与权限修复（#376–#381）</td>
+<td>交接班 Docx 导入起步、位号关联报表、菜单搜索与 UI 修复</td>
 </tr>
 <tr>
 <td>下旬</td>
-<td>sql_compose 与双区间图、AgentScope、看板二级下钻、P&amp;ID 符号面板、EOS 移除授权；发版 <code>release-2026-08-25</code></td>
+<td>ShiftLog 解析深化、RTDB RMI、排船 AI、到港时间导入、docx 唯一性</td>
 </tr>
 </tbody></table>
 <hr>
-<p><strong>一句话</strong>：8 月把 MES-AI 推到「能配方写 SQL、能双区间出图、能挂 AgentScope」，看板下钻与工艺符号面板同步成型，并在月末完成 <code>release-2026-08-25</code> 发版收口。</p>
+<p><strong>一句话</strong>：5 月把交接班 Docx 导入做成可用链路，并加强液体码头作业与仪表采集&#x2F;报表关联；实时库回调与若干前端体验同步落地，为 6 月平台化（AI&#x2F;能耗&#x2F;图表）腾出业务底座。</p>
 ]]></content>
       <categories>
         <category>日志</category>
@@ -5872,8 +5814,8 @@
         <tag>工作小结</tag>
         <tag>MES</tag>
         <tag>月报</tag>
-        <tag>mes-ai</tag>
-        <tag>mes-chart</tag>
+        <tag>交接班</tag>
+        <tag>船舶作业</tag>
       </tags>
   </entry>
   <entry>
@@ -5934,10 +5876,68 @@
       <tags>
         <tag>工作小结</tag>
         <tag>MES</tag>
-        <tag>月报</tag>
         <tag>mes-chart</tag>
+        <tag>月报</tag>
         <tag>mes-measure</tag>
         <tag>mes-rtdb</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年 8 月工作小结</title>
+    <url>/2026/08/25/mes-monthly-2026-08/</url>
+    <content><![CDATA[<img src="/2026/08/25/mes-monthly-2026-08/cover.png" class="">
+
+<p>8 月（截至 8&#x2F;25，约 <strong>320 次提交</strong>、合并 PR <strong>#360 &#x2F; #368–#381</strong>，另有多条功能分支直接合入）主线是把 <strong>mes-ai</strong> 从「能出表&#x2F;图」推进到 <strong>配方化 SQL 查询、双区间对比与 AgentScope 子运行时</strong>，并同步加深看板下钻、工艺符号面板与 EOS 权限移除能力。改动最集中的模块是 <code>mes-ai</code>，其次 <code>mes-chart</code> &#x2F; <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-security</code>；月末打上 <code>release-2026-08-25</code>。</p>
+<h2 id="一、MES-AI：sql-compose、双区间图与-AgentScope"><a href="#一、MES-AI：sql-compose、双区间图与-AgentScope" class="headerlink" title="一、MES-AI：sql_compose、双区间图与 AgentScope"></a>一、MES-AI：sql_compose、双区间图与 AgentScope</h2><ul>
+<li><strong>sql_compose</strong>：配方化查询生成、别名&#x2F;LIKE&#x2F;单位校验、产耗默认负号、双区间对比图与 <code>[区间1]</code>&#x2F;<code>[区间2]</code> 列标签；「回溯起算」日期解析与 TOP&#x2F;CTE 安全注入。</li>
+<li><strong>AgentScope</strong>：新增 <code>mes-agentscope</code> 子模块，子 Agent 配置、权限模式、表格块与图表抽取、token usage 写入运行日志；管理端与协作编排联动。</li>
+<li><strong>对话体验</strong>：Markdown&#x2F;语法高亮、思考步骤、会话搜索与历史内嵌图表、运行日志反馈&#x2F;复测、相对月份 SQL 参数、选项回答与工具移交编辑。</li>
+<li><strong>能耗工具链</strong>：日表多装置、同比环比&#x2F;趋势&#x2F;饼图、存储过程工具出图、<code>excludeFromUiTable</code>、列组与汇总行、多日均值查询、当前时间预调用。</li>
+</ul>
+<h2 id="二、看板与可视化"><a href="#二、看板与可视化" class="headerlink" title="二、看板与可视化"></a>二、看板与可视化</h2><ul>
+<li><strong>下钻</strong>：饼图&#x2F;柱图弹层明细 → 行级二级详情；能耗模块明细 SQL 与多看板下钻文档补齐；多柱图支持。</li>
+<li><strong>嵌套饼图</strong>：色相微调、固定品类配色、零值过滤与高亮；看板树展开、月份筛选与图表包导入导出。</li>
+<li><strong>工艺工程</strong>：ISA 5.1 仪表符号面板、P&amp;ID 工艺符号面板与生成脚本；设计图&#x2F;图形资产页交互规范。</li>
+<li><strong>项目甘特</strong>：可拖拽分栏、布局与基线&#x2F;排程相关增强（<code>mes-project</code>）。</li>
+</ul>
+<h2 id="三、权限安全与其它业务"><a href="#三、权限安全与其它业务" class="headerlink" title="三、权限安全与其它业务"></a>三、权限安全与其它业务</h2><ul>
+<li><strong>EOS</strong>：角色权限移除授权模式、孤立目录剪枝、菜单树拖拽重排、角色管理 UI 与菜单详情刷新交互。</li>
+<li><strong>船舶 &#x2F; 工作台</strong>：码头船舶待办 Provider；联锁强制投用率相关查询。</li>
+<li><strong>计量</strong>：恒值监测状态持久化与告警联动、仪表型号管理、监测规则按电表批量查询。</li>
+<li><strong>基础设施</strong>：Docker 本地直连端口映射、Flowable schema 自动升级；UI 查询区对齐与成功 <code>msg</code>&#x2F;失败 <code>alert</code> 规范落地。</li>
+</ul>
+<h2 id="四、月度节奏"><a href="#四、月度节奏" class="headerlink" title="四、月度节奏"></a>四、月度节奏</h2><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上旬</td>
+<td>协作子 Agent &#x2F; 工具移交、相对月份参数、运行日志反馈复测、对话内图表合入（#360）</td>
+</tr>
+<tr>
+<td>中旬</td>
+<td>存储过程出图、能耗趋势&#x2F;饼图&#x2F;同比、嵌套饼与下钻、Eos 菜单拖拽与权限修复（#376–#381）</td>
+</tr>
+<tr>
+<td>下旬</td>
+<td>sql_compose 与双区间图、AgentScope、看板二级下钻、P&amp;ID 符号面板、EOS 移除授权；发版 <code>release-2026-08-25</code></td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>一句话</strong>：8 月把 MES-AI 推到「能配方写 SQL、能双区间出图、能挂 AgentScope」，看板下钻与工艺符号面板同步成型，并在月末完成 <code>release-2026-08-25</code> 发版收口。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-chart</tag>
+        <tag>月报</tag>
       </tags>
   </entry>
   <entry>
@@ -6430,56 +6430,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 35 周工作小结</title>
-    <url>/2026/08/31/mes-weekly-2026-w35/</url>
-    <content><![CDATA[<img src="/2026/08/31/mes-weekly-2026-w35/cover.png" class="">
-
-<p>本周（8&#x2F;24–8&#x2F;29，约 <strong>85 次提交</strong>，合并 PR <strong>#174</strong>、**#382** 等）主线在 <strong>壳层导航体验</strong>（全局搜索、侧栏、模块 Tab）、<strong>LIMS 数据源与位号对接</strong>、<strong>本地 bge-m3 embedding</strong>，以及工作台到期提醒与 EOS 权限移除。主力模块 <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-factory</code> &#x2F; <code>mes-ai</code>。</p>
-<h2 id="一、壳层导航与全局搜索（-174）"><a href="#一、壳层导航与全局搜索（-174）" class="headerlink" title="一、壳层导航与全局搜索（#174）"></a>一、壳层导航与全局搜索（#174）</h2><ul>
-<li><strong>全局菜单搜索</strong>：组件布局、响应式样式与状态管理；z-index 与下拉交互</li>
-<li><strong>侧栏</strong>：折叠态展示、滚动行为、本地过滤；菜单加载后再初始化路由</li>
-<li><strong>模块 Tab &#x2F; 导航栏</strong>：Tab 布局与样式、打开方式项；页脚版权年份动态化</li>
-<li>角色详情页布局可读性调整</li>
-</ul>
-<h2 id="二、LIMS-数据源与位号"><a href="#二、LIMS-数据源与位号" class="headerlink" title="二、LIMS 数据源与位号"></a>二、LIMS 数据源与位号</h2><ul>
-<li><strong>LIMS 数据源配置</strong>：RDB SQL 数据源实现；精度保留；<code>sys_config</code> value 扩至 4000</li>
-<li><strong>结果数据</strong>：筛选排序、网格配置与菜单 SQL</li>
-<li><strong>位号（fm）</strong>：导入下载对接 LIMS；采集流程与样式收敛</li>
-<li>数据源配置页 JSON 编辑器</li>
-</ul>
-<h2 id="三、AI-embedding-与知识库"><a href="#三、AI-embedding-与知识库" class="headerlink" title="三、AI embedding 与知识库"></a>三、AI embedding 与知识库</h2><ul>
-<li>默认改用本地 <strong>bge-m3</strong> embedding（免 API Key）；Docker 环境配置同步</li>
-<li>知识库 <strong>测试检索</strong> 能力与 UI</li>
-<li>当前时间预调用（系统消息前置合并）；SQL 工具参数解析增强</li>
-</ul>
-<h2 id="四、工作台、到期提醒与容器"><a href="#四、工作台、到期提醒与容器" class="headerlink" title="四、工作台、到期提醒与容器"></a>四、工作台、到期提醒与容器</h2><ul>
-<li>首页 badge 接口与工作台快照&#x2F;超时处理</li>
-<li>到期提醒：状态判定、聚合调度、复制；工作台提醒汇总</li>
-<li>容器工作台 providers 与状态计数；任务组参数加载</li>
-<li>首页提示统一为 <code>msg</code> &#x2F; <code>alert</code></li>
-</ul>
-<h2 id="五、工艺可视化、过程控制与安全"><a href="#五、工艺可视化、过程控制与安全" class="headerlink" title="五、工艺可视化、过程控制与安全"></a>五、工艺可视化、过程控制与安全</h2><ul>
-<li><strong>P&amp;ID</strong>：集成 draw.io Stencils、ISA 符号管理；SVG 描边与样式归一</li>
-<li><strong>过程控制</strong>（#382）：超限异常记录时长计算与写入</li>
-<li><strong>EOS 权限</strong>：角色权限「移除授权」模式；清理孤立空目录</li>
-<li>Docker 本地直连端口映射、Flowable schema 自动升级等开发便利项</li>
-</ul>
-<hr>
-<p><strong>一句话</strong>：本周以壳层导航与全局搜索落地为主，LIMS 数据源&#x2F;位号与本地 embedding 并进，工作台到期提醒与 P&amp;ID 图元、EOS 权限移除补齐平台与安全侧能力。</p>
-]]></content>
-      <categories>
-        <category>日志</category>
-      </categories>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>周报</tag>
-        <tag>mes-ai</tag>
-        <tag>mes-web</tag>
-        <tag>LIMS</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 2026 年第 36 周工作小结</title>
     <url>/2026/09/04/mes-weekly-2026-w36/</url>
     <content><![CDATA[<img src="/2026/09/04/mes-weekly-2026-w36/cover.png" class="">
@@ -6648,6 +6598,56 @@
       </tags>
   </entry>
   <entry>
+    <title>MES 2026 年第 35 周工作小结</title>
+    <url>/2026/08/31/mes-weekly-2026-w35/</url>
+    <content><![CDATA[<img src="/2026/08/31/mes-weekly-2026-w35/cover.png" class="">
+
+<p>本周（8&#x2F;24–8&#x2F;29，约 <strong>85 次提交</strong>，合并 PR <strong>#174</strong>、**#382** 等）主线在 <strong>壳层导航体验</strong>（全局搜索、侧栏、模块 Tab）、<strong>LIMS 数据源与位号对接</strong>、<strong>本地 bge-m3 embedding</strong>，以及工作台到期提醒与 EOS 权限移除。主力模块 <code>mes-web</code> &#x2F; <code>mes-visual</code> &#x2F; <code>mes-factory</code> &#x2F; <code>mes-ai</code>。</p>
+<h2 id="一、壳层导航与全局搜索（-174）"><a href="#一、壳层导航与全局搜索（-174）" class="headerlink" title="一、壳层导航与全局搜索（#174）"></a>一、壳层导航与全局搜索（#174）</h2><ul>
+<li><strong>全局菜单搜索</strong>：组件布局、响应式样式与状态管理；z-index 与下拉交互</li>
+<li><strong>侧栏</strong>：折叠态展示、滚动行为、本地过滤；菜单加载后再初始化路由</li>
+<li><strong>模块 Tab &#x2F; 导航栏</strong>：Tab 布局与样式、打开方式项；页脚版权年份动态化</li>
+<li>角色详情页布局可读性调整</li>
+</ul>
+<h2 id="二、LIMS-数据源与位号"><a href="#二、LIMS-数据源与位号" class="headerlink" title="二、LIMS 数据源与位号"></a>二、LIMS 数据源与位号</h2><ul>
+<li><strong>LIMS 数据源配置</strong>：RDB SQL 数据源实现；精度保留；<code>sys_config</code> value 扩至 4000</li>
+<li><strong>结果数据</strong>：筛选排序、网格配置与菜单 SQL</li>
+<li><strong>位号（fm）</strong>：导入下载对接 LIMS；采集流程与样式收敛</li>
+<li>数据源配置页 JSON 编辑器</li>
+</ul>
+<h2 id="三、AI-embedding-与知识库"><a href="#三、AI-embedding-与知识库" class="headerlink" title="三、AI embedding 与知识库"></a>三、AI embedding 与知识库</h2><ul>
+<li>默认改用本地 <strong>bge-m3</strong> embedding（免 API Key）；Docker 环境配置同步</li>
+<li>知识库 <strong>测试检索</strong> 能力与 UI</li>
+<li>当前时间预调用（系统消息前置合并）；SQL 工具参数解析增强</li>
+</ul>
+<h2 id="四、工作台、到期提醒与容器"><a href="#四、工作台、到期提醒与容器" class="headerlink" title="四、工作台、到期提醒与容器"></a>四、工作台、到期提醒与容器</h2><ul>
+<li>首页 badge 接口与工作台快照&#x2F;超时处理</li>
+<li>到期提醒：状态判定、聚合调度、复制；工作台提醒汇总</li>
+<li>容器工作台 providers 与状态计数；任务组参数加载</li>
+<li>首页提示统一为 <code>msg</code> &#x2F; <code>alert</code></li>
+</ul>
+<h2 id="五、工艺可视化、过程控制与安全"><a href="#五、工艺可视化、过程控制与安全" class="headerlink" title="五、工艺可视化、过程控制与安全"></a>五、工艺可视化、过程控制与安全</h2><ul>
+<li><strong>P&amp;ID</strong>：集成 draw.io Stencils、ISA 符号管理；SVG 描边与样式归一</li>
+<li><strong>过程控制</strong>（#382）：超限异常记录时长计算与写入</li>
+<li><strong>EOS 权限</strong>：角色权限「移除授权」模式；清理孤立空目录</li>
+<li>Docker 本地直连端口映射、Flowable schema 自动升级等开发便利项</li>
+</ul>
+<hr>
+<p><strong>一句话</strong>：本周以壳层导航与全局搜索落地为主，LIMS 数据源&#x2F;位号与本地 embedding 并进，工作台到期提醒与 P&amp;ID 图元、EOS 权限移除补齐平台与安全侧能力。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>周报</tag>
+        <tag>mes-ai</tag>
+        <tag>mes-web</tag>
+        <tag>LIMS</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MES 2026 年第 38 周工作小结</title>
     <url>/2026/09/18/mes-weekly-2026-w38/</url>
     <content><![CDATA[<img src="/2026/09/18/mes-weekly-2026-w38/cover.png" class="">
@@ -6726,32 +6726,29 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 40 周工作小结</title>
-    <url>/2026/09/30/mes-weekly-2026-w40/</url>
-    <content><![CDATA[<img src="/2026/09/30/mes-weekly-2026-w40/cover.png" class="">
+    <title>MES 2026 年第 41 周工作小结</title>
+    <url>/2026/10/10/mes-weekly-2026-w41/</url>
+    <content><![CDATA[<img src="/2026/10/10/mes-weekly-2026-w41/cover.png" class="">
 
-<p>本周（9&#x2F;28–9&#x2F;30，约 <strong>17 次提交</strong>）主线是 <strong>多应用拆分落地</strong> 与 <strong>RTDB &#x2F; ISYS SDK</strong>，并修正 <strong>LIMS 位号</strong>、<strong>EOS 菜单 URL</strong>。合入分支主要包括：<code>wip/tsdb-sdk-decompiled</code>、<code>feature/lims-tag-optional-sample-name</code>、<code>feat/mes-app</code>。主力模块 <code>mes-web</code>、<code>mes-factory</code>、<code>mes-rtdb</code>、<code>mes-security</code>、<code>mes-report</code>。</p>
-<h2 id="一、实时库-ISYS-SDK（mes-rtdb）"><a href="#一、实时库-ISYS-SDK（mes-rtdb）" class="headerlink" title="一、实时库 &#x2F; ISYS SDK（mes-rtdb）"></a>一、实时库 &#x2F; ISYS SDK（mes-rtdb）</h2><ul>
-<li>合入 <code>wip/tsdb-sdk-decompiled</code>，沉淀 TSDB SDK 反编译参考</li>
-<li>新增 <strong>ISYS SDK</strong> 接入：独立端口与上下文、Nginx 代理、监控相关配置与文档</li>
-<li>完善 ISYS SDK 与多应用说明文档</li>
+<p>本周（10&#x2F;6–10&#x2F;10，master 约 <strong>18 次提交</strong>）主线是 <strong>PI API（piapi64）Java 封装</strong> 与 <strong>实时库通讯完整性（Comm Int）</strong>，并顺带统一 <strong>Jackson 时间格式</strong>、清理 IO 模型与本地开发文档。合入分支：<code>copilot/add-java-wrapper-for-piapi64</code>、<code>feature/rtdb-comm-int</code>。主力模块 <code>mes-rtdb</code>、<code>mes-factory</code>、<code>mes-process-*</code>。</p>
+<h2 id="一、PI-API-piapi64-Java-封装（mes-rtdb-pi）"><a href="#一、PI-API-piapi64-Java-封装（mes-rtdb-pi）" class="headerlink" title="一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）"></a>一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）</h2><ul>
+<li>合入 <code>copilot/add-java-wrapper-for-piapi64</code>：JNA 对接 <code>piapi64</code> 原生库，经 RMI 对外提供快照等能力（<code>mes-rtdb-pi</code> &#x2F; <code>mes-rtdb-pi-core</code>）</li>
+<li>封装 <code>pisn_getsnapshots</code> <strong>批量读快照</strong>；完善快照取数错误处理</li>
+<li>支持 <strong>字符串点（string points）</strong>；补充 PI C API 参考与库加载测试文档</li>
 </ul>
-<h2 id="二、多应用拆分与基础设施（mes-web-scripts）"><a href="#二、多应用拆分与基础设施（mes-web-scripts）" class="headerlink" title="二、多应用拆分与基础设施（mes-web &#x2F; scripts）"></a>二、多应用拆分与基础设施（mes-web &#x2F; scripts）</h2><ul>
-<li>应用拆分后 <strong>日志文件按应用拆分</strong>；补充 <code>mes-utils</code> &#x2F; <code>mes-chart</code> &#x2F; <code>mes-message-eos</code> 等依赖</li>
-<li>Nginx 兼容历史 PDF 路径；清理部分测试子工程</li>
-<li>整理 <code>scripts/build-all</code> 目录处理与错误管理</li>
+<h2 id="二、实时库通讯完整性-Comm-Int（mes-rtdb-process）"><a href="#二、实时库通讯完整性-Comm-Int（mes-rtdb-process）" class="headerlink" title="二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）"></a>二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）</h2><ul>
+<li>合入 <code>feature/rtdb-comm-int</code>：工艺卡 &#x2F; 自控 &#x2F; 联锁侧通讯完整性实体、服务、任务与前端列表页</li>
+<li>数据源侧增强 <strong>质量位校验</strong> 与空值处理；新增 <code>RtdbMissTracker</code> 及单测</li>
+<li>配套 SQL：<code>doc/sql/process_rtdb_comm_int.sql</code></li>
 </ul>
-<h2 id="三、LIMS-位号（mes-factory）"><a href="#三、LIMS-位号（mes-factory）" class="headerlink" title="三、LIMS 位号（mes-factory）"></a>三、LIMS 位号（mes-factory）</h2><ul>
-<li>样品名可空：导入 DTO、位号生成与取数逻辑同步调整，并更新说明与单测</li>
-<li>合入 <code>feature/lims-tag-optional-sample-name</code></li>
+<h2 id="三、IO-模型整理（InstrumentResult-Parameter）"><a href="#三、IO-模型整理（InstrumentResult-Parameter）" class="headerlink" title="三、IO 模型整理（InstrumentResult &#x2F; Parameter）"></a>三、IO 模型整理（InstrumentResult &#x2F; Parameter）</h2><ul>
+<li><code>InstrumentResult</code>：补文档、收敛旧方法并标废弃，配合数据源改造</li>
+<li><code>InstrumentParameter</code>：清理无用字段与注释</li>
 </ul>
-<h2 id="四、EOS-菜单与安全（mes-security）"><a href="#四、EOS-菜单与安全（mes-security）" class="headerlink" title="四、EOS 菜单与安全（mes-security）"></a>四、EOS 菜单与安全（mes-security）</h2><ul>
-<li>EOS 菜单 URL 刷新：仅改写 <code>.html</code>，跳过 jt-web hash 路由</li>
-<li>补充 <code>EosMenuTypeHelper</code> 与相关单测</li>
-</ul>
-<h2 id="五、文档"><a href="#五、文档" class="headerlink" title="五、文档"></a>五、文档</h2><ul>
-<li>报表定时操作手册（md &#x2F; docx + 截图）</li>
-<li>新增《JSON 请求体传输加密说明》</li>
+<h2 id="四、平台与文档杂项"><a href="#四、平台与文档杂项" class="headerlink" title="四、平台与文档杂项"></a>四、平台与文档杂项</h2><ul>
+<li>多子应用补齐 <code>spring.jackson</code> 时间格式；<code>SysRole</code> &#x2F; <code>SysUser</code> 等实体 <code>createTime</code> 显式 JSON 格式</li>
+<li>Docx 模板 <code>sortOrder</code> 处理修正</li>
+<li>本地开发：STS &#x2F; Nginx 文档整理、<code>/mes/</code> location 说明；API Key 占位改为 <code>local-no-key</code>；去掉无用 <code>hc4j-intf</code> 依赖</li>
 </ul>
 <h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
 <thead>
@@ -6761,19 +6758,19 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>周一</td>
-<td>ISYS SDK &#x2F; TSDB 反编译参考合入；LIMS 样品名可空</td>
-</tr>
-<tr>
-<td>周二</td>
-<td>EOS 菜单 URL；多应用依赖与日志拆分；nginx PDF；报表手册</td>
-</tr>
-<tr>
 <td>周三</td>
-<td>build-all 脚本整理；传输加密说明文档</td>
+<td>PI wrapper 与 Comm Int 合入；Jackson &#x2F; Docx &#x2F; 本地文档</td>
+</tr>
+<tr>
+<td>周四</td>
+<td>批量快照、字符串点、PI 文档与 Instrument 清理</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>InstrumentResult 文档化与废弃收敛</td>
 </tr>
 </tbody></table>
-<p>一句话：把多应用拆分从依赖与日志侧再推进一步，同时把 ISYS SDK 与 LIMS&#x2F;菜单边界问题收干净。</p>
+<p>一句话：把 PI 原生能力接到 Java RMI 链路上，同时把工艺侧实时库「通讯是否断了」做成可查的 Comm Int 能力。</p>
 ]]></content>
       <categories>
         <category>日志</category>
@@ -6783,8 +6780,8 @@
         <tag>MES</tag>
         <tag>周报</tag>
         <tag>mes-rtdb</tag>
-        <tag>mes-web</tag>
-        <tag>mes-security</tag>
+        <tag>mes-factory</tag>
+        <tag>PI</tag>
       </tags>
   </entry>
   <entry>
@@ -6849,29 +6846,32 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 41 周工作小结</title>
-    <url>/2026/10/10/mes-weekly-2026-w41/</url>
-    <content><![CDATA[<img src="/2026/10/10/mes-weekly-2026-w41/cover.png" class="">
+    <title>MES 2026 年第 40 周工作小结</title>
+    <url>/2026/09/30/mes-weekly-2026-w40/</url>
+    <content><![CDATA[<img src="/2026/09/30/mes-weekly-2026-w40/cover.png" class="">
 
-<p>本周（10&#x2F;6–10&#x2F;10，master 约 <strong>18 次提交</strong>）主线是 <strong>PI API（piapi64）Java 封装</strong> 与 <strong>实时库通讯完整性（Comm Int）</strong>，并顺带统一 <strong>Jackson 时间格式</strong>、清理 IO 模型与本地开发文档。合入分支：<code>copilot/add-java-wrapper-for-piapi64</code>、<code>feature/rtdb-comm-int</code>。主力模块 <code>mes-rtdb</code>、<code>mes-factory</code>、<code>mes-process-*</code>。</p>
-<h2 id="一、PI-API-piapi64-Java-封装（mes-rtdb-pi）"><a href="#一、PI-API-piapi64-Java-封装（mes-rtdb-pi）" class="headerlink" title="一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）"></a>一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi）</h2><ul>
-<li>合入 <code>copilot/add-java-wrapper-for-piapi64</code>：JNA 对接 <code>piapi64</code> 原生库，经 RMI 对外提供快照等能力（<code>mes-rtdb-pi</code> &#x2F; <code>mes-rtdb-pi-core</code>）</li>
-<li>封装 <code>pisn_getsnapshots</code> <strong>批量读快照</strong>；完善快照取数错误处理</li>
-<li>支持 <strong>字符串点（string points）</strong>；补充 PI C API 参考与库加载测试文档</li>
+<p>本周（9&#x2F;28–9&#x2F;30，约 <strong>17 次提交</strong>）主线是 <strong>多应用拆分落地</strong> 与 <strong>RTDB &#x2F; ISYS SDK</strong>，并修正 <strong>LIMS 位号</strong>、<strong>EOS 菜单 URL</strong>。合入分支主要包括：<code>wip/tsdb-sdk-decompiled</code>、<code>feature/lims-tag-optional-sample-name</code>、<code>feat/mes-app</code>。主力模块 <code>mes-web</code>、<code>mes-factory</code>、<code>mes-rtdb</code>、<code>mes-security</code>、<code>mes-report</code>。</p>
+<h2 id="一、实时库-ISYS-SDK（mes-rtdb）"><a href="#一、实时库-ISYS-SDK（mes-rtdb）" class="headerlink" title="一、实时库 &#x2F; ISYS SDK（mes-rtdb）"></a>一、实时库 &#x2F; ISYS SDK（mes-rtdb）</h2><ul>
+<li>合入 <code>wip/tsdb-sdk-decompiled</code>，沉淀 TSDB SDK 反编译参考</li>
+<li>新增 <strong>ISYS SDK</strong> 接入：独立端口与上下文、Nginx 代理、监控相关配置与文档</li>
+<li>完善 ISYS SDK 与多应用说明文档</li>
 </ul>
-<h2 id="二、实时库通讯完整性-Comm-Int（mes-rtdb-process）"><a href="#二、实时库通讯完整性-Comm-Int（mes-rtdb-process）" class="headerlink" title="二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）"></a>二、实时库通讯完整性 Comm Int（mes-rtdb &#x2F; process）</h2><ul>
-<li>合入 <code>feature/rtdb-comm-int</code>：工艺卡 &#x2F; 自控 &#x2F; 联锁侧通讯完整性实体、服务、任务与前端列表页</li>
-<li>数据源侧增强 <strong>质量位校验</strong> 与空值处理；新增 <code>RtdbMissTracker</code> 及单测</li>
-<li>配套 SQL：<code>doc/sql/process_rtdb_comm_int.sql</code></li>
+<h2 id="二、多应用拆分与基础设施（mes-web-scripts）"><a href="#二、多应用拆分与基础设施（mes-web-scripts）" class="headerlink" title="二、多应用拆分与基础设施（mes-web &#x2F; scripts）"></a>二、多应用拆分与基础设施（mes-web &#x2F; scripts）</h2><ul>
+<li>应用拆分后 <strong>日志文件按应用拆分</strong>；补充 <code>mes-utils</code> &#x2F; <code>mes-chart</code> &#x2F; <code>mes-message-eos</code> 等依赖</li>
+<li>Nginx 兼容历史 PDF 路径；清理部分测试子工程</li>
+<li>整理 <code>scripts/build-all</code> 目录处理与错误管理</li>
 </ul>
-<h2 id="三、IO-模型整理（InstrumentResult-Parameter）"><a href="#三、IO-模型整理（InstrumentResult-Parameter）" class="headerlink" title="三、IO 模型整理（InstrumentResult &#x2F; Parameter）"></a>三、IO 模型整理（InstrumentResult &#x2F; Parameter）</h2><ul>
-<li><code>InstrumentResult</code>：补文档、收敛旧方法并标废弃，配合数据源改造</li>
-<li><code>InstrumentParameter</code>：清理无用字段与注释</li>
+<h2 id="三、LIMS-位号（mes-factory）"><a href="#三、LIMS-位号（mes-factory）" class="headerlink" title="三、LIMS 位号（mes-factory）"></a>三、LIMS 位号（mes-factory）</h2><ul>
+<li>样品名可空：导入 DTO、位号生成与取数逻辑同步调整，并更新说明与单测</li>
+<li>合入 <code>feature/lims-tag-optional-sample-name</code></li>
 </ul>
-<h2 id="四、平台与文档杂项"><a href="#四、平台与文档杂项" class="headerlink" title="四、平台与文档杂项"></a>四、平台与文档杂项</h2><ul>
-<li>多子应用补齐 <code>spring.jackson</code> 时间格式；<code>SysRole</code> &#x2F; <code>SysUser</code> 等实体 <code>createTime</code> 显式 JSON 格式</li>
-<li>Docx 模板 <code>sortOrder</code> 处理修正</li>
-<li>本地开发：STS &#x2F; Nginx 文档整理、<code>/mes/</code> location 说明；API Key 占位改为 <code>local-no-key</code>；去掉无用 <code>hc4j-intf</code> 依赖</li>
+<h2 id="四、EOS-菜单与安全（mes-security）"><a href="#四、EOS-菜单与安全（mes-security）" class="headerlink" title="四、EOS 菜单与安全（mes-security）"></a>四、EOS 菜单与安全（mes-security）</h2><ul>
+<li>EOS 菜单 URL 刷新：仅改写 <code>.html</code>，跳过 jt-web hash 路由</li>
+<li>补充 <code>EosMenuTypeHelper</code> 与相关单测</li>
+</ul>
+<h2 id="五、文档"><a href="#五、文档" class="headerlink" title="五、文档"></a>五、文档</h2><ul>
+<li>报表定时操作手册（md &#x2F; docx + 截图）</li>
+<li>新增《JSON 请求体传输加密说明》</li>
 </ul>
 <h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
 <thead>
@@ -6881,19 +6881,19 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>周一</td>
+<td>ISYS SDK &#x2F; TSDB 反编译参考合入；LIMS 样品名可空</td>
+</tr>
+<tr>
+<td>周二</td>
+<td>EOS 菜单 URL；多应用依赖与日志拆分；nginx PDF；报表手册</td>
+</tr>
+<tr>
 <td>周三</td>
-<td>PI wrapper 与 Comm Int 合入；Jackson &#x2F; Docx &#x2F; 本地文档</td>
-</tr>
-<tr>
-<td>周四</td>
-<td>批量快照、字符串点、PI 文档与 Instrument 清理</td>
-</tr>
-<tr>
-<td>周五</td>
-<td>InstrumentResult 文档化与废弃收敛</td>
+<td>build-all 脚本整理；传输加密说明文档</td>
 </tr>
 </tbody></table>
-<p>一句话：把 PI 原生能力接到 Java RMI 链路上，同时把工艺侧实时库「通讯是否断了」做成可查的 Comm Int 能力。</p>
+<p>一句话：把多应用拆分从依赖与日志侧再推进一步，同时把 ISYS SDK 与 LIMS&#x2F;菜单边界问题收干净。</p>
 ]]></content>
       <categories>
         <category>日志</category>
@@ -6903,8 +6903,8 @@
         <tag>MES</tag>
         <tag>周报</tag>
         <tag>mes-rtdb</tag>
-        <tag>mes-factory</tag>
-        <tag>PI</tag>
+        <tag>mes-web</tag>
+        <tag>mes-security</tag>
       </tags>
   </entry>
   <entry>
@@ -7063,73 +7063,6 @@
       </tags>
   </entry>
   <entry>
-    <title>MES 2026 年第 44 周工作小结</title>
-    <url>/2026/10/30/mes-weekly-2026-w44/</url>
-    <content><![CDATA[<img src="/2026/10/30/mes-weekly-2026-w44/cover.png" class="">
-
-<p>本周（10&#x2F;26–10&#x2F;30，约 <strong>37</strong> 条提交）主线从「流程设计器」切到「小指标公式能力」和「在线操作说明」铺开：周一重构类别树，周二把班组&#x2F;日&#x2F;月取数与公式编辑器一口气补齐，周三到周五把手册机制接到计划&#x2F;报表&#x2F;小指标&#x2F;计量多个模块，周五同时推进 <code>eos-nwf</code> 安装向导与联锁 AI 图表。文件改动触达面仍以 <code>mes-workflow</code>、<code>mes-core</code>、<code>mes-measure</code>、<code>mes-web</code>、<code>mes-ai</code> 等为主。</p>
-<h2 id="一、小指标公式编辑器（本周主战场）"><a href="#一、小指标公式编辑器（本周主战场）" class="headerlink" title="一、小指标公式编辑器（本周主战场）"></a>一、小指标公式编辑器（本周主战场）</h2><p>电厂小指标本周把「能配什么公式」往前推了一大截，编辑器与后端解析一起改：</p>
-<ul>
-<li>支持班组 &#x2F; 日 &#x2F; 月取数公式，复用既有 DB 解析链路</li>
-<li>公式编辑器补齐班组、仪表、条件值类型与级联选择；日&#x2F;月口径展示完整仪表取值类型</li>
-<li>W 条件支持班次口径；仪表页增加计算符号列并补齐比较符</li>
-<li>修正表元数据加载为空、编辑表单布局与初始化报错；条件值级联的侧线取值与响应式预置</li>
-<li>文档与样例同步：按口径显示说明，明确统一入口对 <code>DD</code> &#x2F; <code>if</code> 的支持边界</li>
-<li>周四再加一层：公式编辑器支持 <strong>LIMS 取数</strong>，补齐 mesdata 脚本；Shiro &#x2F; 拦截器为 LIMS API 放开匿名访问</li>
-</ul>
-<p>单位树也改名为类别树（<code>category tree</code>），和页面语义对齐。</p>
-<h2 id="二、在线操作说明机制铺开"><a href="#二、在线操作说明机制铺开" class="headerlink" title="二、在线操作说明机制铺开"></a>二、在线操作说明机制铺开</h2><p>「页面右上角能点帮助」继续从试点变成多模块标配：</p>
-<ul>
-<li><strong>计划</strong>：计划范围 JHFW 页面增加操作说明文档与帮助按钮</li>
-<li><strong>报表</strong>：报表模块 7 个页面接入在线操作说明</li>
-<li><strong>小指标</strong>：电厂小指标 7 个页面接入；顺带去掉旧 <code>pi-guide</code> 上多余的帮助按钮</li>
-<li><strong>计量</strong>：新增计量管理在线手册（6 篇文档 + 9 张截图），并为 15 个计量页面加上使用说明按钮</li>
-<li><code>ManualController</code> 支持多级 <code>docId</code> 与资源路径，方便手册按目录组织</li>
-</ul>
-<h2 id="三、eos-nwf-与安装向导"><a href="#三、eos-nwf-与安装向导" class="headerlink" title="三、eos-nwf 与安装向导"></a>三、eos-nwf 与安装向导</h2><p>独立前端 <code>eos-nwf-web</code> 本周继续打磨部署与交互：</p>
-<ul>
-<li>安装向导按系统库自动建角色权限表，减少手工灌库</li>
-<li>首页左侧导航支持收缩为图标栏，1366 窄屏更省空间</li>
-<li><code>eos2</code> profile 的 Redis 改为连接本机，方便本机联调</li>
-</ul>
-<h2 id="四、AI-联锁与其它支线"><a href="#四、AI-联锁与其它支线" class="headerlink" title="四、AI 联锁与其它支线"></a>四、AI 联锁与其它支线</h2><ul>
-<li><code>mes-ai</code>：联锁多日合计经 <code>chart_from_tool</code> 自动附每日趋势图，合计结果旁能直接看走势</li>
-<li>应用日志目录切换（<code>logfile</code>），排查多实例日志更方便</li>
-<li>树组件 base URL 改为 IP 占位配置，部署时少改死地址</li>
-</ul>
-<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
-<thead>
-<tr>
-<th>日期</th>
-<th>10&#x2F;26 一</th>
-<th>10&#x2F;27 二</th>
-<th>10&#x2F;28 三</th>
-<th>10&#x2F;29 四</th>
-<th>10&#x2F;30 五</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>侧重</td>
-<td>小指标单位树→类别树</td>
-<td>班组&#x2F;日&#x2F;月公式、编辑器类型与文档大修</td>
-<td>报表&#x2F;计划手册、日志目录切换</td>
-<td>LIMS 取数、小指标手册、多级 docId</td>
-<td>计量手册、eos-nwf 向导&#x2F;导航、联锁趋势图</td>
-</tr>
-</tbody></table>
-<p>一句话：小指标先把「公式能配全、说明写清楚」做实，再把在线手册铺到计划&#x2F;报表&#x2F;计量，周五顺手把 eos-nwf 安装与联锁图表补上。</p>
-<p>下周待办：小指标公式在现场口径上继续回归（班次 &#x2F; LIMS &#x2F; 条件值级联），手册继续按模块补齐截图与入口；eos-nwf 安装向导与角色权限在目标库走通一遍。</p>
-]]></content>
-      <tags>
-        <tag>工作小结</tag>
-        <tag>MES</tag>
-        <tag>周报</tag>
-        <tag>eos-nwf</tag>
-        <tag>mes-indicator</tag>
-        <tag>mes-manual</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>MES 2026 年第 45 周工作小结</title>
     <url>/2026/11/07/mes-weekly-2026-w45/</url>
     <content><![CDATA[<img src="/2026/11/07/mes-weekly-2026-w45/cover.png" class="">
@@ -7210,6 +7143,73 @@
         <tag>eos-document-design</tag>
         <tag>jqgrid-fork</tag>
         <tag>supos-isys</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 2026 年第 44 周工作小结</title>
+    <url>/2026/10/30/mes-weekly-2026-w44/</url>
+    <content><![CDATA[<img src="/2026/10/30/mes-weekly-2026-w44/cover.png" class="">
+
+<p>本周（10&#x2F;26–10&#x2F;30，约 <strong>37</strong> 条提交）主线从「流程设计器」切到「小指标公式能力」和「在线操作说明」铺开：周一重构类别树，周二把班组&#x2F;日&#x2F;月取数与公式编辑器一口气补齐，周三到周五把手册机制接到计划&#x2F;报表&#x2F;小指标&#x2F;计量多个模块，周五同时推进 <code>eos-nwf</code> 安装向导与联锁 AI 图表。文件改动触达面仍以 <code>mes-workflow</code>、<code>mes-core</code>、<code>mes-measure</code>、<code>mes-web</code>、<code>mes-ai</code> 等为主。</p>
+<h2 id="一、小指标公式编辑器（本周主战场）"><a href="#一、小指标公式编辑器（本周主战场）" class="headerlink" title="一、小指标公式编辑器（本周主战场）"></a>一、小指标公式编辑器（本周主战场）</h2><p>电厂小指标本周把「能配什么公式」往前推了一大截，编辑器与后端解析一起改：</p>
+<ul>
+<li>支持班组 &#x2F; 日 &#x2F; 月取数公式，复用既有 DB 解析链路</li>
+<li>公式编辑器补齐班组、仪表、条件值类型与级联选择；日&#x2F;月口径展示完整仪表取值类型</li>
+<li>W 条件支持班次口径；仪表页增加计算符号列并补齐比较符</li>
+<li>修正表元数据加载为空、编辑表单布局与初始化报错；条件值级联的侧线取值与响应式预置</li>
+<li>文档与样例同步：按口径显示说明，明确统一入口对 <code>DD</code> &#x2F; <code>if</code> 的支持边界</li>
+<li>周四再加一层：公式编辑器支持 <strong>LIMS 取数</strong>，补齐 mesdata 脚本；Shiro &#x2F; 拦截器为 LIMS API 放开匿名访问</li>
+</ul>
+<p>单位树也改名为类别树（<code>category tree</code>），和页面语义对齐。</p>
+<h2 id="二、在线操作说明机制铺开"><a href="#二、在线操作说明机制铺开" class="headerlink" title="二、在线操作说明机制铺开"></a>二、在线操作说明机制铺开</h2><p>「页面右上角能点帮助」继续从试点变成多模块标配：</p>
+<ul>
+<li><strong>计划</strong>：计划范围 JHFW 页面增加操作说明文档与帮助按钮</li>
+<li><strong>报表</strong>：报表模块 7 个页面接入在线操作说明</li>
+<li><strong>小指标</strong>：电厂小指标 7 个页面接入；顺带去掉旧 <code>pi-guide</code> 上多余的帮助按钮</li>
+<li><strong>计量</strong>：新增计量管理在线手册（6 篇文档 + 9 张截图），并为 15 个计量页面加上使用说明按钮</li>
+<li><code>ManualController</code> 支持多级 <code>docId</code> 与资源路径，方便手册按目录组织</li>
+</ul>
+<h2 id="三、eos-nwf-与安装向导"><a href="#三、eos-nwf-与安装向导" class="headerlink" title="三、eos-nwf 与安装向导"></a>三、eos-nwf 与安装向导</h2><p>独立前端 <code>eos-nwf-web</code> 本周继续打磨部署与交互：</p>
+<ul>
+<li>安装向导按系统库自动建角色权限表，减少手工灌库</li>
+<li>首页左侧导航支持收缩为图标栏，1366 窄屏更省空间</li>
+<li><code>eos2</code> profile 的 Redis 改为连接本机，方便本机联调</li>
+</ul>
+<h2 id="四、AI-联锁与其它支线"><a href="#四、AI-联锁与其它支线" class="headerlink" title="四、AI 联锁与其它支线"></a>四、AI 联锁与其它支线</h2><ul>
+<li><code>mes-ai</code>：联锁多日合计经 <code>chart_from_tool</code> 自动附每日趋势图，合计结果旁能直接看走势</li>
+<li>应用日志目录切换（<code>logfile</code>），排查多实例日志更方便</li>
+<li>树组件 base URL 改为 IP 占位配置，部署时少改死地址</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>10&#x2F;26 一</th>
+<th>10&#x2F;27 二</th>
+<th>10&#x2F;28 三</th>
+<th>10&#x2F;29 四</th>
+<th>10&#x2F;30 五</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧重</td>
+<td>小指标单位树→类别树</td>
+<td>班组&#x2F;日&#x2F;月公式、编辑器类型与文档大修</td>
+<td>报表&#x2F;计划手册、日志目录切换</td>
+<td>LIMS 取数、小指标手册、多级 docId</td>
+<td>计量手册、eos-nwf 向导&#x2F;导航、联锁趋势图</td>
+</tr>
+</tbody></table>
+<p>一句话：小指标先把「公式能配全、说明写清楚」做实，再把在线手册铺到计划&#x2F;报表&#x2F;计量，周五顺手把 eos-nwf 安装与联锁图表补上。</p>
+<p>下周待办：小指标公式在现场口径上继续回归（班次 &#x2F; LIMS &#x2F; 条件值级联），手册继续按模块补齐截图与入口；eos-nwf 安装向导与角色权限在目标库走通一遍。</p>
+]]></content>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>周报</tag>
+        <tag>eos-nwf</tag>
+        <tag>mes-indicator</tag>
+        <tag>mes-manual</tag>
       </tags>
   </entry>
   <entry>
@@ -7459,6 +7459,84 @@
         <tag>周报</tag>
         <tag>工作流</tag>
         <tag>智能体</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MES 本周工作小结（2026-12-14 ~ 12-19）</title>
+    <url>/2026/12/19/mes-weekly-2026-w51/</url>
+    <content><![CDATA[<img src="/2026/12/19/mes-weekly-2026-w51/cover.png" class="">
+
+<p>本周（12&#x2F;14–12&#x2F;19）共 26 次提交（含 6 次合并），触及 213 个文件，+14,425 &#x2F; −7,871 行；合入 4 个功能分支：<code>feature/eos-user-auth</code>、<code>feature/eos-ssoserver-demo</code>、<code>feature/opc-dcom-setup-script</code>、<code>feature/mes-message-instant-message</code>。主线是 <strong>EOS 统一认证接入</strong> 与 <strong>计划版式导出</strong> 两条，兼顾报表模版、消息推送与前端控件升级；主力模块为 <code>mes-core</code>、<code>mes-workflow</code>、<code>mes-web</code>、<code>mes-measure</code>、<code>mes-plan</code>。</p>
+<h2 id="一、EOS-统一认证接入（mes-core-mes-security）"><a href="#一、EOS-统一认证接入（mes-core-mes-security）" class="headerlink" title="一、EOS 统一认证接入（mes-core &#x2F; mes-security）"></a>一、EOS 统一认证接入（mes-core &#x2F; mes-security）</h2><ul>
+<li><strong>认证客户端落地</strong>：新增 <code>EosAuthServiceClient</code> 并接入 Shiro 登录链，补齐 <code>eos</code> 配置项与单元测试（99df33734）。</li>
+<li><strong>穿透 TrustIP 校验</strong>：EOS SSOServer 认证请求追加 <code>X-Forwarded-For</code> 请求头，解决网关转发后源 IP 丢失导致的校验失败（9653049a8）。</li>
+<li><strong>兼容与跳转</strong>：兼容 SSOServer 返回的非标准 <code>Content-Type</code>；菜单链接追加 <code>userid</code> 参数，保证单点跳转后身份一致（28dd09840）。</li>
+<li><strong>权限树修正</strong>：EOS 权限树过滤隐藏节点时，连同其全部后代节点一并过滤，避免出现「父节点不可见、子菜单仍可见」的悬挂节点（7a9623c12）。</li>
+<li><strong>联调 demo</strong>：提交 SSOServer 集成 EOS 的示例程序（3091a8016）；<code>eos2</code> 环境认证模式先由 ssoserver 切换验证后改回 db（ba65e2530）。</li>
+<li>配套分支 <code>feature/dispatching-eos-workflow</code> 目前仅在分支上保留构建分支同步，尚未合入 <code>master</code>。</li>
+</ul>
+<h2 id="二、计划范围版式（mes-plan）"><a href="#二、计划范围版式（mes-plan）" class="headerlink" title="二、计划范围版式（mes-plan）"></a>二、计划范围版式（mes-plan）</h2><ul>
+<li><strong>版式建模</strong>：新增计划范围版式（plan scope layout）的 view 与 controller（ea8d5bf1f）。</li>
+<li><strong>预览与导出</strong>：版式支持在线预览与导出（eeb2d3523）；计划数据表导出由固定列改为按版式导出，并完善 Excel 版式细节（c05162c99）。</li>
+<li><strong>并排输出</strong>：导出支持每行 N 块并排，贴合现场纸质表单的排版习惯（4be736e4f）。</li>
+</ul>
+<h2 id="三、报表与诊断（mes-report）"><a href="#三、报表与诊断（mes-report）" class="headerlink" title="三、报表与诊断（mes-report）"></a>三、报表与诊断（mes-report）</h2><ul>
+<li><strong>装置代码变量</strong>：报表模版支持配置装置代码 <code>ZZBM</code>，批注中可通过 <code>$&#123;zzbm&#125;</code> 直接引用（47e34f231）。</li>
+<li><strong>日志上下文统一</strong>：<code>RptReportServiceImpl</code> 统一日志与异常上下文，排查问题时能快速定位到具体报表与参数（7674930b0）。</li>
+<li><strong>滚动日志诊断</strong>：logback 增加 <code>OnConsoleStatusListener</code>，用于观察滚动 rename 失败的原因（d6f8b6fb5）。</li>
+</ul>
+<h2 id="四、业务功能与基础设施"><a href="#四、业务功能与基础设施" class="headerlink" title="四、业务功能与基础设施"></a>四、业务功能与基础设施</h2><ul>
+<li><strong>消息推送</strong>：在线消息双写 EOS 待推送队列 <code>InstantMessage</code>，为后续统一推送做准备（31c85d80a）。</li>
+<li><strong>工作流表达式向导</strong>：支持英文字段名与系统列 <code>DjLsh</code>；<code>PDWebUrl</code> 改为根相对路径，避免换域名&#x2F;换上下文路径后跳转失效（c34b4f07a）。</li>
+<li><strong>船舶资料</strong>：附件支持多文件批量上传（04e64bafb）。</li>
+<li><strong>计量种子数据</strong>：新增 1931 工厂管理计量 &#x2F; 期间计量种子数据 SQL（9cd0f9dc3）。</li>
+<li><strong>前端控件升级</strong>：用 <code>bootstrap-datetimepicker</code> 替换遗留的 My97DatePicker（8504e12e5）。</li>
+<li><strong>打包与安全</strong>：正式打包时 <code>mes-report-web</code>、<code>mes-platform-web</code> 仅保留 <code>application-eos.yml</code>（5b586a116）；<code>.gitignore</code> 忽略 OPC&#x2F;DCOM 一键脚本的本地凭据配置文件（c500fe98f）。</li>
+</ul>
+<h2 id="节奏"><a href="#节奏" class="headerlink" title="节奏"></a>节奏</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主要产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12-14</td>
+<td>日期控件替换</td>
+</tr>
+<tr>
+<td>12-15</td>
+<td>船舶资料批量上传</td>
+</tr>
+<tr>
+<td>12-16</td>
+<td>计划范围版式 view&#x2F;controller、EOS 权限树修复、报表日志统一、打包裁剪</td>
+</tr>
+<tr>
+<td>12-17</td>
+<td>EOS 认证客户端 + TrustIP 头、计划版式导出、报表 <code>$&#123;zzbm&#125;</code></td>
+</tr>
+<tr>
+<td>12-18</td>
+<td>SSOServer demo、Content-Type 兼容、计量种子 SQL、gitignore</td>
+</tr>
+<tr>
+<td>12-19</td>
+<td>在线消息双写 EOS 队列、表达式向导增强、eos2 认证模式回调</td>
+</tr>
+</tbody></table>
+<p>一句话总结：本周以 <strong>EOS 统一认证接入</strong> 与 <strong>计划版式导出</strong> 为两条主线，把认证链路从「能登」推进到「稳定登、能联调」，同时完成报表模版变量、消息双写与一批打包&#x2F;安全收口。</p>
+]]></content>
+      <categories>
+        <category>日志</category>
+      </categories>
+      <tags>
+        <tag>工作小结</tag>
+        <tag>MES</tag>
+        <tag>EOS</tag>
+        <tag>周报</tag>
+        <tag>认证</tag>
+        <tag>计划版式</tag>
       </tags>
   </entry>
   <entry>
@@ -7806,6 +7884,89 @@
       </tags>
   </entry>
   <entry>
+    <title>同样写着 48GB，T480 和 MacBook、RTX Spark 差多少钱</title>
+    <url>/2026/10/17/t480-48g-vs-mac-rtx-spark/</url>
+    <content><![CDATA[<img src="/2026/10/17/t480-48g-vs-mac-rtx-spark/cover.svg" class="">
+
+<p>手里这台是联想 ThinkPad T480（20L6Z3TGUS），CPU 是 i5-8250U。任务管理器里大约 48GB，拆开是两条：32GB（RMSA3330ME88HCF-3200）加 16GB（RMSA3300MH78HBF-2666），实际都跑在 2400。今天拿「同样 48GB」去对 MacBook Pro 和刚开卖的 RTX Spark 笔记本，比的是标价，不是跑分。</p>
+<p>价格取 2026-10-17 能公开核对到的国内渠道。促销会变，下面每一行都标了出处。</p>
+<h2 id="三台机器"><a href="#三台机器" class="headerlink" title="三台机器"></a>三台机器</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>这台 T480</th>
+<th>MacBook Pro 14（M5 Pro）</th>
+<th>Surface Laptop Ultra（RTX Spark）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内存</td>
+<td>48GB DDR4-2400，两条可换（32+16）</td>
+<td>48GB 统一内存，焊死</td>
+<td>48GB LPDDR5X 统一内存，焊死</td>
+</tr>
+<tr>
+<td>处理器</td>
+<td>i5-8250U，4 核 8 线程，15W</td>
+<td>M5 Pro，公开在售的 48GB&#x2F;1TB 是 15 核 CPU + 16 核 GPU</td>
+<td>RTX Spark N1X 满血，20 核 CPU，GPU 6144 CUDA</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>本机另算，二手常见 256GB&#x2F;512GB</td>
+<td>1TB</td>
+<td>1TB</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>Windows 11 企业版</td>
+<td>macOS</td>
+<td>Windows 11 专业版</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>见下，重置大约三千到五千</td>
+<td>京东活动价 27874，国补后 26374</td>
+<td>京东&#x2F;官网 33188；商用版 33588</td>
+</tr>
+</tbody></table>
+<p>Mac 这一行来自什么值得买 2026-09-24 的京东自营记录：14 英寸 M5 Pro、48GB+1TB、深空黑，活动价 27874 元，国家补贴 1500 元后 26374 元。苹果 2026-03 新闻稿里，M5 Pro 14 英寸起售价是 17999 元，那是入门内存，不是 48GB。</p>
+<p>RTX Spark 这一行来自芯硬件 2026-10-17 对京东自营和官网的汇总。同为 48GB、1TB、20 核的 Surface Laptop Ultra 消费版是 33188 元（夜幕色、Windows 11 专业版），商用版 33588 元。华硕、联想、微星同一天也有 RTX Spark，但公开价要么是 32GB（ProArt P14，20 核 + 1TB，18999 元），要么直接跳到 64GB、128GB，没有另一条干净的 48GB 标价，所以表里只用 Surface。</p>
+<h2 id="T480-这一列怎么算"><a href="#T480-这一列怎么算" class="headerlink" title="T480 这一列怎么算"></a>T480 这一列怎么算</h2><p>没有给这台机器单独的成交价，用的是重置成本，不是当年买内存的发票。</p>
+<p>裸机按 2026 年闲鱼个人直卖：i5-8250U、8GB、256GB、成色好的大约 850–1300 元；带质保的翻新商家大约 1500 元上下（什么值得买对闲鱼和知乎报价的整理）。这台已经是 48GB，裸机行情不含这两根条。</p>
+<p>内存按现在重买。2026 年 DDR4 不便宜：台湾零售里 Crucial DDR4-3200 32GB 笔记本条约新台币 9090 元，大约人民币 2000 元出头；大陆有铨兴同规格挂 1599 元。16GB 按容量粗算大约一半。两条一起，大约 2400–3200 元。加上裸机，凑出一台同样 48GB 的 T480，大约 3400–4700 元。下面对比取中间，按 4000 元。</p>
+<p>这是估算。内存一周一个价，闲鱼成色差一截价也差一截。</p>
+<h2 id="差几倍"><a href="#差几倍" class="headerlink" title="差几倍"></a>差几倍</h2><p>按 4000 元重置：</p>
+<ul>
+<li>MacBook Pro 14，48GB&#x2F;1TB，国补后 26374 元，大约 <strong>6.6 倍</strong>。不吃补贴按 27874 元，大约 7 倍。</li>
+<li>Surface Laptop Ultra，48GB&#x2F;1TB，33188 元，大约 <strong>8.3 倍</strong>。商用版 33588 元，差不多。</li>
+</ul>
+<p>只拿裸机行情 1200 元去比，会算出二十多倍。那一列把已经插在主板上的 48GB 当成零成本，2026 年不算数。贵的是内存条，不是 2018 年的模具。</p>
+<p>反过来说，48GB 这个数字在三台机器上不是同一种东西。</p>
+<p>T480 是双通道 DDR4-2400，带宽大约 38GB&#x2F;s，槽子还在，坏了能换。Mac 的 48GB 是统一内存，CPU 和 GPU 共用，不能加。RTX Spark 的 48GB 是 256-bit LPDDR5X，芯硬件写的峰值带宽 300GB&#x2F;s，另外还有 CPU 和 GPU 之间 600GB&#x2F;s 的 NVLink-C2C；满血版标称 FP4 约 1 PFLOPS，用来本地跑大模型。同样四个字，一个是办公内存，一个是显存。</p>
+<h2 id="这笔钱买到什么"><a href="#这笔钱买到什么" class="headerlink" title="这笔钱买到什么"></a>这笔钱买到什么</h2><p>T480 继续用，买的是键盘、双电池、接口和能自己换件。i5-8250U 在 Windows 11 上写代码、开浏览器够用，本地大模型和剪 4K 不是它的活。C 盘满、常驻太多，会比 CPU 更先让人觉得卡。</p>
+<p>26374 元的 MacBook，买的是续航、屏幕、系统和一块能当显存用的 48GB。它不是「内存多 48GB 的 T480」。</p>
+<p>33188 元的 Surface，买的是 20 核 Arm CPU 加 6144 个 CUDA 核心，内存带宽比这台 T480 高一个数量级。48GB 在这里是入门档：同系列 128GB 的 Surface 到 48388 元，华硕 ProArt P14 的 128GB 是 35999 元。</p>
+<p>所以这台机器现在的位置很具体。内存容量已经和两万六的 Mac、三万三的 RTX Spark 写在同一行；处理器和带宽不在同一行。差出去的五六倍到八倍，是芯片和焊死的高速内存，不是多出来的那几十 GB。</p>
+<h2 id="出处"><a href="#出处" class="headerlink" title="出处"></a>出处</h2><ul>
+<li>本机配置：2026-10-17 在这台 T480 上读的内存条和 CPU</li>
+<li>T480 二手行情：<a href="https://post.smzdm.com/p/a4qpldn8/">内存涨价后的老商务本</a>，<a href="https://post.smzdm.com/p/anv30792/">T480 2026 行情</a></li>
+<li>DDR4-3200 32GB 笔记本条：<a href="https://biggo.com.tw/s/ddr4%203200%2032g%20%E7%AD%86%E8%A8%98">BigGo 台湾零售</a></li>
+<li>MacBook：<a href="https://www.smzdm.com/p/182905124/">什么值得买，2026-09-24</a>；<a href="https://www.apple.com.cn/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/">苹果新闻稿起售价</a></li>
+<li>RTX Spark：<a href="https://www.163.com/dy/article/L9EJGM2D0556OH4N.html">芯硬件，2026-10-17</a></li>
+</ul>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>ThinkPad</tag>
+        <tag>T480</tag>
+        <tag>MacBook</tag>
+        <tag>RTX Spark</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>采购订单（注文书）系统：从订单生成到到货验收的电子化流程</title>
     <url>/2026/10/24/purchase-order-workflow-zh/</url>
     <content><![CDATA[<img src="/2026/10/24/purchase-order-workflow-zh/cover.svg" class="">
@@ -8057,89 +8218,6 @@
       </tags>
   </entry>
   <entry>
-    <title>同样写着 48GB，T480 和 MacBook、RTX Spark 差多少钱</title>
-    <url>/2026/10/17/t480-48g-vs-mac-rtx-spark/</url>
-    <content><![CDATA[<img src="/2026/10/17/t480-48g-vs-mac-rtx-spark/cover.svg" class="">
-
-<p>手里这台是联想 ThinkPad T480（20L6Z3TGUS），CPU 是 i5-8250U。任务管理器里大约 48GB，拆开是两条：32GB（RMSA3330ME88HCF-3200）加 16GB（RMSA3300MH78HBF-2666），实际都跑在 2400。今天拿「同样 48GB」去对 MacBook Pro 和刚开卖的 RTX Spark 笔记本，比的是标价，不是跑分。</p>
-<p>价格取 2026-10-17 能公开核对到的国内渠道。促销会变，下面每一行都标了出处。</p>
-<h2 id="三台机器"><a href="#三台机器" class="headerlink" title="三台机器"></a>三台机器</h2><table>
-<thead>
-<tr>
-<th></th>
-<th>这台 T480</th>
-<th>MacBook Pro 14（M5 Pro）</th>
-<th>Surface Laptop Ultra（RTX Spark）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>内存</td>
-<td>48GB DDR4-2400，两条可换（32+16）</td>
-<td>48GB 统一内存，焊死</td>
-<td>48GB LPDDR5X 统一内存，焊死</td>
-</tr>
-<tr>
-<td>处理器</td>
-<td>i5-8250U，4 核 8 线程，15W</td>
-<td>M5 Pro，公开在售的 48GB&#x2F;1TB 是 15 核 CPU + 16 核 GPU</td>
-<td>RTX Spark N1X 满血，20 核 CPU，GPU 6144 CUDA</td>
-</tr>
-<tr>
-<td>存储</td>
-<td>本机另算，二手常见 256GB&#x2F;512GB</td>
-<td>1TB</td>
-<td>1TB</td>
-</tr>
-<tr>
-<td>系统</td>
-<td>Windows 11 企业版</td>
-<td>macOS</td>
-<td>Windows 11 专业版</td>
-</tr>
-<tr>
-<td>价格</td>
-<td>见下，重置大约三千到五千</td>
-<td>京东活动价 27874，国补后 26374</td>
-<td>京东&#x2F;官网 33188；商用版 33588</td>
-</tr>
-</tbody></table>
-<p>Mac 这一行来自什么值得买 2026-09-24 的京东自营记录：14 英寸 M5 Pro、48GB+1TB、深空黑，活动价 27874 元，国家补贴 1500 元后 26374 元。苹果 2026-03 新闻稿里，M5 Pro 14 英寸起售价是 17999 元，那是入门内存，不是 48GB。</p>
-<p>RTX Spark 这一行来自芯硬件 2026-10-17 对京东自营和官网的汇总。同为 48GB、1TB、20 核的 Surface Laptop Ultra 消费版是 33188 元（夜幕色、Windows 11 专业版），商用版 33588 元。华硕、联想、微星同一天也有 RTX Spark，但公开价要么是 32GB（ProArt P14，20 核 + 1TB，18999 元），要么直接跳到 64GB、128GB，没有另一条干净的 48GB 标价，所以表里只用 Surface。</p>
-<h2 id="T480-这一列怎么算"><a href="#T480-这一列怎么算" class="headerlink" title="T480 这一列怎么算"></a>T480 这一列怎么算</h2><p>没有给这台机器单独的成交价，用的是重置成本，不是当年买内存的发票。</p>
-<p>裸机按 2026 年闲鱼个人直卖：i5-8250U、8GB、256GB、成色好的大约 850–1300 元；带质保的翻新商家大约 1500 元上下（什么值得买对闲鱼和知乎报价的整理）。这台已经是 48GB，裸机行情不含这两根条。</p>
-<p>内存按现在重买。2026 年 DDR4 不便宜：台湾零售里 Crucial DDR4-3200 32GB 笔记本条约新台币 9090 元，大约人民币 2000 元出头；大陆有铨兴同规格挂 1599 元。16GB 按容量粗算大约一半。两条一起，大约 2400–3200 元。加上裸机，凑出一台同样 48GB 的 T480，大约 3400–4700 元。下面对比取中间，按 4000 元。</p>
-<p>这是估算。内存一周一个价，闲鱼成色差一截价也差一截。</p>
-<h2 id="差几倍"><a href="#差几倍" class="headerlink" title="差几倍"></a>差几倍</h2><p>按 4000 元重置：</p>
-<ul>
-<li>MacBook Pro 14，48GB&#x2F;1TB，国补后 26374 元，大约 <strong>6.6 倍</strong>。不吃补贴按 27874 元，大约 7 倍。</li>
-<li>Surface Laptop Ultra，48GB&#x2F;1TB，33188 元，大约 <strong>8.3 倍</strong>。商用版 33588 元，差不多。</li>
-</ul>
-<p>只拿裸机行情 1200 元去比，会算出二十多倍。那一列把已经插在主板上的 48GB 当成零成本，2026 年不算数。贵的是内存条，不是 2018 年的模具。</p>
-<p>反过来说，48GB 这个数字在三台机器上不是同一种东西。</p>
-<p>T480 是双通道 DDR4-2400，带宽大约 38GB&#x2F;s，槽子还在，坏了能换。Mac 的 48GB 是统一内存，CPU 和 GPU 共用，不能加。RTX Spark 的 48GB 是 256-bit LPDDR5X，芯硬件写的峰值带宽 300GB&#x2F;s，另外还有 CPU 和 GPU 之间 600GB&#x2F;s 的 NVLink-C2C；满血版标称 FP4 约 1 PFLOPS，用来本地跑大模型。同样四个字，一个是办公内存，一个是显存。</p>
-<h2 id="这笔钱买到什么"><a href="#这笔钱买到什么" class="headerlink" title="这笔钱买到什么"></a>这笔钱买到什么</h2><p>T480 继续用，买的是键盘、双电池、接口和能自己换件。i5-8250U 在 Windows 11 上写代码、开浏览器够用，本地大模型和剪 4K 不是它的活。C 盘满、常驻太多，会比 CPU 更先让人觉得卡。</p>
-<p>26374 元的 MacBook，买的是续航、屏幕、系统和一块能当显存用的 48GB。它不是「内存多 48GB 的 T480」。</p>
-<p>33188 元的 Surface，买的是 20 核 Arm CPU 加 6144 个 CUDA 核心，内存带宽比这台 T480 高一个数量级。48GB 在这里是入门档：同系列 128GB 的 Surface 到 48388 元，华硕 ProArt P14 的 128GB 是 35999 元。</p>
-<p>所以这台机器现在的位置很具体。内存容量已经和两万六的 Mac、三万三的 RTX Spark 写在同一行；处理器和带宽不在同一行。差出去的五六倍到八倍，是芯片和焊死的高速内存，不是多出来的那几十 GB。</p>
-<h2 id="出处"><a href="#出处" class="headerlink" title="出处"></a>出处</h2><ul>
-<li>本机配置：2026-10-17 在这台 T480 上读的内存条和 CPU</li>
-<li>T480 二手行情：<a href="https://post.smzdm.com/p/a4qpldn8/">内存涨价后的老商务本</a>，<a href="https://post.smzdm.com/p/anv30792/">T480 2026 行情</a></li>
-<li>DDR4-3200 32GB 笔记本条：<a href="https://biggo.com.tw/s/ddr4%203200%2032g%20%E7%AD%86%E8%A8%98">BigGo 台湾零售</a></li>
-<li>MacBook：<a href="https://www.smzdm.com/p/182905124/">什么值得买，2026-09-24</a>；<a href="https://www.apple.com.cn/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/">苹果新闻稿起售价</a></li>
-<li>RTX Spark：<a href="https://www.163.com/dy/article/L9EJGM2D0556OH4N.html">芯硬件，2026-10-17</a></li>
-</ul>
-]]></content>
-      <categories>
-        <category>技术</category>
-      </categories>
-      <tags>
-        <tag>ThinkPad</tag>
-        <tag>T480</tag>
-        <tag>MacBook</tag>
-        <tag>RTX Spark</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>在 Claude Code CLI 中使用 DeepSeek 作为模型</title>
     <url>/2026/03/15/use-deepseek-as-model-in-claude-code-cli/</url>
     <content><![CDATA[<img src="/2026/03/15/use-deepseek-as-model-in-claude-code-cli/cover.svg" class="">
@@ -8283,89 +8361,6 @@
       </categories>
   </entry>
   <entry>
-    <title>浙石化序</title>
-    <url>/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/</url>
-    <content><![CDATA[<img src="/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/cover.svg" class="">
-
-<p>浙东形胜，三衢古郡，舟山新府。襟东海而带杭湾，控岛链而引巨舶。物华天宝，原油映碧海之光;人杰地灵，工匠聚寰宇之智。雄州雾列，塔器参天;货积云屯，管道织地。时维仲夏，序属清和，掌舵人邀宾朋于鱼山，展宏图于海隅。群贤毕至，少长成集，观此化工新城，敢竭鄙诚，恭疏短引。<br>若夫巨浸茫茫，沧波浩荡。昔者荒礁寂寥，渔火零星;今朝钢构峥，银灯璀璨。削峰填壑，六载功成;跨海连洲，百里势就。银罐如林，贮寰球之黑金;铁轨似弦，奏工业之强音。裂解装置耸若剑阁，催化高塔峻比雷峰。火炬凌雪，夜燃不灭之<br>炬;码头枕浪，朝发万吨之舟。<br>至若生产之盛，则见管道蟠空，银蛇舞壑;仪表星罗，明眸察微。中央控室，决胜千里之外;智能系统，运筹方寸之间。<br>原油分馏，轻质化而为汽柴;分子重构，烯烃聚而成塑胶。芳烃织锦衣之梦，PX解化纤之渴。硫黄变废为宝，尾气点石成金。<br>节能减排，树绿色标杆;循环利用，开生态新篇。若乃创新之道，院十工作站藏龙卧虎，博十后基地起凤腾蛟。专利千项，破外邦之垄断;标准百家，立行业之丰泉。纳米催化，巧夺造化;智能炼厂，智领未来。校企联姻，产学研一体;中外合作，技贸融三通。斯诚东海之硅谷，实乃化工之殿<br>早:嗟乎!石化兴衰，关乎国运。昔闻大庆精神，铁人泣血;今见浙石气象，海匠呕心。老牌炼厂，困陈规而式微;新兴基地，乘东风而崛起。屈子求索，路漫漫其修远;愚公移山，志巍巍而不改。岂效守成之辈，坐享其成?敢为天下先，方兄英雄色。<br>掌舵人，精神抖擞，壮志凌云。掌千亿之资，立百年之业。创新驱动，布新局如弈棋;安全为本，守红线若履冰。绿色低碳，岂止合规达标?数字智能，更求行业引领。呜呯!碧海蓝天，岂与黑烟共存?金山银山，终须绿水相伴。所赖转型及时，未雨绸缪。<br>敢竭鄙怀，恭疏短引。一言均赋，四韵俱成:鱼山螺岛起宏图，钢构连云海气殊。裂解千钧轻似羽，合成万象妙如珠。智能已破重洋术，绿色新开双碳途。莫道化工皆浊物，今看白舞银炉。</p>
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>瘦身密码（一）：中国式发福图鉴——14亿人的体重失控现场</title>
-    <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/</url>
-    <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/cover.svg" class="">
-
-<p>近三十年，中国人以惊人速度「胖」了起来。据《中国居民营养与慢性病状况报告（2020）》，成年居民超重率 34.3%、肥胖率 16.4%——<strong>每 2 个成年人就有 1 人面临超重&#x2F;肥胖威胁</strong>。</p>
-<p>更令人警醒的是增速：1989 年中国超重人口约 1.67 亿，2009 年增至 5.29 亿，20 年间每天约增加 4.9 万人，年均增长率 10.8%，超过同期 GDP 增速。《柳叶刀》估算，2021 年全球超重&#x2F;肥胖成年人 21.1 亿，中国以 4.02 亿居首；预计到 2050 年，全球将有超过一半成年人超重&#x2F;肥胖。</p>
-<p>若以腰围衡量腹型肥胖，2009 年中国腹型肥胖人口约 6.7 亿，超过欧美总和。李新华等团队在《柳叶刀》发表的研究显示，2004～2018 年间，18～69 岁人群标准化平均 BMI 从 22.7 升至 24.4 kg&#x2F;m²，肥胖患病率（BMI≥30）从 3.1% 升至 8.1%。2018 年肥胖人数约 8500 万，是 2004 年的三倍。</p>
-<h2 id="谁更容易发胖？"><a href="#谁更容易发胖？" class="headerlink" title="谁更容易发胖？"></a>谁更容易发胖？</h2><p>肥胖增长并非均匀分布，城乡、性别、年龄各有特点：</p>
-<table>
-<thead>
-<tr>
-<th>维度</th>
-<th>主要趋势</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>城乡</strong></td>
-<td>2010 年前城市高于农村；此后农村女性 BMI 增速快于城市，2018 年农村女性已超过城市</td>
-</tr>
-<tr>
-<td><strong>性别</strong></td>
-<td>2004 年男性低于女性，2018 年完全逆转，男性增速更快</td>
-</tr>
-<tr>
-<td><strong>年龄</strong></td>
-<td>女性随年龄升高至 50 岁；男性 30～49 岁为高峰</td>
-</tr>
-<tr>
-<td><strong>儿童</strong></td>
-<td>与 1985 年比，2014 年 7～18 岁学生肥胖患病率增长 54.8 倍</td>
-</tr>
-<tr>
-<td><strong>老年人</strong></td>
-<td>2011～2015 年超重率 29.2%→33.2%，中心性肥胖 58.3%→63.9%</td>
-</tr>
-</tbody></table>
-<h2 id="肥胖正在吃掉你的存款"><a href="#肥胖正在吃掉你的存款" class="headerlink" title="肥胖正在吃掉你的存款"></a>肥胖正在吃掉你的存款</h2><p>肥胖已从个人问题演变为国家危机。2024 年 6 月，国家卫生健康委联合 16 部门启动「体重管理年」活动，推动慢病防治关口前移。</p>
-<p><strong>健康代价：</strong></p>
-<ul>
-<li>近 20 年高血压患病率 19%→28%，糖尿病约 3%→13%</li>
-<li>2018 年糖尿病及前期患病率合计约 51%，知晓率、治疗率、控制率均偏低</li>
-<li>预测 2030 年成人超重&#x2F;肥胖率或达 70.5%</li>
-</ul>
-<p><strong>经济代价：</strong></p>
-<ul>
-<li>2030 年归因于超重&#x2F;肥胖的医疗费用预计约 4180 亿元，约占全国医疗费用 22%</li>
-<li>超重&#x2F;肥胖对全球经济影响占 GDP 2.4%，2035 年预计升至更高</li>
-<li>肥胖还带来间接损失：工作效率下降、请假增多、就业机会受影响（「体型歧视」）</li>
-</ul>
-<p>研究还发现，肥胖与收入的关系并非线性——<strong>中等收入人群肥胖风险反而最高</strong>；农村高收入男性、高教育男性肥胖关联更强，而女性高教育与肥胖呈负相关。</p>
-<h2 id="腰围比体重更值得警惕"><a href="#腰围比体重更值得警惕" class="headerlink" title="腰围比体重更值得警惕"></a>腰围比体重更值得警惕</h2><p>BMI 虽常用，但有盲区：不区分肌肉与脂肪、不反映脂肪分布。腹型肥胖（苹果型）风险远高于梨型：</p>
-<ul>
-<li>男性腰围 ≥90 cm、女性 ≥85 cm，即存在腹型肥胖风险</li>
-<li>内脏脂肪升高甘油三酯、胆固醇，促动脉粥样硬化</li>
-<li>干扰胰岛素作用，显著增加 2 型糖尿病风险</li>
-<li>与结直肠癌、子宫内膜癌等多种癌症相关</li>
-<li>压迫横膈膜，引发睡眠呼吸暂停；加重关节负担</li>
-</ul>
-<p><strong>建议：</strong> 除定期测 BMI 外，务必关注腰围和腰臀比（亚洲男性上限 0.9，女性 0.8）。</p>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>肥胖威胁的不只是外形，更是心血管、代谢、呼吸、骨骼乃至心理的全方位健康。2024 年「体重管理年」与「九体医学健康中国计划」的推进，标志着体重管理正从「一刀切节食」走向<strong>个体化、科学化、中西医协同</strong>的新阶段。</p>
-<p>下一篇，我们将拆解「脂肪工厂」——脂肪从何而来，以及什么才是科学的减肥马拉松。</p>
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
-      <tags>
-        <tag>健康</tag>
-        <tag>体重管理</tag>
-        <tag>九体医学</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>瘦身密码（三）：九体医学入门——解锁你的体质密码</title>
     <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B9%9D%E4%BD%93%E5%8C%BB%E5%AD%A6%E4%BD%93%E8%B4%A8%E5%AF%86%E7%A0%81%E5%85%A5%E9%97%A8/</url>
     <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B9%9D%E4%BD%93%E5%8C%BB%E5%AD%A6%E4%BD%93%E8%B4%A8%E5%AF%86%E7%A0%81%E5%85%A5%E9%97%A8/cover.svg" class="">
@@ -8471,6 +8466,89 @@
         <tag>九体医学</tag>
         <tag>中医体质</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>瘦身密码（一）：中国式发福图鉴——14亿人的体重失控现场</title>
+    <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/</url>
+    <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E4%B8%AD%E5%9B%BD%E5%BC%8F%E5%8F%91%E7%A6%8F%E5%9B%BE%E9%89%B4/cover.svg" class="">
+
+<p>近三十年，中国人以惊人速度「胖」了起来。据《中国居民营养与慢性病状况报告（2020）》，成年居民超重率 34.3%、肥胖率 16.4%——<strong>每 2 个成年人就有 1 人面临超重&#x2F;肥胖威胁</strong>。</p>
+<p>更令人警醒的是增速：1989 年中国超重人口约 1.67 亿，2009 年增至 5.29 亿，20 年间每天约增加 4.9 万人，年均增长率 10.8%，超过同期 GDP 增速。《柳叶刀》估算，2021 年全球超重&#x2F;肥胖成年人 21.1 亿，中国以 4.02 亿居首；预计到 2050 年，全球将有超过一半成年人超重&#x2F;肥胖。</p>
+<p>若以腰围衡量腹型肥胖，2009 年中国腹型肥胖人口约 6.7 亿，超过欧美总和。李新华等团队在《柳叶刀》发表的研究显示，2004～2018 年间，18～69 岁人群标准化平均 BMI 从 22.7 升至 24.4 kg&#x2F;m²，肥胖患病率（BMI≥30）从 3.1% 升至 8.1%。2018 年肥胖人数约 8500 万，是 2004 年的三倍。</p>
+<h2 id="谁更容易发胖？"><a href="#谁更容易发胖？" class="headerlink" title="谁更容易发胖？"></a>谁更容易发胖？</h2><p>肥胖增长并非均匀分布，城乡、性别、年龄各有特点：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>主要趋势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>城乡</strong></td>
+<td>2010 年前城市高于农村；此后农村女性 BMI 增速快于城市，2018 年农村女性已超过城市</td>
+</tr>
+<tr>
+<td><strong>性别</strong></td>
+<td>2004 年男性低于女性，2018 年完全逆转，男性增速更快</td>
+</tr>
+<tr>
+<td><strong>年龄</strong></td>
+<td>女性随年龄升高至 50 岁；男性 30～49 岁为高峰</td>
+</tr>
+<tr>
+<td><strong>儿童</strong></td>
+<td>与 1985 年比，2014 年 7～18 岁学生肥胖患病率增长 54.8 倍</td>
+</tr>
+<tr>
+<td><strong>老年人</strong></td>
+<td>2011～2015 年超重率 29.2%→33.2%，中心性肥胖 58.3%→63.9%</td>
+</tr>
+</tbody></table>
+<h2 id="肥胖正在吃掉你的存款"><a href="#肥胖正在吃掉你的存款" class="headerlink" title="肥胖正在吃掉你的存款"></a>肥胖正在吃掉你的存款</h2><p>肥胖已从个人问题演变为国家危机。2024 年 6 月，国家卫生健康委联合 16 部门启动「体重管理年」活动，推动慢病防治关口前移。</p>
+<p><strong>健康代价：</strong></p>
+<ul>
+<li>近 20 年高血压患病率 19%→28%，糖尿病约 3%→13%</li>
+<li>2018 年糖尿病及前期患病率合计约 51%，知晓率、治疗率、控制率均偏低</li>
+<li>预测 2030 年成人超重&#x2F;肥胖率或达 70.5%</li>
+</ul>
+<p><strong>经济代价：</strong></p>
+<ul>
+<li>2030 年归因于超重&#x2F;肥胖的医疗费用预计约 4180 亿元，约占全国医疗费用 22%</li>
+<li>超重&#x2F;肥胖对全球经济影响占 GDP 2.4%，2035 年预计升至更高</li>
+<li>肥胖还带来间接损失：工作效率下降、请假增多、就业机会受影响（「体型歧视」）</li>
+</ul>
+<p>研究还发现，肥胖与收入的关系并非线性——<strong>中等收入人群肥胖风险反而最高</strong>；农村高收入男性、高教育男性肥胖关联更强，而女性高教育与肥胖呈负相关。</p>
+<h2 id="腰围比体重更值得警惕"><a href="#腰围比体重更值得警惕" class="headerlink" title="腰围比体重更值得警惕"></a>腰围比体重更值得警惕</h2><p>BMI 虽常用，但有盲区：不区分肌肉与脂肪、不反映脂肪分布。腹型肥胖（苹果型）风险远高于梨型：</p>
+<ul>
+<li>男性腰围 ≥90 cm、女性 ≥85 cm，即存在腹型肥胖风险</li>
+<li>内脏脂肪升高甘油三酯、胆固醇，促动脉粥样硬化</li>
+<li>干扰胰岛素作用，显著增加 2 型糖尿病风险</li>
+<li>与结直肠癌、子宫内膜癌等多种癌症相关</li>
+<li>压迫横膈膜，引发睡眠呼吸暂停；加重关节负担</li>
+</ul>
+<p><strong>建议：</strong> 除定期测 BMI 外，务必关注腰围和腰臀比（亚洲男性上限 0.9，女性 0.8）。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>肥胖威胁的不只是外形，更是心血管、代谢、呼吸、骨骼乃至心理的全方位健康。2024 年「体重管理年」与「九体医学健康中国计划」的推进，标志着体重管理正从「一刀切节食」走向<strong>个体化、科学化、中西医协同</strong>的新阶段。</p>
+<p>下一篇，我们将拆解「脂肪工厂」——脂肪从何而来，以及什么才是科学的减肥马拉松。</p>
+]]></content>
+      <categories>
+        <category>生活</category>
+      </categories>
+      <tags>
+        <tag>健康</tag>
+        <tag>九体医学</tag>
+        <tag>体重管理</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>浙石化序</title>
+    <url>/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/</url>
+    <content><![CDATA[<img src="/2025/07/07/%E6%B5%99%E7%9F%B3%E5%8C%96%E5%BA%8F/cover.svg" class="">
+
+<p>浙东形胜，三衢古郡，舟山新府。襟东海而带杭湾，控岛链而引巨舶。物华天宝，原油映碧海之光;人杰地灵，工匠聚寰宇之智。雄州雾列，塔器参天;货积云屯，管道织地。时维仲夏，序属清和，掌舵人邀宾朋于鱼山，展宏图于海隅。群贤毕至，少长成集，观此化工新城，敢竭鄙诚，恭疏短引。<br>若夫巨浸茫茫，沧波浩荡。昔者荒礁寂寥，渔火零星;今朝钢构峥，银灯璀璨。削峰填壑，六载功成;跨海连洲，百里势就。银罐如林，贮寰球之黑金;铁轨似弦，奏工业之强音。裂解装置耸若剑阁，催化高塔峻比雷峰。火炬凌雪，夜燃不灭之<br>炬;码头枕浪，朝发万吨之舟。<br>至若生产之盛，则见管道蟠空，银蛇舞壑;仪表星罗，明眸察微。中央控室，决胜千里之外;智能系统，运筹方寸之间。<br>原油分馏，轻质化而为汽柴;分子重构，烯烃聚而成塑胶。芳烃织锦衣之梦，PX解化纤之渴。硫黄变废为宝，尾气点石成金。<br>节能减排，树绿色标杆;循环利用，开生态新篇。若乃创新之道，院十工作站藏龙卧虎，博十后基地起凤腾蛟。专利千项，破外邦之垄断;标准百家，立行业之丰泉。纳米催化，巧夺造化;智能炼厂，智领未来。校企联姻，产学研一体;中外合作，技贸融三通。斯诚东海之硅谷，实乃化工之殿<br>早:嗟乎!石化兴衰，关乎国运。昔闻大庆精神，铁人泣血;今见浙石气象，海匠呕心。老牌炼厂，困陈规而式微;新兴基地，乘东风而崛起。屈子求索，路漫漫其修远;愚公移山，志巍巍而不改。岂效守成之辈，坐享其成?敢为天下先，方兄英雄色。<br>掌舵人，精神抖擞，壮志凌云。掌千亿之资，立百年之业。创新驱动，布新局如弈棋;安全为本，守红线若履冰。绿色低碳，岂止合规达标?数字智能，更求行业引领。呜呯!碧海蓝天，岂与黑烟共存?金山银山，终须绿水相伴。所赖转型及时，未雨绸缪。<br>敢竭鄙怀，恭疏短引。一言均赋，四韵俱成:鱼山螺岛起宏图，钢构连云海气殊。裂解千钧轻似羽，合成万象妙如珠。智能已破重洋术，绿色新开双碳途。莫道化工皆浊物，今看白舞银炉。</p>
+]]></content>
+      <categories>
+        <category>生活</category>
+      </categories>
   </entry>
   <entry>
     <title>瘦身密码（四）：九大体质科学甩肉指南——管体加管重</title>
@@ -8720,125 +8798,6 @@
       </tags>
   </entry>
   <entry>
-    <title>瘦身密码（二）：脂肪工厂的运作密码——科学减肥是场马拉松</title>
-    <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E8%84%82%E8%82%AA%E5%B7%A5%E5%8E%82%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%87%8F%E8%82%A5/</url>
-    <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E8%84%82%E8%82%AA%E5%B7%A5%E5%8E%82%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%87%8F%E8%82%A5/cover.svg" class="">
-
-<h2 id="你真的需要减肥吗？"><a href="#你真的需要减肥吗？" class="headerlink" title="你真的需要减肥吗？"></a>你真的需要减肥吗？</h2><h3 id="BMI：有用，但不万能"><a href="#BMI：有用，但不万能" class="headerlink" title="BMI：有用，但不万能"></a>BMI：有用，但不万能</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">BMI = 体重(kg) ÷ 身高²(m²)</span><br></pre></td></tr></table></figure>
-
-<p>中国成人标准：</p>
-<table>
-<thead>
-<tr>
-<th>分类</th>
-<th>BMI</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>体重过低</td>
-<td>&lt;18.5</td>
-</tr>
-<tr>
-<td>正常</td>
-<td>18.5～24</td>
-</tr>
-<tr>
-<td>超重</td>
-<td>24～28</td>
-</tr>
-<tr>
-<td>肥胖</td>
-<td>≥28</td>
-</tr>
-</tbody></table>
-<p>BMI 对普通成年人实用，但对运动员等肌肉发达者可能误判；对孕妇、儿童、老年人参考价值有限。<strong>更关键的是脂肪分布</strong>，而非单一数字。</p>
-<h3 id="肥胖三级预警"><a href="#肥胖三级预警" class="headerlink" title="肥胖三级预警"></a>肥胖三级预警</h3><ul>
-<li><strong>轻度</strong>（28～32.5）：糖尿病、高血压风险上升，关节负担加重</li>
-<li><strong>中度</strong>（32.5～37.5）：心血管风险加剧，易出现睡眠呼吸暂停</li>
-<li><strong>重度</strong>（≥37.5）：心衰、脑卒中风险极高，代谢综合征与多种癌症风险显著上升</li>
-</ul>
-<h3 id="体脂率与腰臀比"><a href="#体脂率与腰臀比" class="headerlink" title="体脂率与腰臀比"></a>体脂率与腰臀比</h3><p>健康体脂率：男性约 15%～20%，女性约 20%～25%。腰臀比反映脂肪分布——苹果型（腹型）远比梨型危险。</p>
-<h2 id="脂肪从哪来？"><a href="#脂肪从哪来？" class="headerlink" title="脂肪从哪来？"></a>脂肪从哪来？</h2><h3 id="中医视角：易胖体质的「培育土壤」"><a href="#中医视角：易胖体质的「培育土壤」" class="headerlink" title="中医视角：易胖体质的「培育土壤」"></a>中医视角：易胖体质的「培育土壤」</h3><ol>
-<li><strong>饮食不节</strong>：肥甘厚味、暴饮暴食，脾胃运化不及，聚为膏脂痰浊</li>
-<li><strong>缺乏运动</strong>：久坐少动，气血不畅，痰湿内生</li>
-<li><strong>情志失调</strong>：肝郁气滞、思虑伤脾，水湿代谢失常</li>
-<li><strong>脏腑失调</strong>：脾虚运化失司、肾阳虚水湿不化</li>
-</ol>
-<h3 id="西医视角：代谢失衡"><a href="#西医视角：代谢失衡" class="headerlink" title="西医视角：代谢失衡"></a>西医视角：代谢失衡</h3><p>遗传、高热量饮食、运动不足、内分泌疾病（甲减、库欣综合征）、肠道菌群失衡等，共同导致能量摄入大于消耗，多余能量以脂肪储存。</p>
-<h2 id="快速瘦身的陷阱"><a href="#快速瘦身的陷阱" class="headerlink" title="快速瘦身的陷阱"></a>快速瘦身的陷阱</h2><h3 id="过度节食：得不偿失"><a href="#过度节食：得不偿失" class="headerlink" title="过度节食：得不偿失"></a>过度节食：得不偿失</h3><p>节食初期体重下降，但身体会降低基础代谢率（BMR）进入「平台期」。恢复正常饮食后极易反弹，并可能带来：</p>
-<ul>
-<li>免疫力下降、肝肾功能失调</li>
-<li>女性月经紊乱甚至闭经</li>
-<li>脱发、抑郁焦虑</li>
-<li>反复节食形成恶性循环</li>
-</ul>
-<p><strong>BMR 估算公式（Mifflin-St Jeor）：</strong></p>
-<ul>
-<li>男性：10×体重(kg) + 6.25×身高(cm) − 5×年龄 + 5</li>
-<li>女性：10×体重(kg) + 6.25×身高(cm) − 5×年龄 − 161</li>
-</ul>
-<h3 id="代餐、排毒、极端断食"><a href="#代餐、排毒、极端断食" class="headerlink" title="代餐、排毒、极端断食"></a>代餐、排毒、极端断食</h3><ul>
-<li><strong>代餐</strong>：短期降重，但代谢减慢，恢复饮食后易反弹，长期可能影响消化与免疫</li>
-<li><strong>排毒</strong>：人体有自净能力；情志调节、均衡饮食、规律运动才是正道</li>
-<li><strong>轻断食</strong>：间歇性禁食有一定研究支持，但长时间不吃饭可能导致低血糖、电解质紊乱，糖尿病患者尤其危险</li>
-</ul>
-<h2 id="什么才是科学减肥？"><a href="#什么才是科学减肥？" class="headerlink" title="什么才是科学减肥？"></a>什么才是科学减肥？</h2><p>核心原则：<strong>减肥是马拉松，不是百米冲刺。</strong></p>
-<h3 id="能量平衡"><a href="#能量平衡" class="headerlink" title="能量平衡"></a>能量平衡</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">每日摄入（减重）= TDEE − 500 千卡</span><br><span class="line">TDEE = BMR × 活动因子</span><br></pre></td></tr></table></figure>
-
-<p>活动因子：久坐 1.2，轻度活动 1.375，中度 1.55，高度 1.725，极高 1.9。</p>
-<h3 id="三大营养素分配"><a href="#三大营养素分配" class="headerlink" title="三大营养素分配"></a>三大营养素分配</h3><ul>
-<li>碳水化合物：45%～65%（优选全谷物、薯类、豆类）</li>
-<li>蛋白质：10%～35%（瘦肉、鱼、蛋、奶、豆制品）</li>
-<li>脂肪：20%～30%（植物油、坚果，少饱和脂肪与反式脂肪）</li>
-</ul>
-<h3 id="饮食习惯"><a href="#饮食习惯" class="headerlink" title="饮食习惯"></a>饮食习惯</h3><ul>
-<li>定时进食，细嚼慢咽，七八分饱</li>
-<li>进食顺序：清汤 → 蔬菜 → 肉类 → 主食</li>
-<li>烹调以蒸、炖、煮为主，少油炸</li>
-<li>看懂营养成分表，警惕「低脂」但高热量的食品</li>
-</ul>
-<h3 id="运动：每天-6000-步起步"><a href="#运动：每天-6000-步起步" class="headerlink" title="运动：每天 6000 步起步"></a>运动：每天 6000 步起步</h3><ul>
-<li>每周至少 150 分钟中等强度有氧运动</li>
-<li>结合力量训练，提高基础代谢</li>
-<li>碎片化运动也有价值：通勤多走、爬楼梯、工间拉伸</li>
-</ul>
-<h3 id="情绪管理"><a href="#情绪管理" class="headerlink" title="情绪管理"></a>情绪管理</h3><p>压力肥、深夜暴食常与情绪相关。好心情是最佳「燃脂剂」——学会与焦虑和解，比盲目节食更重要。</p>
-<h2 id="懒人减肥武器库速览"><a href="#懒人减肥武器库速览" class="headerlink" title="懒人减肥武器库速览"></a>懒人减肥武器库速览</h2><table>
-<thead>
-<tr>
-<th>维度</th>
-<th>要点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>饮食</strong></td>
-<td>能量赤字 + 营养充足；外卖少点高糖高油；麻辣烫不加麻酱也是多样饮食的好选择</td>
-</tr>
-<tr>
-<td><strong>运动</strong></td>
-<td>每天 10 分钟碎片化运动也有累积效应；选自己喜欢的项目才能坚持</td>
-</tr>
-<tr>
-<td><strong>情绪</strong></td>
-<td>识别压力性进食；用运动、社交替代零食快感</td>
-</tr>
-<tr>
-<td><strong>中医适宜技术</strong></td>
-<td>针灸、埋线、拔罐、穴位按摩等可作为辅助，需在专业医师指导下进行</td>
-</tr>
-</tbody></table>
-<h2 id="管体-管重-不反弹"><a href="#管体-管重-不反弹" class="headerlink" title="管体 + 管重 &#x3D; 不反弹"></a>管体 + 管重 &#x3D; 不反弹</h2><p>单纯减重而不调体质，往往陷入「减—反弹—再减」循环。下一篇将介绍王琦院士创立的<strong>九体医学</strong>——先认清自己是哪种体质，再对症瘦身。</p>
-]]></content>
-      <categories>
-        <category>生活</category>
-      </categories>
-      <tags>
-        <tag>健康</tag>
-        <tag>体重管理</tag>
-        <tag>科学减肥</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>OptiPlex + 华为路由 网络图</title>
     <url>/2026/09/22/%E7%BD%91%E7%BB%9C%E5%9B%BE-OptiPlex-%E5%8D%8E%E4%B8%BA%E8%B7%AF%E7%94%B1/</url>
     <content><![CDATA[<img src="/2026/09/22/%E7%BD%91%E7%BB%9C%E5%9B%BE-OptiPlex-%E5%8D%8E%E4%B8%BA%E8%B7%AF%E7%94%B1/cover.svg" class="">
@@ -8970,57 +8929,123 @@
       </tags>
   </entry>
   <entry>
-    <title>魔方</title>
-    <url>/2025/07/12/%E9%AD%94%E6%96%B9/</url>
-    <content><![CDATA[<h3 id="第一层"><a href="#第一层" class="headerlink" title="第一层"></a>第一层</h3><ol>
-<li><strong>白底十字</strong>：找到黄色中心块朝上，将四个白色棱块拼在黄色周围形成“黄芯白花”。然后对齐侧面中心块颜色，旋转180度到底部。</li>
-<li><strong>底角归位</strong>：将带有白色的角块放在目标位置上方，使用公式 <code>R U R&#39; U&#39;</code> （右手公式）直到白色面朝下。</li>
+    <title>瘦身密码（二）：脂肪工厂的运作密码——科学减肥是场马拉松</title>
+    <url>/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E8%84%82%E8%82%AA%E5%B7%A5%E5%8E%82%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%87%8F%E8%82%A5/</url>
+    <content><![CDATA[<img src="/2026/07/06/%E7%98%A6%E8%BA%AB%E5%AF%86%E7%A0%81-%E8%84%82%E8%82%AA%E5%B7%A5%E5%8E%82%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%87%8F%E8%82%A5/cover.svg" class="">
+
+<h2 id="你真的需要减肥吗？"><a href="#你真的需要减肥吗？" class="headerlink" title="你真的需要减肥吗？"></a>你真的需要减肥吗？</h2><h3 id="BMI：有用，但不万能"><a href="#BMI：有用，但不万能" class="headerlink" title="BMI：有用，但不万能"></a>BMI：有用，但不万能</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">BMI = 体重(kg) ÷ 身高²(m²)</span><br></pre></td></tr></table></figure>
+
+<p>中国成人标准：</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>BMI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>体重过低</td>
+<td>&lt;18.5</td>
+</tr>
+<tr>
+<td>正常</td>
+<td>18.5～24</td>
+</tr>
+<tr>
+<td>超重</td>
+<td>24～28</td>
+</tr>
+<tr>
+<td>肥胖</td>
+<td>≥28</td>
+</tr>
+</tbody></table>
+<p>BMI 对普通成年人实用，但对运动员等肌肉发达者可能误判；对孕妇、儿童、老年人参考价值有限。<strong>更关键的是脂肪分布</strong>，而非单一数字。</p>
+<h3 id="肥胖三级预警"><a href="#肥胖三级预警" class="headerlink" title="肥胖三级预警"></a>肥胖三级预警</h3><ul>
+<li><strong>轻度</strong>（28～32.5）：糖尿病、高血压风险上升，关节负担加重</li>
+<li><strong>中度</strong>（32.5～37.5）：心血管风险加剧，易出现睡眠呼吸暂停</li>
+<li><strong>重度</strong>（≥37.5）：心衰、脑卒中风险极高，代谢综合征与多种癌症风险显著上升</li>
+</ul>
+<h3 id="体脂率与腰臀比"><a href="#体脂率与腰臀比" class="headerlink" title="体脂率与腰臀比"></a>体脂率与腰臀比</h3><p>健康体脂率：男性约 15%～20%，女性约 20%～25%。腰臀比反映脂肪分布——苹果型（腹型）远比梨型危险。</p>
+<h2 id="脂肪从哪来？"><a href="#脂肪从哪来？" class="headerlink" title="脂肪从哪来？"></a>脂肪从哪来？</h2><h3 id="中医视角：易胖体质的「培育土壤」"><a href="#中医视角：易胖体质的「培育土壤」" class="headerlink" title="中医视角：易胖体质的「培育土壤」"></a>中医视角：易胖体质的「培育土壤」</h3><ol>
+<li><strong>饮食不节</strong>：肥甘厚味、暴饮暴食，脾胃运化不及，聚为膏脂痰浊</li>
+<li><strong>缺乏运动</strong>：久坐少动，气血不畅，痰湿内生</li>
+<li><strong>情志失调</strong>：肝郁气滞、思虑伤脾，水湿代谢失常</li>
+<li><strong>脏腑失调</strong>：脾虚运化失司、肾阳虚水湿不化</li>
 </ol>
-<h3 id="第二层"><a href="#第二层" class="headerlink" title="第二层"></a>第二层</h3><p><strong>左手公式</strong>：<code>U&#39; L&#39; U L U F U&#39; F&#39;</code><br>（口诀：远切回回，接孩子放学 - 左手版）</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752365841117.png" class="" width="1752365841117">
-
-<p><strong>右手公式</strong>：<code>U R U&#39; R&#39; U&#39; F&#39; U F</code><br>（口诀：远切回回，接孩子放学 - 右手版）</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752367368372.png" class="" width="1752367368372">
-
-<h2 id="最后一层"><a href="#最后一层" class="headerlink" title="最后一层"></a>最后一层</h2><h3 id="1-顶层十字"><a href="#1-顶层十字" class="headerlink" title="1. 顶层十字"></a>1. 顶层十字</h3><p><strong>公式</strong>：<code>F R U R&#39; U&#39; F&#39;</code><br>（顺时针转前层，做一次右手公式 <code>R U R&#39; U&#39;</code>，逆时针转回前层）</p>
+<h3 id="西医视角：代谢失衡"><a href="#西医视角：代谢失衡" class="headerlink" title="西医视角：代谢失衡"></a>西医视角：代谢失衡</h3><p>遗传、高热量饮食、运动不足、内分泌疾病（甲减、库欣综合征）、肠道菌群失衡等，共同导致能量摄入大于消耗，多余能量以脂肪储存。</p>
+<h2 id="快速瘦身的陷阱"><a href="#快速瘦身的陷阱" class="headerlink" title="快速瘦身的陷阱"></a>快速瘦身的陷阱</h2><h3 id="过度节食：得不偿失"><a href="#过度节食：得不偿失" class="headerlink" title="过度节食：得不偿失"></a>过度节食：得不偿失</h3><p>节食初期体重下降，但身体会降低基础代谢率（BMR）进入「平台期」。恢复正常饮食后极易反弹，并可能带来：</p>
 <ul>
-<li><strong>直角（拐弯）</strong>：放在<strong>左上角</strong>（9点钟方向），做一次公式。</li>
-<li><strong>一字</strong>：横着放，做一次公式。</li>
-<li><strong>点</strong>：做一次公式变成直角，再按直角做。</li>
+<li>免疫力下降、肝肾功能失调</li>
+<li>女性月经紊乱甚至闭经</li>
+<li>脱发、抑郁焦虑</li>
+<li>反复节食形成恶性循环</li>
 </ul>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368255349.png" class="" width="1752368255349">
-
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368275584.png" class="" width="1752368275584">
-
-<p>弄十字</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368048454.png" class="" width="1752368048454">
-
-<h3 id="2-顶层全色（小鱼）"><a href="#2-顶层全色（小鱼）" class="headerlink" title="2. 顶层全色（小鱼）"></a>2. 顶层全色（小鱼）</h3><p>如果不成鱼形，多做几次公式直到出现“小鱼”形状。</p>
-<p><strong>标准小鱼公式（右手）</strong>：<code>R U R&#39; U R U2 R&#39;</code></p>
-<p>左手</p>
-<h3 id="3-顶层角块归位（找双眼）"><a href="#3-顶层角块归位（找双眼）" class="headerlink" title="3. 顶层角块归位（找双眼）"></a>3. 顶层角块归位（找双眼）</h3><p>寻找是否有两个角块在同一面颜色相同（<strong>双眼&#x2F;车灯</strong>）。</p>
+<p><strong>BMR 估算公式（Mifflin-St Jeor）：</strong></p>
 <ul>
-<li><strong>有双眼</strong>：将双眼朝向<strong>背面</strong>（Back），做公式。</li>
-<li><strong>无双眼</strong>：任意方向做一次公式，就会出现双眼。</li>
+<li>男性：10×体重(kg) + 6.25×身高(cm) − 5×年龄 + 5</li>
+<li>女性：10×体重(kg) + 6.25×身高(cm) − 5×年龄 − 161</li>
 </ul>
-<p>**公式 (T-Perm 或 A-Perm 变体)**：<br><code>R B&#39; R F2 R&#39; B R F2 R2</code><br>或者<br><code>R U R&#39; U&#39; R&#39; F R2 U&#39; R&#39; U&#39; R U R&#39; F&#39;</code></p>
-<h3 id="4-最后一层-对棱调换（三棱换）"><a href="#4-最后一层-对棱调换（三棱换）" class="headerlink" title="4. 最后一层 对棱调换（三棱换）"></a>4. 最后一层 对棱调换（三棱换）</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
-<p>**U Perm (三棱换)**：<br>有一个面已经完成之后</p>
-<p>转方向，底朝自己，完成的那面朝<strong>背面</strong>（Back）</p>
-<p><strong>公式</strong>：<code>R U&#39; R U R U R U&#39; R&#39; U&#39; R2</code></p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334150214.png" class="" width="1752334150214">
+<h3 id="代餐、排毒、极端断食"><a href="#代餐、排毒、极端断食" class="headerlink" title="代餐、排毒、极端断食"></a>代餐、排毒、极端断食</h3><ul>
+<li><strong>代餐</strong>：短期降重，但代谢减慢，恢复饮食后易反弹，长期可能影响消化与免疫</li>
+<li><strong>排毒</strong>：人体有自净能力；情志调节、均衡饮食、规律运动才是正道</li>
+<li><strong>轻断食</strong>：间歇性禁食有一定研究支持，但长时间不吃饭可能导致低血糖、电解质紊乱，糖尿病患者尤其危险</li>
+</ul>
+<h2 id="什么才是科学减肥？"><a href="#什么才是科学减肥？" class="headerlink" title="什么才是科学减肥？"></a>什么才是科学减肥？</h2><p>核心原则：<strong>减肥是马拉松，不是百米冲刺。</strong></p>
+<h3 id="能量平衡"><a href="#能量平衡" class="headerlink" title="能量平衡"></a>能量平衡</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">每日摄入（减重）= TDEE − 500 千卡</span><br><span class="line">TDEE = BMR × 活动因子</span><br></pre></td></tr></table></figure>
 
-<h3 id="最后一层-对棱调换"><a href="#最后一层-对棱调换" class="headerlink" title="最后一层 对棱调换"></a>最后一层 对棱调换</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
-<p>相邻棱交换</p>
-<p>有一个面已经完成之后</p>
-<p>转方向，底朝自己，完成的那面朝右手方向</p>
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752366641031.png" class="" width="1752366641031">
-
-<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334486991.png" class="" width="1752334486991">
+<p>活动因子：久坐 1.2，轻度活动 1.375，中度 1.55，高度 1.725，极高 1.9。</p>
+<h3 id="三大营养素分配"><a href="#三大营养素分配" class="headerlink" title="三大营养素分配"></a>三大营养素分配</h3><ul>
+<li>碳水化合物：45%～65%（优选全谷物、薯类、豆类）</li>
+<li>蛋白质：10%～35%（瘦肉、鱼、蛋、奶、豆制品）</li>
+<li>脂肪：20%～30%（植物油、坚果，少饱和脂肪与反式脂肪）</li>
+</ul>
+<h3 id="饮食习惯"><a href="#饮食习惯" class="headerlink" title="饮食习惯"></a>饮食习惯</h3><ul>
+<li>定时进食，细嚼慢咽，七八分饱</li>
+<li>进食顺序：清汤 → 蔬菜 → 肉类 → 主食</li>
+<li>烹调以蒸、炖、煮为主，少油炸</li>
+<li>看懂营养成分表，警惕「低脂」但高热量的食品</li>
+</ul>
+<h3 id="运动：每天-6000-步起步"><a href="#运动：每天-6000-步起步" class="headerlink" title="运动：每天 6000 步起步"></a>运动：每天 6000 步起步</h3><ul>
+<li>每周至少 150 分钟中等强度有氧运动</li>
+<li>结合力量训练，提高基础代谢</li>
+<li>碎片化运动也有价值：通勤多走、爬楼梯、工间拉伸</li>
+</ul>
+<h3 id="情绪管理"><a href="#情绪管理" class="headerlink" title="情绪管理"></a>情绪管理</h3><p>压力肥、深夜暴食常与情绪相关。好心情是最佳「燃脂剂」——学会与焦虑和解，比盲目节食更重要。</p>
+<h2 id="懒人减肥武器库速览"><a href="#懒人减肥武器库速览" class="headerlink" title="懒人减肥武器库速览"></a>懒人减肥武器库速览</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>饮食</strong></td>
+<td>能量赤字 + 营养充足；外卖少点高糖高油；麻辣烫不加麻酱也是多样饮食的好选择</td>
+</tr>
+<tr>
+<td><strong>运动</strong></td>
+<td>每天 10 分钟碎片化运动也有累积效应；选自己喜欢的项目才能坚持</td>
+</tr>
+<tr>
+<td><strong>情绪</strong></td>
+<td>识别压力性进食；用运动、社交替代零食快感</td>
+</tr>
+<tr>
+<td><strong>中医适宜技术</strong></td>
+<td>针灸、埋线、拔罐、穴位按摩等可作为辅助，需在专业医师指导下进行</td>
+</tr>
+</tbody></table>
+<h2 id="管体-管重-不反弹"><a href="#管体-管重-不反弹" class="headerlink" title="管体 + 管重 &#x3D; 不反弹"></a>管体 + 管重 &#x3D; 不反弹</h2><p>单纯减重而不调体质，往往陷入「减—反弹—再减」循环。下一篇将介绍王琦院士创立的<strong>九体医学</strong>——先认清自己是哪种体质，再对症瘦身。</p>
 ]]></content>
       <categories>
         <category>生活</category>
       </categories>
+      <tags>
+        <tag>健康</tag>
+        <tag>体重管理</tag>
+        <tag>科学减肥</tag>
+      </tags>
   </entry>
   <entry>
     <title>队列监控页面使用指南</title>
@@ -9129,6 +9154,59 @@
 ]]></content>
       <categories>
         <category>产品介绍</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>魔方</title>
+    <url>/2025/07/12/%E9%AD%94%E6%96%B9/</url>
+    <content><![CDATA[<h3 id="第一层"><a href="#第一层" class="headerlink" title="第一层"></a>第一层</h3><ol>
+<li><strong>白底十字</strong>：找到黄色中心块朝上，将四个白色棱块拼在黄色周围形成“黄芯白花”。然后对齐侧面中心块颜色，旋转180度到底部。</li>
+<li><strong>底角归位</strong>：将带有白色的角块放在目标位置上方，使用公式 <code>R U R&#39; U&#39;</code> （右手公式）直到白色面朝下。</li>
+</ol>
+<h3 id="第二层"><a href="#第二层" class="headerlink" title="第二层"></a>第二层</h3><p><strong>左手公式</strong>：<code>U&#39; L&#39; U L U F U&#39; F&#39;</code><br>（口诀：远切回回，接孩子放学 - 左手版）</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752365841117.png" class="" width="1752365841117">
+
+<p><strong>右手公式</strong>：<code>U R U&#39; R&#39; U&#39; F&#39; U F</code><br>（口诀：远切回回，接孩子放学 - 右手版）</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752367368372.png" class="" width="1752367368372">
+
+<h2 id="最后一层"><a href="#最后一层" class="headerlink" title="最后一层"></a>最后一层</h2><h3 id="1-顶层十字"><a href="#1-顶层十字" class="headerlink" title="1. 顶层十字"></a>1. 顶层十字</h3><p><strong>公式</strong>：<code>F R U R&#39; U&#39; F&#39;</code><br>（顺时针转前层，做一次右手公式 <code>R U R&#39; U&#39;</code>，逆时针转回前层）</p>
+<ul>
+<li><strong>直角（拐弯）</strong>：放在<strong>左上角</strong>（9点钟方向），做一次公式。</li>
+<li><strong>一字</strong>：横着放，做一次公式。</li>
+<li><strong>点</strong>：做一次公式变成直角，再按直角做。</li>
+</ul>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368255349.png" class="" width="1752368255349">
+
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368275584.png" class="" width="1752368275584">
+
+<p>弄十字</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752368048454.png" class="" width="1752368048454">
+
+<h3 id="2-顶层全色（小鱼）"><a href="#2-顶层全色（小鱼）" class="headerlink" title="2. 顶层全色（小鱼）"></a>2. 顶层全色（小鱼）</h3><p>如果不成鱼形，多做几次公式直到出现“小鱼”形状。</p>
+<p><strong>标准小鱼公式（右手）</strong>：<code>R U R&#39; U R U2 R&#39;</code></p>
+<p>左手</p>
+<h3 id="3-顶层角块归位（找双眼）"><a href="#3-顶层角块归位（找双眼）" class="headerlink" title="3. 顶层角块归位（找双眼）"></a>3. 顶层角块归位（找双眼）</h3><p>寻找是否有两个角块在同一面颜色相同（<strong>双眼&#x2F;车灯</strong>）。</p>
+<ul>
+<li><strong>有双眼</strong>：将双眼朝向<strong>背面</strong>（Back），做公式。</li>
+<li><strong>无双眼</strong>：任意方向做一次公式，就会出现双眼。</li>
+</ul>
+<p>**公式 (T-Perm 或 A-Perm 变体)**：<br><code>R B&#39; R F2 R&#39; B R F2 R2</code><br>或者<br><code>R U R&#39; U&#39; R&#39; F R2 U&#39; R&#39; U&#39; R U R&#39; F&#39;</code></p>
+<h3 id="4-最后一层-对棱调换（三棱换）"><a href="#4-最后一层-对棱调换（三棱换）" class="headerlink" title="4. 最后一层 对棱调换（三棱换）"></a>4. 最后一层 对棱调换（三棱换）</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
+<p>**U Perm (三棱换)**：<br>有一个面已经完成之后</p>
+<p>转方向，底朝自己，完成的那面朝<strong>背面</strong>（Back）</p>
+<p><strong>公式</strong>：<code>R U&#39; R U R U R U&#39; R&#39; U&#39; R2</code></p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334150214.png" class="" width="1752334150214">
+
+<h3 id="最后一层-对棱调换"><a href="#最后一层-对棱调换" class="headerlink" title="最后一层 对棱调换"></a>最后一层 对棱调换</h3><p><strong>H Perm</strong> ：解决两对相邻棱块交换（<code>M2 U M2 U2 M2 U M2</code>）</p>
+<p>相邻棱交换</p>
+<p>有一个面已经完成之后</p>
+<p>转方向，底朝自己，完成的那面朝右手方向</p>
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752366641031.png" class="" width="1752366641031">
+
+<img src="/2025/07/12/%E9%AD%94%E6%96%B9/1752334486991.png" class="" width="1752334486991">
+]]></content>
+      <categories>
+        <category>生活</category>
       </categories>
   </entry>
 </search>
