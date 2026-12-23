@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>中控 i-SYS 与 AVEVA PI System 数据类型对比 | Hua Liang's Blog</title><meta name="author" content="eppen"><meta name="copyright" content="eppen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="中控 supOS-iSYS 的 DataType 枚举有 17 个编码，AVEVA PI Data Archive 的点类型只有 9 种。把两边的官方定义摊开逐项对照，看无符号整型、Digital 数字状态集、字符串与二进制容量、2038 问题这几处差异，并给出双向迁移的映射建议。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="中控 i-SYS 与 AVEVA PI System 数据类型对比">
+<meta property="og:url" content="https://eppencn.com/2026/12/22/isys-vs-pi-data-types/index.html">
+<meta property="og:site_name" content="Hua Liang&#39;s Blog">
+<meta property="og:description" content="中控 supOS-iSYS 的 DataType 枚举有 17 个编码，AVEVA PI Data Archive 的点类型只有 9 种。把两边的官方定义摊开逐项对照，看无符号整型、Digital 数字状态集、字符串与二进制容量、2038 问题这几处差异，并给出双向迁移的映射建议。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eppencn.com/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-12-22T08:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T11:57:58.893Z">
+<meta property="article:author" content="eppen">
+<meta property="article:tag" content="MES">
+<meta property="article:tag" content="mes-rtdb">
+<meta property="article:tag" content="实时数据库">
+<meta property="article:tag" content="i-SYS">
+<meta property="article:tag" content="AVEVA PI">
+<meta property="article:tag" content="时序数据库">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eppencn.com/img/butterfly-icon.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "中控 i-SYS 与 AVEVA PI System 数据类型对比",
+  "url": "https://eppencn.com/2026/12/22/isys-vs-pi-data-types/",
+  "image": "https://eppencn.com/img/butterfly-icon.png",
+  "datePublished": "2026-12-22T08:40:00.000Z",
+  "dateModified": "2026-12-22T11:57:58.893Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "eppen",
+      "url": "https://eppencn.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://eppencn.com/2026/12/22/isys-vs-pi-data-types/index.html"><link rel="preconnect"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.1"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.0',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '中控 i-SYS 与 AVEVA PI System 数据类型对比',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><!-- hexo injector head_end start --><meta name="google-adsense-account" content="ca-pub-2045994937692573">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2045994937692573" crossorigin="anonymous"></script><!-- hexo injector head_end end --><style id="article-table-style">
+/* 正文表格：补网格线、内边距、表头底色与斑马纹 */
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1.5em 0;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+.post-content thead th,
+.post-content tbody td {
+  border: 1px solid #dcdcdc;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+.post-content thead th {
+  background: #f6f6f6;
+  text-align: left;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.post-content tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+/* 代码块高亮内部的表格是行号 + 代码的双列布局，不能被正文表格样式污染 */
+.post-content .highlight table,
+.post-content .highlight thead,
+.post-content .highlight tbody {
+  border: none;
+  margin: 0;
+  width: auto;
+}
+.post-content .highlight tbody tr:nth-child(even) {
+  background: none;
+}
+.post-content .highlight td {
+  border: none;
+  padding: 0;
+  white-space: pre;
+}
+/* 窄屏：Butterfly 已经把表格包在 .table-wrap 里并给了横向滚动，
+   这里只需保证单元格文字正常换行，不再额外把 table 改成 block，
+   否则会和控制滚动的外层容器打架 */
+@media screen and (max-width: 767px) {
+  .post-content thead th {
+    white-space: normal;
+  }
+}
+</style><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">186</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Hua Liang's Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">中控 i-SYS 与 AVEVA PI System 数据类型对比</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">中控 i-SYS 与 AVEVA PI System 数据类型对比</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-22T08:40:00.000Z" title="发表于 2026-12-22 16:40:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-22T11:57:58.893Z" title="更新于 2026-12-22 19:57:58">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/tech/">技术</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><h2 id="一句话结论"><a href="#一句话结论" class="headerlink" title="一句话结论"></a>一句话结论</h2><p><strong>i-SYS 的类型体系更”现代”，PI 的类型体系更”经典”。</strong></p>
+<p>i-SYS 无符号整型齐全、字符串和二进制容量大两个数量级、时间戳是 64 位没有 2038 问题、原生支持高频波形（Blob &#x2F; LBlob）；PI 点类型少而精，但 <strong>Digital 数字状态集</strong> 是它相对 i-SYS 的独特优势 —— 开关量、设备状态、报警等级这类数据在 PI 里是原生一等公民，在 i-SYS 里得靠 UINT32 + 枚举字典自己维护。</p>
+<span id="more"></span>
+
+<h2 id="先说清对比基准"><a href="#先说清对比基准" class="headerlink" title="先说清对比基准"></a>先说清对比基准</h2><p>这个对比最容易出错的地方，是拿两套不同层次的东西硬比。所以先把基准钉死：</p>
+<ul>
+<li><strong>i-SYS 侧</strong>：<code>DataType</code> 枚举，17 个编码（0~16），定义在组态接口里，见《中控实时数据库 i-SYS GRPC API接口说明》3.2 节，与 Web API 附录 8.1 完全一致。</li>
+<li><strong>PI 侧</strong>：分两层，<strong>不能混用</strong>。<ul>
+<li><strong>PI Data Archive 点类型（PointType）</strong>：9 种，建点时指定，见 AVEVA 文档 <code>pi-server-s-da-admin</code> 的 PointType 页。</li>
+<li><strong>AF &#x2F; PI Web API 属性数据类型</strong>：Anything、Boolean、Byte、DateTime、Double、EnumerationValue、Guid、Int16、Int32、Int64、Single、String 及各自数组。这是<strong>属性层</strong>类型，跟点类型不是一回事。</li>
+</ul>
+</li>
+</ul>
+<p>下面主要比点类型这一层，因为那才是”存进历史库的值长什么样”。</p>
+<h2 id="i-SYS-的-17-个类型"><a href="#i-SYS-的-17-个类型" class="headerlink" title="i-SYS 的 17 个类型"></a>i-SYS 的 17 个类型</h2><table>
+<thead>
+<tr>
+<th>编码</th>
+<th>类型</th>
+<th>gRPC 枚举</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>未知类型</td>
+<td>UNKNOWN</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>布尔类型</td>
+<td>BOOL</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>字符类型</td>
+<td>CHAR</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>字节类型</td>
+<td>BYTE</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>宽字符类型</td>
+<td>WCHAR</td>
+<td>文档标注「暂未使用」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>短整型</td>
+<td>INT16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>无符短整型</td>
+<td>UINT16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>整型</td>
+<td>INT32</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>无符整型</td>
+<td>UINT32</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>64 位长整型</td>
+<td>INT64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>无符 64 位长整型</td>
+<td>UINT64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>单精度浮点型</td>
+<td>FLOAT32</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>双精度浮点型</td>
+<td>FLOAT64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13</td>
+<td>字符串类型</td>
+<td>STRING</td>
+<td>最大 256K</td>
+</tr>
+<tr>
+<td>14</td>
+<td>时间类型</td>
+<td>TIME</td>
+<td>值以 int64 时间戳承载</td>
+</tr>
+<tr>
+<td>15</td>
+<td>字节流</td>
+<td>STREAM</td>
+<td>bytes</td>
+</tr>
+<tr>
+<td>16</td>
+<td>二进制流</td>
+<td>BLOB</td>
+<td>bytes</td>
+</tr>
+</tbody></table>
+<p>技术方案里还有一句关键的话：<strong>所有数据类型均支持数据读写及历史存储</strong>。也就是说这 16 种（去掉 UNKNOWN）不是”能定义但不能存”，而是全都能进历史库。</p>
+<p>另外技术方案 1.6.3.2 节单独提了二进制大块数据：原生支持 <strong>Blob（单块 256KB）</strong> 与 <strong>LBlob（单块 60MB）</strong>，用于高频振动波形、冲击脉冲这类场景，与时序数据一体化存储。LBlob 的 60MB 容量是为了”避免波形被人为切分”，保证后续频谱分析、包络解调的准确性 —— 这个设计意图挺明确。</p>
+<h2 id="PI-的-9-个点类型"><a href="#PI-的-9-个点类型" class="headerlink" title="PI 的 9 个点类型"></a>PI 的 9 个点类型</h2><p>官方原文（<code>pi-server-s-da-admin</code> → PointType）：</p>
+<table>
+<thead>
+<tr>
+<th>PointType</th>
+<th>官方定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Digital</td>
+<td>值只能是若干离散状态之一，如 ON&#x2F;OFF、红&#x2F;绿&#x2F;黄</td>
+</tr>
+<tr>
+<td>Int16</td>
+<td>0 ~ 32,767 的整数（15 位无符号整数）</td>
+</tr>
+<tr>
+<td>Int32</td>
+<td>-2,147,450,880 ~ 2,147,483,647（32 位有符号），最低 32,767 个值保留</td>
+</tr>
+<tr>
+<td>Float16</td>
+<td>浮点，<strong>带缩放</strong>，精度为 1&#x2F;32,767</td>
+</tr>
+<tr>
+<td>Float32</td>
+<td>单精度浮点，不缩放</td>
+</tr>
+<tr>
+<td>Float64</td>
+<td>双精度浮点，不缩放</td>
+</tr>
+<tr>
+<td>String</td>
+<td>最长 972 字符（带注释）&#x2F; 976 字符</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>任意二进制，最长 972 字节（带注释）&#x2F; 976 字节</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>1970-01-01 ~ 2038-01-01 UTC</td>
+</tr>
+</tbody></table>
+<p>注意 PI 的 <code>Int16</code> 官方定义写的是 <strong>0 ~ 32,767 的 15 位无符号整数</strong> —— 名字叫 Int16，实际语义是无符号的。这一点在迁移时特别容易踩坑。</p>
+<h2 id="逐项对照"><a href="#逐项对照" class="headerlink" title="逐项对照"></a>逐项对照</h2><table>
+<thead>
+<tr>
+<th>能力维度</th>
+<th>中控 i-SYS</th>
+<th>AVEVA PI</th>
+<th>差异结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>类型总数</td>
+<td>17 个编码（含 UNKNOWN，实际 16 种）</td>
+<td>点类型 9 种</td>
+<td>i-SYS 类型更细</td>
+</tr>
+<tr>
+<td>布尔</td>
+<td>BOOL(1)</td>
+<td>无点类型（AF 属性有 Boolean）</td>
+<td>i-SYS 原生支持</td>
+</tr>
+<tr>
+<td>字符 &#x2F; 字节</td>
+<td>CHAR(2)、BYTE(3)、WCHAR(4，暂未使用)</td>
+<td>无点类型（AF 属性有 Byte）</td>
+<td>i-SYS 原生支持</td>
+</tr>
+<tr>
+<td>有符号整型</td>
+<td>INT16 &#x2F; INT32 &#x2F; INT64</td>
+<td>Int16 &#x2F; Int32（<strong>无 Int64</strong>）</td>
+<td>i-SYS 多 Int64</td>
+</tr>
+<tr>
+<td>无符号整型</td>
+<td>UINT16 &#x2F; UINT32 &#x2F; UINT64</td>
+<td><strong>完全没有</strong></td>
+<td>i-SYS 明显更全</td>
+</tr>
+<tr>
+<td>浮点</td>
+<td>FLOAT32 &#x2F; FLOAT64</td>
+<td>Float16（缩放）&#x2F; Float32 &#x2F; Float64</td>
+<td>PI 多一个缩放型 Float16</td>
+</tr>
+<tr>
+<td>离散状态</td>
+<td><strong>无专用类型</strong>，用 UINT32 + 状态码 &#x2F; 质量码，或 String</td>
+<td><strong>Digital</strong>（数字状态集，一等公民）</td>
+<td>PI 在开关量建模上更规范</td>
+</tr>
+<tr>
+<td>字符串</td>
+<td>STRING，最大 <strong>256K</strong></td>
+<td>String，最大 <strong>976 字符</strong></td>
+<td>i-SYS 容量大 260 倍以上</td>
+</tr>
+<tr>
+<td>二进制</td>
+<td>BLOB(16) 256KB、STREAM(15)、另有 LBlob 60MB</td>
+<td>Blob，最大 <strong>976 字节</strong></td>
+<td>i-SYS 在波形 &#x2F; 文件类数据上优势极大</td>
+</tr>
+<tr>
+<td>时间值</td>
+<td>TIME(14)，int64 时间戳承载</td>
+<td>Timestamp，1970~2038（32 位）</td>
+<td>i-SYS 无 2038 问题</td>
+</tr>
+<tr>
+<td>时间精度</td>
+<td>微秒（<code>time_precision</code> 0&#x3D;微秒；1&#x3D;毫秒、2&#x3D;百微秒暂不支持）</td>
+<td>归档精度 15.25 微秒；Timestamp 点类型为秒级</td>
+<td>基本相当，i-SYS 统一微秒</td>
+</tr>
+<tr>
+<td>质量码</td>
+<td>OPC UA 32 位质量码 + 独立状态码 <code>s</code></td>
+<td>OPC DA 质量 + PI 状态(0~255) + 数字状态</td>
+<td>体系不同，语义可映射</td>
+</tr>
+<tr>
+<td>类型可变性</td>
+<td>组态时指定 <code>data_type</code></td>
+<td>建点时指定 PointType，修改需走专门流程</td>
+<td>都属”建点定类型”</td>
+</tr>
+</tbody></table>
+<h2 id="几处值得单独说的差异"><a href="#几处值得单独说的差异" class="headerlink" title="几处值得单独说的差异"></a>几处值得单独说的差异</h2><h3 id="1-无符号整型：i-SYS-有，PI-没有"><a href="#1-无符号整型：i-SYS-有，PI-没有" class="headerlink" title="1. 无符号整型：i-SYS 有，PI 没有"></a>1. 无符号整型：i-SYS 有，PI 没有</h3><p>这是最干脆的一条。i-SYS 的 UINT16 &#x2F; UINT32 &#x2F; UINT64 是完整的一套；PI 点类型里一个都没有，连名字叫 Int16 的那个实际也是 0~32767 的无符号语义。</p>
+<p>工业现场大量计数器、位掩码、状态字、设备编号天然是无符号的。在 PI 里只能塞进 Int32（够用但语义不对）或 Float64（精度够但类型不对），在 i-SYS 里可以直接用 UINT32。</p>
+<h3 id="2-Digital：PI-的独门优势"><a href="#2-Digital：PI-的独门优势" class="headerlink" title="2. Digital：PI 的独门优势"></a>2. Digital：PI 的独门优势</h3><p>PI 的 Digital 点类型背后是<strong>数字状态集（Digital State Set）</strong>，一个状态集里可以定义几十个具名状态（比如 <code>RUNNING</code> &#x2F; <code>IDLE</code> &#x2F; <code>FAULT</code> &#x2F; <code>MAINT</code>），值本身是状态码，但查询、显示、报警都能直接用名字。</p>
+<p>i-SYS 没有对应的专用类型。开关量一般用 UINT32 存状态码，语义靠应用层维护一张枚举字典表。功能上能做到，但<strong>状态集是”库内元数据”还是”应用层约定”，差别很大</strong> —— 前者换一个客户端也能正确显示，后者换个系统就得重新对一遍字典。</p>
+<p>如果项目里开关量、设备状态、报警等级占比高，这一条要重点评估。</p>
+<h3 id="3-字符串与二进制：容量差两个数量级"><a href="#3-字符串与二进制：容量差两个数量级" class="headerlink" title="3. 字符串与二进制：容量差两个数量级"></a>3. 字符串与二进制：容量差两个数量级</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>i-SYS</th>
+<th>PI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字符串</td>
+<td>256K</td>
+<td>976 字符</td>
+</tr>
+<tr>
+<td>二进制</td>
+<td>Blob 256KB &#x2F; LBlob 60MB</td>
+<td>976 字节</td>
+</tr>
+</tbody></table>
+<p>PI 的 976 这个数字来自它的历史块结构（每个值固定占一个历史块槽位），是架构决定的硬限制，不是配置项。i-SYS 这边 256K 的字符串和 60MB 的 LBlob 是另一个量级。</p>
+<p>实际影响：<strong>振动波形、图像片段、报文原文、长 JSON</strong> 这类数据，PI 基本只能存指针或切分，i-SYS 可以直接整段入库。反过来，如果只是存个设备名、批次号，两边都绰绰有余。</p>
+<h3 id="4-2038-问题"><a href="#4-2038-问题" class="headerlink" title="4. 2038 问题"></a>4. 2038 问题</h3><p>PI 的 Timestamp 点类型范围是 1970-01-01 ~ 2038-01-01 UTC，32 位时间戳的经典限制。i-SYS 的 TIME 用 int64 承载，没有这个问题。</p>
+<p>不过要说明：PI 的<strong>归档时间戳本身</strong>（每个值的时间戳）不是 32 位，2038 限制只针对 Timestamp 这个<strong>点类型的值</strong>。所以这条影响面比听起来小，但如果业务里真的用 Timestamp 点存未来时间（比如排产计划时间），就得注意。</p>
+<h3 id="5-质量码体系不同"><a href="#5-质量码体系不同" class="headerlink" title="5. 质量码体系不同"></a>5. 质量码体系不同</h3><ul>
+<li><strong>i-SYS</strong>：采用 OPC UA 规范的 32 位质量码，高 16 位表示 Good &#x2F; Uncertain &#x2F; Bad 及 Severity，低 16 位是额外信息；另外 <code>ItemData</code> 里还有一个独立的 <code>s</code>（状态码）字段。文档建议按前 16 位判断质量。</li>
+<li><strong>PI</strong>：OPC DA 质量 + PI 状态（0~255）+ Digital 状态，三层。</li>
+</ul>
+<p>两边都能表达”好 &#x2F; 可疑 &#x2F; 坏”，但细分码表不一样，对接时要做映射表，不能直接透传。</p>
+<h2 id="迁移映射建议"><a href="#迁移映射建议" class="headerlink" title="迁移映射建议"></a>迁移映射建议</h2><h3 id="PI-→-i-SYS"><a href="#PI-→-i-SYS" class="headerlink" title="PI → i-SYS"></a>PI → i-SYS</h3><table>
+<thead>
+<tr>
+<th>PI PointType</th>
+<th>建议映射到 i-SYS</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Float64</td>
+<td>FLOAT64</td>
+<td>直接对应</td>
+</tr>
+<tr>
+<td>Float32</td>
+<td>FLOAT32</td>
+<td>直接对应</td>
+</tr>
+<tr>
+<td>Float16</td>
+<td>FLOAT32</td>
+<td>需把 Zero &#x2F; Span 缩放逻辑移到采集层或计算位号</td>
+</tr>
+<tr>
+<td>Int32</td>
+<td>INT32</td>
+<td>直接对应</td>
+</tr>
+<tr>
+<td>Int16</td>
+<td>INT16</td>
+<td>PI 的 Int16 实为 0~32767 无符号，若源值可能为负需改 UINT16</td>
+</tr>
+<tr>
+<td>Digital</td>
+<td>UINT32（+ 枚举字典表）或 STRING</td>
+<td><strong>最需要人工处理</strong>：数字状态集要落成枚举字典，否则状态语义丢失</td>
+</tr>
+<tr>
+<td>String</td>
+<td>STRING</td>
+<td>容量反而放宽</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>BLOB &#x2F; LBlob</td>
+<td>976 字节限制解除，可整段存波形</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>TIME</td>
+<td>直接对应，且摆脱 2038 限制</td>
+</tr>
+</tbody></table>
+<h3 id="i-SYS-→-PI"><a href="#i-SYS-→-PI" class="headerlink" title="i-SYS → PI"></a>i-SYS → PI</h3><p>反向就麻烦一些。UINT16 &#x2F; UINT32 &#x2F; UINT64、CHAR、BYTE、WCHAR、STREAM、LBlob 在 PI 点类型里<strong>没有等价物</strong>，只能降级：</p>
+<ul>
+<li>无符号整型 → Int32（注意 UINT32 超过 2,147,450,880 会溢出）或 Float64</li>
+<li>CHAR &#x2F; BYTE → Int32</li>
+<li>STREAM &#x2F; LBlob → Blob（976 字节，超长必须切分或外置存储）</li>
+</ul>
+<p>所以<strong>从 i-SYS 往 PI 迁，是有损的</strong>；反过来从 PI 往 i-SYS 迁，基本无损。这个方向性差异在做技术选型时值得记一笔。</p>
+<h2 id="对接实践：统一成四元组"><a href="#对接实践：统一成四元组" class="headerlink" title="对接实践：统一成四元组"></a>对接实践：统一成四元组</h2><p>如果 MES 侧要同时对接两套库（我们这边就是这个情况），建议在中间层统一成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">值 + 质量码 + 时间戳 + 可选枚举字典</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>值</strong>：统一用最宽的类型承载（数值走 Float64 &#x2F; Int64，字符串走 String，二进制走 byte[]），在中间层做窄化校验。</li>
+<li><strong>质量码</strong>：两边各维护一张映射表，对外只暴露 Good &#x2F; Uncertain &#x2F; Bad 三态 + 原始码。</li>
+<li><strong>时间戳</strong>：统一 int64 微秒，避免 2038 和精度问题。</li>
+<li><strong>枚举字典</strong>：把 PI 的 Digital State Set 和 i-SYS 的 UINT32 状态码都归一成”码值 → 名称”的字典，挂在位号元数据上。</li>
+</ul>
+<p>这样上层应用不用关心底下是 PI 还是 i-SYS，屏蔽掉 Digital 与 UINT32 的差异。</p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>优势</th>
+<th>短板</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>i-SYS</strong></td>
+<td>无符号整型齐全；字符串 &#x2F; 二进制容量大两个数量级；64 位时间戳；原生高频波形（Blob &#x2F; LBlob）；所有类型都支持历史存储</td>
+<td>无 Digital 数字状态集，开关量语义靠应用层维护</td>
+</tr>
+<tr>
+<td><strong>AVEVA PI</strong></td>
+<td>Digital 数字状态集是一等公民，开关量 &#x2F; 状态量建模规范；类型少而精，生态成熟</td>
+<td>无无符号整型；字符串 &#x2F; 二进制 976 上限；Timestamp 点类型有 2038 限制</td>
+</tr>
+</tbody></table>
+<p>选型上，如果场景是<strong>高频波形、长报文、大二进制块</strong>，i-SYS 的类型体系明显更合适；如果场景是<strong>大量开关量、设备状态、报警等级</strong>，PI 的 Digital 能省掉一层应用层字典维护。</p>
+<p>两边都要接的话，中间层统一四元组是成本最低的做法。</p>
+<hr>
+<p><strong>参考来源</strong></p>
+<ul>
+<li>中控：《中控实时数据库 i-SYS GRPC API接口说明》3.2 DataType、3.14 ItemData、3.15 ItemValue、6 质量码</li>
+<li>中控：《supOS-iSYS 实时数据库技术方案》1.6.3 数据类型（1.6.3.1 通用数据类型、1.6.3.2 高频波形数据）</li>
+<li>中控：《中控实时数据库 i-SYS Web API接口说明（新）》附录 8.1 数据类型</li>
+<li>AVEVA：PI Server 文档 <code>pi-server-s-da-admin</code> → PointType</li>
+<li>AVEVA：PI Web API Reference → Supported Attribute Data Types</li>
+</ul>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/MES/">MES</a><a class="post-meta__tags" href="/tags/mes-rtdb/">mes-rtdb</a><a class="post-meta__tags" href="/tags/%E5%AE%9E%E6%97%B6%E6%95%B0%E6%8D%AE%E5%BA%93/">实时数据库</a><a class="post-meta__tags" href="/tags/i-SYS/">i-SYS</a><a class="post-meta__tags" href="/tags/AVEVA-PI/">AVEVA PI</a><a class="post-meta__tags" href="/tags/%E6%97%B6%E5%BA%8F%E6%95%B0%E6%8D%AE%E5%BA%93/">时序数据库</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/19/logistics-tms-free-geofence-solution/" title="物流 TMS 的免费方案：定位、路径规划、电子围栏，哪些能自己算"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">物流 TMS 的免费方案：定位、路径规划、电子围栏，哪些能自己算</div></div><div class="info-2"><div class="info-item-1">物流 TMS 常见的三块「要买地图厂商服务」的能力，拆开看不全是必须付费的：定位数据本来就在车载终端里，路径规划有 GraphHopper / OSRM 这类开源引擎（但没有实时路况），电子围栏干脆就是纯多边形计算。剩下真正受限的是底图瓦片、实时交通和地理编码。记录一下这套免费方案的边界、数据表设计和几个容易踩的坑。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/09/24/mes-weekly-2026-w39/" title="MES 2026 年第 39 周工作小结"><img class="cover" src="/2026/09/24/mes-weekly-2026-w39/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-24</div><div class="info-item-2">MES 2026 年第 39 周工作小结</div></div><div class="info-2"><div class="info-item-1">  本周（9&#x2F;21–9&#x2F;24，约 47 次提交、22 次合入）主线是 计量器具 Excel 模板链路（.xlsm &#x2F; VLOOKUP &#x2F; zip 一键准备），辅以 TSDB 连接稳定性 与 报表调度体验。合入分支主要包括：spike/msr-template-xlsm-datepicker、feature/msr-template-unit-lookup、feature/msr-template-depart-unit-filter、feature/msr-xlsm-vba-sign、feat/tsdb-client-pool、feat/tsdb-rt-hd-split-lock、feat/rpt-report-schedule、feat/menu-eos-refresh-vessel-monthly。主力模块 mes-measure、mes-rtdb、mes-core &#x2F; mes-chart。 一、计量器具模板（mes-measure） 支持 .xlsm 导入与模板下载；日期控件 spike、VBA 签名相关合入 模板增强：VL...</div></div></div></a><a class="pagination-related" href="/2026/09/30/mes-weekly-2026-w40/" title="MES 2026 年第 40 周工作小结"><img class="cover" src="/2026/09/30/mes-weekly-2026-w40/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-30</div><div class="info-item-2">MES 2026 年第 40 周工作小结</div></div><div class="info-2"><div class="info-item-1">  本周（9&#x2F;28–9&#x2F;30，约 17 次提交）主线是 多应用拆分落地 与 RTDB &#x2F; ISYS SDK，并修正 LIMS 位号、EOS 菜单 URL。合入分支主要包括：wip/tsdb-sdk-decompiled、feature/lims-tag-optional-sample-name、feat/mes-app。主力模块 mes-web、mes-factory、mes-rtdb、mes-security、mes-report。 一、实时库 &#x2F; ISYS SDK（mes-rtdb） 合入 wip/tsdb-sdk-decompiled，沉淀 TSDB SDK 反编译参考 新增 ISYS SDK 接入：独立端口与上下文、Nginx 代理、监控相关配置与文档 完善 ISYS SDK 与多应用说明文档  二、多应用拆分与基础设施（mes-web &#x2F; scripts） 应用拆分后 日志文件按应用拆分；补充 mes-utils &#x2F; mes-chart &#x2F; mes-message-eos 等依赖 Nginx 兼容历史...</div></div></div></a><a class="pagination-related" href="/2026/11/07/mes-monthly-2026-10/" title="MES 2026 年 10 月工作小结"><img class="cover" src="/2026/11/07/mes-monthly-2026-10/cover.svg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-07</div><div class="info-item-2">MES 2026 年 10 月工作小结</div></div><div class="info-2"><div class="info-item-1">  10 月（10&#x2F;08–10&#x2F;30，国庆后复工起算）共 266 条提交、16 次分支合并，触达 867 个文件、约 +8.4 万 &#x2F; -7.2 千行。这个月的主线很集中：EOS NWF 流程定义维护从零做成可交付模块，围绕它把流程图形编辑、模拟测试、表达式向导、安装向导一路补齐；第二条线是电厂小指标新模块与公式引擎；第三条是把在线操作说明从试点铺成多模块标配；同时把 PI 实时数据库 C API 的 Java 封装和计划范围 JHFW 的装置口径收口。 月度数据   指标 数值    提交数 266（10&#x2F;08 复工，20 天有提交）   分支合并 16 次（含 PR #284 手册、PR #386 计划范围布局导入）   变更文件 867   代码行 +84,261 &#x2F; -7,183（含新增模块、文档与 PPT 资源）   提交峰值 10&#x2F;14，40 条（流程设计器图形化编辑 + ELK 布局）   改动最密集模块 mes-workflow 853 文件、mes-indicator 243、mes-core 170、...</div></div></div></a><a class="pagination-related" href="/2026/09/29/mes-monthly-2026-09/" title="MES 2026 年 9 月工作小结"><img class="cover" src="/2026/09/29/mes-monthly-2026-09/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-29</div><div class="info-item-2">MES 2026 年 9 月工作小结</div></div><div class="info-2"><div class="info-item-1">  9 月（约 278 次提交）主线从「AI 对话能力」转向 看板能力合入、报表公式检查、计量器具导入闭环，并启动 多应用拆分 与 TSDB&#x2F;ISYS 实时库底座。正式合并 PR 含 #384（看板能力增强）、**#385**（报表模板 AI 公式检查），另有大量功能分支直接合入 master &#x2F; feat/mes-app。改动最集中的模块是 mes-core、mes-measure、mes-rtdb、mes-report，其次 mes-ai &#x2F; mes-chart &#x2F; mes-web。 一、看板与图表（#384） 能力包合入：书签 URL、筛选联动、透视、虚拟滚动、看板导出、数字卡&#x2F;表格增强、SQL 安全校验（Druid）等。 下钻与运维：数字卡下钻、船舶&#x2F;任务看板下钻；数据库监控阻塞数报警并跳转解锁页。 演示看板：DEMO 能力看板、DEMO 组织看板 KPI 数字卡与末级部门&#x2F;岗位人数表。  二、报表与公式检查（#385） AI 公式检查：报表模板公式校验、LIMS 语义检查、与 Python 语义对齐、...</div></div></div></a><a class="pagination-related" href="/2026/10/10/mes-weekly-2026-w41/" title="MES 2026 年第 41 周工作小结"><img class="cover" src="/2026/10/10/mes-weekly-2026-w41/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-10</div><div class="info-item-2">MES 2026 年第 41 周工作小结</div></div><div class="info-2"><div class="info-item-1">  本周（10&#x2F;6–10&#x2F;10，master 约 18 次提交）主线是 PI API（piapi64）Java 封装 与 实时库通讯完整性（Comm Int），并顺带统一 Jackson 时间格式、清理 IO 模型与本地开发文档。合入分支：copilot/add-java-wrapper-for-piapi64、feature/rtdb-comm-int。主力模块 mes-rtdb、mes-factory、mes-process-*。 一、PI API &#x2F; piapi64 Java 封装（mes-rtdb-pi） 合入 copilot/add-java-wrapper-for-piapi64：JNA 对接 piapi64 原生库，经 RMI 对外提供快照等能力（mes-rtdb-pi &#x2F; mes-rtdb-pi-core） 封装 pisn_getsnapshots 批量读快照；完善快照取数错误处理 支持 字符串点（string points）；补充 PI C API 参考与库加载测试文档  二、实时库通讯完整性 Comm Int（mes-r...</div></div></div></a><a class="pagination-related" href="/2026/08/01/mes-weekly-2026-w31/" title="MES 本周工作小结（2026-07-28 ~ 08-01）"><img class="cover" src="/2026/08/01/mes-weekly-2026-w31/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-01</div><div class="info-item-2">MES 本周工作小结（2026-07-28 ~ 08-01）</div></div><div class="info-2"><div class="info-item-1">  本周（7&#x2F;28–8&#x2F;1）工作以 MES-AI 能耗分析与对话表格展示 为主线，并落地了 Eos 工程师日志、船舶作业校验与一批文档。约 74 次提交，合并 10 个 PR（#357–#367）。 一、MES-AI 能耗智能体（主线） SQL 工具与参数：完善能耗工具参数解析（#357）、同比环比工具、装置&#x2F;时段槽位提取；多轮按运行日志纠偏（装置识别、明细 vs 汇总、单位标注等）。 日表查询：新增 energy_nhfx_day &#x2F; Z_View_NHFX_TABLE 日表多装置查询（#363），持续修 JSON、错误处理与设计物耗字段表述。 表格与图表：复合表头&#x2F;列组（#358）、单元格着色（#359）、汇总行与派生率（#361）、双图（多日&#x2F;多装置）、excludeFromUiTable 隐藏辅助结果（#365）。 稳定性：StoredProcToolHandler 围绕 Fastjson 未闭合字符串等问题迭代，后简化控制字符预处理逻辑。 硬编码治理：默认模型可配置、Embedding base-url 清理等...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E7%BB%93%E8%AE%BA"><span class="toc-text">一句话结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E8%AF%B4%E6%B8%85%E5%AF%B9%E6%AF%94%E5%9F%BA%E5%87%86"><span class="toc-text">先说清对比基准</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#i-SYS-%E7%9A%84-17-%E4%B8%AA%E7%B1%BB%E5%9E%8B"><span class="toc-text">i-SYS 的 17 个类型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PI-%E7%9A%84-9-%E4%B8%AA%E7%82%B9%E7%B1%BB%E5%9E%8B"><span class="toc-text">PI 的 9 个点类型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%90%E9%A1%B9%E5%AF%B9%E7%85%A7"><span class="toc-text">逐项对照</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%A0%E5%A4%84%E5%80%BC%E5%BE%97%E5%8D%95%E7%8B%AC%E8%AF%B4%E7%9A%84%E5%B7%AE%E5%BC%82"><span class="toc-text">几处值得单独说的差异</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%97%A0%E7%AC%A6%E5%8F%B7%E6%95%B4%E5%9E%8B%EF%BC%9Ai-SYS-%E6%9C%89%EF%BC%8CPI-%E6%B2%A1%E6%9C%89"><span class="toc-text">1. 无符号整型：i-SYS 有，PI 没有</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Digital%EF%BC%9API-%E7%9A%84%E7%8B%AC%E9%97%A8%E4%BC%98%E5%8A%BF"><span class="toc-text">2. Digital：PI 的独门优势</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%EF%BC%9A%E5%AE%B9%E9%87%8F%E5%B7%AE%E4%B8%A4%E4%B8%AA%E6%95%B0%E9%87%8F%E7%BA%A7"><span class="toc-text">3. 字符串与二进制：容量差两个数量级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2038-%E9%97%AE%E9%A2%98"><span class="toc-text">4. 2038 问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E8%B4%A8%E9%87%8F%E7%A0%81%E4%BD%93%E7%B3%BB%E4%B8%8D%E5%90%8C"><span class="toc-text">5. 质量码体系不同</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%81%E7%A7%BB%E6%98%A0%E5%B0%84%E5%BB%BA%E8%AE%AE"><span class="toc-text">迁移映射建议</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#PI-%E2%86%92-i-SYS"><span class="toc-text">PI → i-SYS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#i-SYS-%E2%86%92-PI"><span class="toc-text">i-SYS → PI</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E6%8E%A5%E5%AE%9E%E8%B7%B5%EF%BC%9A%E7%BB%9F%E4%B8%80%E6%88%90%E5%9B%9B%E5%85%83%E7%BB%84"><span class="toc-text">对接实践：统一成四元组</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text">结论</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/22/isys-vs-pi-data-types/" title="中控 i-SYS 与 AVEVA PI System 数据类型对比">中控 i-SYS 与 AVEVA PI System 数据类型对比</a><time datetime="2026-12-22T08:40:00.000Z" title="发表于 2026-12-22 16:40:00">2026-12-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/19/logistics-tms-free-geofence-solution/" title="物流 TMS 的免费方案：定位、路径规划、电子围栏，哪些能自己算">物流 TMS 的免费方案：定位、路径规划、电子围栏，哪些能自己算</a><time datetime="2026-12-19T15:10:00.000Z" title="发表于 2026-12-19 23:10:00">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/19/mes-weekly-2026-w51/" title="MES 本周工作小结（2026-12-14 ~ 12-19）"><img src="/2026/12/19/mes-weekly-2026-w51/cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MES 本周工作小结（2026-12-14 ~ 12-19）"/></a><div class="content"><a class="title" href="/2026/12/19/mes-weekly-2026-w51/" title="MES 本周工作小结（2026-12-14 ~ 12-19）">MES 本周工作小结（2026-12-14 ~ 12-19）</a><time datetime="2026-12-19T14:00:00.000Z" title="发表于 2026-12-19 22:00:00">2026-12-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/19/mrp-scheduling-algorithms-2026/" title="MRP 排产现在流行什么算法？遗传算法、模拟退火，还是 CP-SAT">MRP 排产现在流行什么算法？遗传算法、模拟退火，还是 CP-SAT</a><time datetime="2026-12-19T09:10:00.000Z" title="发表于 2026-12-19 17:10:00">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/19/bhsk-bab-hitachi-soft-to-hitachi-solutions-west/" title="BHSK 去哪了：从バブ日立ソフト到日立ソリューションズ西日本"><img src="/2026/12/19/bhsk-bab-hitachi-soft-to-hitachi-solutions-west/cover.svg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="BHSK 去哪了：从バブ日立ソフト到日立ソリューションズ西日本"/></a><div class="content"><a class="title" href="/2026/12/19/bhsk-bab-hitachi-soft-to-hitachi-solutions-west/" title="BHSK 去哪了：从バブ日立ソフト到日立ソリューションズ西日本">BHSK 去哪了：从バブ日立ソフト到日立ソリューションズ西日本</a><time datetime="2026-12-19T06:00:00.000Z" title="发表于 2026-12-19 14:00:00">2026-12-19</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By eppen</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.0"></script></div></div><!-- hexo injector body_end start --><div class="adsense-wrap" style="margin:24px 0;text-align:center;min-height:90px;overflow:hidden;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2045994937692573" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><!-- hexo injector body_end end --></body></html>

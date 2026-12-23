@@ -9391,4 +9391,416 @@
         <tag>WGS84</tag>
       </tags>
   </entry>
+  <entry>
+    <title>中控 i-SYS 与 AVEVA PI System 数据类型对比</title>
+    <url>/2026/12/22/isys-vs-pi-data-types/</url>
+    <content><![CDATA[<h2 id="一句话结论"><a href="#一句话结论" class="headerlink" title="一句话结论"></a>一句话结论</h2><p><strong>i-SYS 的类型体系更”现代”，PI 的类型体系更”经典”。</strong></p>
+<p>i-SYS 无符号整型齐全、字符串和二进制容量大两个数量级、时间戳是 64 位没有 2038 问题、原生支持高频波形（Blob &#x2F; LBlob）；PI 点类型少而精，但 <strong>Digital 数字状态集</strong> 是它相对 i-SYS 的独特优势 —— 开关量、设备状态、报警等级这类数据在 PI 里是原生一等公民，在 i-SYS 里得靠 UINT32 + 枚举字典自己维护。</p>
+<span id="more"></span>
+
+<h2 id="先说清对比基准"><a href="#先说清对比基准" class="headerlink" title="先说清对比基准"></a>先说清对比基准</h2><p>这个对比最容易出错的地方，是拿两套不同层次的东西硬比。所以先把基准钉死：</p>
+<ul>
+<li><strong>i-SYS 侧</strong>：<code>DataType</code> 枚举，17 个编码（0~16），定义在组态接口里，见《中控实时数据库 i-SYS GRPC API接口说明》3.2 节，与 Web API 附录 8.1 完全一致。</li>
+<li><strong>PI 侧</strong>：分两层，<strong>不能混用</strong>。<ul>
+<li><strong>PI Data Archive 点类型（PointType）</strong>：9 种，建点时指定，见 AVEVA 文档 <code>pi-server-s-da-admin</code> 的 PointType 页。</li>
+<li><strong>AF &#x2F; PI Web API 属性数据类型</strong>：Anything、Boolean、Byte、DateTime、Double、EnumerationValue、Guid、Int16、Int32、Int64、Single、String 及各自数组。这是<strong>属性层</strong>类型，跟点类型不是一回事。</li>
+</ul>
+</li>
+</ul>
+<p>下面主要比点类型这一层，因为那才是”存进历史库的值长什么样”。</p>
+<h2 id="i-SYS-的-17-个类型"><a href="#i-SYS-的-17-个类型" class="headerlink" title="i-SYS 的 17 个类型"></a>i-SYS 的 17 个类型</h2><table>
+<thead>
+<tr>
+<th>编码</th>
+<th>类型</th>
+<th>gRPC 枚举</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>未知类型</td>
+<td>UNKNOWN</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>布尔类型</td>
+<td>BOOL</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>字符类型</td>
+<td>CHAR</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>字节类型</td>
+<td>BYTE</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>宽字符类型</td>
+<td>WCHAR</td>
+<td>文档标注「暂未使用」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>短整型</td>
+<td>INT16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>无符短整型</td>
+<td>UINT16</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>整型</td>
+<td>INT32</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>无符整型</td>
+<td>UINT32</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>64 位长整型</td>
+<td>INT64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>无符 64 位长整型</td>
+<td>UINT64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>单精度浮点型</td>
+<td>FLOAT32</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>双精度浮点型</td>
+<td>FLOAT64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13</td>
+<td>字符串类型</td>
+<td>STRING</td>
+<td>最大 256K</td>
+</tr>
+<tr>
+<td>14</td>
+<td>时间类型</td>
+<td>TIME</td>
+<td>值以 int64 时间戳承载</td>
+</tr>
+<tr>
+<td>15</td>
+<td>字节流</td>
+<td>STREAM</td>
+<td>bytes</td>
+</tr>
+<tr>
+<td>16</td>
+<td>二进制流</td>
+<td>BLOB</td>
+<td>bytes</td>
+</tr>
+</tbody></table>
+<p>技术方案里还有一句关键的话：<strong>所有数据类型均支持数据读写及历史存储</strong>。也就是说这 16 种（去掉 UNKNOWN）不是”能定义但不能存”，而是全都能进历史库。</p>
+<p>另外技术方案 1.6.3.2 节单独提了二进制大块数据：原生支持 <strong>Blob（单块 256KB）</strong> 与 <strong>LBlob（单块 60MB）</strong>，用于高频振动波形、冲击脉冲这类场景，与时序数据一体化存储。LBlob 的 60MB 容量是为了”避免波形被人为切分”，保证后续频谱分析、包络解调的准确性 —— 这个设计意图挺明确。</p>
+<h2 id="PI-的-9-个点类型"><a href="#PI-的-9-个点类型" class="headerlink" title="PI 的 9 个点类型"></a>PI 的 9 个点类型</h2><p>官方原文（<code>pi-server-s-da-admin</code> → PointType）：</p>
+<table>
+<thead>
+<tr>
+<th>PointType</th>
+<th>官方定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Digital</td>
+<td>值只能是若干离散状态之一，如 ON&#x2F;OFF、红&#x2F;绿&#x2F;黄</td>
+</tr>
+<tr>
+<td>Int16</td>
+<td>0 ~ 32,767 的整数（15 位无符号整数）</td>
+</tr>
+<tr>
+<td>Int32</td>
+<td>-2,147,450,880 ~ 2,147,483,647（32 位有符号），最低 32,767 个值保留</td>
+</tr>
+<tr>
+<td>Float16</td>
+<td>浮点，<strong>带缩放</strong>，精度为 1&#x2F;32,767</td>
+</tr>
+<tr>
+<td>Float32</td>
+<td>单精度浮点，不缩放</td>
+</tr>
+<tr>
+<td>Float64</td>
+<td>双精度浮点，不缩放</td>
+</tr>
+<tr>
+<td>String</td>
+<td>最长 972 字符（带注释）&#x2F; 976 字符</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>任意二进制，最长 972 字节（带注释）&#x2F; 976 字节</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>1970-01-01 ~ 2038-01-01 UTC</td>
+</tr>
+</tbody></table>
+<p>注意 PI 的 <code>Int16</code> 官方定义写的是 <strong>0 ~ 32,767 的 15 位无符号整数</strong> —— 名字叫 Int16，实际语义是无符号的。这一点在迁移时特别容易踩坑。</p>
+<h2 id="逐项对照"><a href="#逐项对照" class="headerlink" title="逐项对照"></a>逐项对照</h2><table>
+<thead>
+<tr>
+<th>能力维度</th>
+<th>中控 i-SYS</th>
+<th>AVEVA PI</th>
+<th>差异结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>类型总数</td>
+<td>17 个编码（含 UNKNOWN，实际 16 种）</td>
+<td>点类型 9 种</td>
+<td>i-SYS 类型更细</td>
+</tr>
+<tr>
+<td>布尔</td>
+<td>BOOL(1)</td>
+<td>无点类型（AF 属性有 Boolean）</td>
+<td>i-SYS 原生支持</td>
+</tr>
+<tr>
+<td>字符 &#x2F; 字节</td>
+<td>CHAR(2)、BYTE(3)、WCHAR(4，暂未使用)</td>
+<td>无点类型（AF 属性有 Byte）</td>
+<td>i-SYS 原生支持</td>
+</tr>
+<tr>
+<td>有符号整型</td>
+<td>INT16 &#x2F; INT32 &#x2F; INT64</td>
+<td>Int16 &#x2F; Int32（<strong>无 Int64</strong>）</td>
+<td>i-SYS 多 Int64</td>
+</tr>
+<tr>
+<td>无符号整型</td>
+<td>UINT16 &#x2F; UINT32 &#x2F; UINT64</td>
+<td><strong>完全没有</strong></td>
+<td>i-SYS 明显更全</td>
+</tr>
+<tr>
+<td>浮点</td>
+<td>FLOAT32 &#x2F; FLOAT64</td>
+<td>Float16（缩放）&#x2F; Float32 &#x2F; Float64</td>
+<td>PI 多一个缩放型 Float16</td>
+</tr>
+<tr>
+<td>离散状态</td>
+<td><strong>无专用类型</strong>，用 UINT32 + 状态码 &#x2F; 质量码，或 String</td>
+<td><strong>Digital</strong>（数字状态集，一等公民）</td>
+<td>PI 在开关量建模上更规范</td>
+</tr>
+<tr>
+<td>字符串</td>
+<td>STRING，最大 <strong>256K</strong></td>
+<td>String，最大 <strong>976 字符</strong></td>
+<td>i-SYS 容量大 260 倍以上</td>
+</tr>
+<tr>
+<td>二进制</td>
+<td>BLOB(16) 256KB、STREAM(15)、另有 LBlob 60MB</td>
+<td>Blob，最大 <strong>976 字节</strong></td>
+<td>i-SYS 在波形 &#x2F; 文件类数据上优势极大</td>
+</tr>
+<tr>
+<td>时间值</td>
+<td>TIME(14)，int64 时间戳承载</td>
+<td>Timestamp，1970~2038（32 位）</td>
+<td>i-SYS 无 2038 问题</td>
+</tr>
+<tr>
+<td>时间精度</td>
+<td>微秒（<code>time_precision</code> 0&#x3D;微秒；1&#x3D;毫秒、2&#x3D;百微秒暂不支持）</td>
+<td>归档精度 15.25 微秒；Timestamp 点类型为秒级</td>
+<td>基本相当，i-SYS 统一微秒</td>
+</tr>
+<tr>
+<td>质量码</td>
+<td>OPC UA 32 位质量码 + 独立状态码 <code>s</code></td>
+<td>OPC DA 质量 + PI 状态(0~255) + 数字状态</td>
+<td>体系不同，语义可映射</td>
+</tr>
+<tr>
+<td>类型可变性</td>
+<td>组态时指定 <code>data_type</code></td>
+<td>建点时指定 PointType，修改需走专门流程</td>
+<td>都属”建点定类型”</td>
+</tr>
+</tbody></table>
+<h2 id="几处值得单独说的差异"><a href="#几处值得单独说的差异" class="headerlink" title="几处值得单独说的差异"></a>几处值得单独说的差异</h2><h3 id="1-无符号整型：i-SYS-有，PI-没有"><a href="#1-无符号整型：i-SYS-有，PI-没有" class="headerlink" title="1. 无符号整型：i-SYS 有，PI 没有"></a>1. 无符号整型：i-SYS 有，PI 没有</h3><p>这是最干脆的一条。i-SYS 的 UINT16 &#x2F; UINT32 &#x2F; UINT64 是完整的一套；PI 点类型里一个都没有，连名字叫 Int16 的那个实际也是 0~32767 的无符号语义。</p>
+<p>工业现场大量计数器、位掩码、状态字、设备编号天然是无符号的。在 PI 里只能塞进 Int32（够用但语义不对）或 Float64（精度够但类型不对），在 i-SYS 里可以直接用 UINT32。</p>
+<h3 id="2-Digital：PI-的独门优势"><a href="#2-Digital：PI-的独门优势" class="headerlink" title="2. Digital：PI 的独门优势"></a>2. Digital：PI 的独门优势</h3><p>PI 的 Digital 点类型背后是<strong>数字状态集（Digital State Set）</strong>，一个状态集里可以定义几十个具名状态（比如 <code>RUNNING</code> &#x2F; <code>IDLE</code> &#x2F; <code>FAULT</code> &#x2F; <code>MAINT</code>），值本身是状态码，但查询、显示、报警都能直接用名字。</p>
+<p>i-SYS 没有对应的专用类型。开关量一般用 UINT32 存状态码，语义靠应用层维护一张枚举字典表。功能上能做到，但<strong>状态集是”库内元数据”还是”应用层约定”，差别很大</strong> —— 前者换一个客户端也能正确显示，后者换个系统就得重新对一遍字典。</p>
+<p>如果项目里开关量、设备状态、报警等级占比高，这一条要重点评估。</p>
+<h3 id="3-字符串与二进制：容量差两个数量级"><a href="#3-字符串与二进制：容量差两个数量级" class="headerlink" title="3. 字符串与二进制：容量差两个数量级"></a>3. 字符串与二进制：容量差两个数量级</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>i-SYS</th>
+<th>PI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字符串</td>
+<td>256K</td>
+<td>976 字符</td>
+</tr>
+<tr>
+<td>二进制</td>
+<td>Blob 256KB &#x2F; LBlob 60MB</td>
+<td>976 字节</td>
+</tr>
+</tbody></table>
+<p>PI 的 976 这个数字来自它的历史块结构（每个值固定占一个历史块槽位），是架构决定的硬限制，不是配置项。i-SYS 这边 256K 的字符串和 60MB 的 LBlob 是另一个量级。</p>
+<p>实际影响：<strong>振动波形、图像片段、报文原文、长 JSON</strong> 这类数据，PI 基本只能存指针或切分，i-SYS 可以直接整段入库。反过来，如果只是存个设备名、批次号，两边都绰绰有余。</p>
+<h3 id="4-2038-问题"><a href="#4-2038-问题" class="headerlink" title="4. 2038 问题"></a>4. 2038 问题</h3><p>PI 的 Timestamp 点类型范围是 1970-01-01 ~ 2038-01-01 UTC，32 位时间戳的经典限制。i-SYS 的 TIME 用 int64 承载，没有这个问题。</p>
+<p>不过要说明：PI 的<strong>归档时间戳本身</strong>（每个值的时间戳）不是 32 位，2038 限制只针对 Timestamp 这个<strong>点类型的值</strong>。所以这条影响面比听起来小，但如果业务里真的用 Timestamp 点存未来时间（比如排产计划时间），就得注意。</p>
+<h3 id="5-质量码体系不同"><a href="#5-质量码体系不同" class="headerlink" title="5. 质量码体系不同"></a>5. 质量码体系不同</h3><ul>
+<li><strong>i-SYS</strong>：采用 OPC UA 规范的 32 位质量码，高 16 位表示 Good &#x2F; Uncertain &#x2F; Bad 及 Severity，低 16 位是额外信息；另外 <code>ItemData</code> 里还有一个独立的 <code>s</code>（状态码）字段。文档建议按前 16 位判断质量。</li>
+<li><strong>PI</strong>：OPC DA 质量 + PI 状态（0~255）+ Digital 状态，三层。</li>
+</ul>
+<p>两边都能表达”好 &#x2F; 可疑 &#x2F; 坏”，但细分码表不一样，对接时要做映射表，不能直接透传。</p>
+<h2 id="迁移映射建议"><a href="#迁移映射建议" class="headerlink" title="迁移映射建议"></a>迁移映射建议</h2><h3 id="PI-→-i-SYS"><a href="#PI-→-i-SYS" class="headerlink" title="PI → i-SYS"></a>PI → i-SYS</h3><table>
+<thead>
+<tr>
+<th>PI PointType</th>
+<th>建议映射到 i-SYS</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Float64</td>
+<td>FLOAT64</td>
+<td>直接对应</td>
+</tr>
+<tr>
+<td>Float32</td>
+<td>FLOAT32</td>
+<td>直接对应</td>
+</tr>
+<tr>
+<td>Float16</td>
+<td>FLOAT32</td>
+<td>需把 Zero &#x2F; Span 缩放逻辑移到采集层或计算位号</td>
+</tr>
+<tr>
+<td>Int32</td>
+<td>INT32</td>
+<td>直接对应</td>
+</tr>
+<tr>
+<td>Int16</td>
+<td>INT16</td>
+<td>PI 的 Int16 实为 0~32767 无符号，若源值可能为负需改 UINT16</td>
+</tr>
+<tr>
+<td>Digital</td>
+<td>UINT32（+ 枚举字典表）或 STRING</td>
+<td><strong>最需要人工处理</strong>：数字状态集要落成枚举字典，否则状态语义丢失</td>
+</tr>
+<tr>
+<td>String</td>
+<td>STRING</td>
+<td>容量反而放宽</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>BLOB &#x2F; LBlob</td>
+<td>976 字节限制解除，可整段存波形</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>TIME</td>
+<td>直接对应，且摆脱 2038 限制</td>
+</tr>
+</tbody></table>
+<h3 id="i-SYS-→-PI"><a href="#i-SYS-→-PI" class="headerlink" title="i-SYS → PI"></a>i-SYS → PI</h3><p>反向就麻烦一些。UINT16 &#x2F; UINT32 &#x2F; UINT64、CHAR、BYTE、WCHAR、STREAM、LBlob 在 PI 点类型里<strong>没有等价物</strong>，只能降级：</p>
+<ul>
+<li>无符号整型 → Int32（注意 UINT32 超过 2,147,450,880 会溢出）或 Float64</li>
+<li>CHAR &#x2F; BYTE → Int32</li>
+<li>STREAM &#x2F; LBlob → Blob（976 字节，超长必须切分或外置存储）</li>
+</ul>
+<p>所以<strong>从 i-SYS 往 PI 迁，是有损的</strong>；反过来从 PI 往 i-SYS 迁，基本无损。这个方向性差异在做技术选型时值得记一笔。</p>
+<h2 id="对接实践：统一成四元组"><a href="#对接实践：统一成四元组" class="headerlink" title="对接实践：统一成四元组"></a>对接实践：统一成四元组</h2><p>如果 MES 侧要同时对接两套库（我们这边就是这个情况），建议在中间层统一成：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">值 + 质量码 + 时间戳 + 可选枚举字典</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>值</strong>：统一用最宽的类型承载（数值走 Float64 &#x2F; Int64，字符串走 String，二进制走 byte[]），在中间层做窄化校验。</li>
+<li><strong>质量码</strong>：两边各维护一张映射表，对外只暴露 Good &#x2F; Uncertain &#x2F; Bad 三态 + 原始码。</li>
+<li><strong>时间戳</strong>：统一 int64 微秒，避免 2038 和精度问题。</li>
+<li><strong>枚举字典</strong>：把 PI 的 Digital State Set 和 i-SYS 的 UINT32 状态码都归一成”码值 → 名称”的字典，挂在位号元数据上。</li>
+</ul>
+<p>这样上层应用不用关心底下是 PI 还是 i-SYS，屏蔽掉 Digital 与 UINT32 的差异。</p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>优势</th>
+<th>短板</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>i-SYS</strong></td>
+<td>无符号整型齐全；字符串 &#x2F; 二进制容量大两个数量级；64 位时间戳；原生高频波形（Blob &#x2F; LBlob）；所有类型都支持历史存储</td>
+<td>无 Digital 数字状态集，开关量语义靠应用层维护</td>
+</tr>
+<tr>
+<td><strong>AVEVA PI</strong></td>
+<td>Digital 数字状态集是一等公民，开关量 &#x2F; 状态量建模规范；类型少而精，生态成熟</td>
+<td>无无符号整型；字符串 &#x2F; 二进制 976 上限；Timestamp 点类型有 2038 限制</td>
+</tr>
+</tbody></table>
+<p>选型上，如果场景是<strong>高频波形、长报文、大二进制块</strong>，i-SYS 的类型体系明显更合适；如果场景是<strong>大量开关量、设备状态、报警等级</strong>，PI 的 Digital 能省掉一层应用层字典维护。</p>
+<p>两边都要接的话，中间层统一四元组是成本最低的做法。</p>
+<hr>
+<p><strong>参考来源</strong></p>
+<ul>
+<li>中控：《中控实时数据库 i-SYS GRPC API接口说明》3.2 DataType、3.14 ItemData、3.15 ItemValue、6 质量码</li>
+<li>中控：《supOS-iSYS 实时数据库技术方案》1.6.3 数据类型（1.6.3.1 通用数据类型、1.6.3.2 高频波形数据）</li>
+<li>中控：《中控实时数据库 i-SYS Web API接口说明（新）》附录 8.1 数据类型</li>
+<li>AVEVA：PI Server 文档 <code>pi-server-s-da-admin</code> → PointType</li>
+<li>AVEVA：PI Web API Reference → Supported Attribute Data Types</li>
+</ul>
+]]></content>
+      <categories>
+        <category>技术</category>
+      </categories>
+      <tags>
+        <tag>MES</tag>
+        <tag>mes-rtdb</tag>
+        <tag>实时数据库</tag>
+        <tag>i-SYS</tag>
+        <tag>AVEVA PI</tag>
+        <tag>时序数据库</tag>
+      </tags>
+  </entry>
 </search>
